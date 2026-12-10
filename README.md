@@ -9,31 +9,9 @@ An end-to-end data analysis project. It combines *The Economist*'s Big Mac Index
 **Tech stack:** Python · Pandas · NumPy · Plotly · D3.js · Streamlit
 **Team project by:** Shani Levi, Naama Noyman, Mika Yamin
 
-![Work time needed to buy one Big Mac, 2024](docs/images/1_work_time_cost.png)
-
 ---
 
-## Key insights
-
-- **The same burger costs 9 minutes of work in the US and 219 in Egypt.** In 2024 the median across 51 countries was about 21 minutes. Egypt's work time more than doubled in under a decade, from 105 minutes in 2015.
-- **In most countries the Big Mac outpaced inflation.** Since each country's first year in the data, its price rose faster than local inflation in 45 of 69 countries (median gap +17%). Uruguay (+111%) and Russia (−70%) are the extremes.
-- **Currency valuation can reverse over time.** In July 2026, 30 currencies looked overvalued against the US dollar and 31 undervalued. Japan moved from +26% overvalued in 2000 to −47% undervalued in 2026, while Switzerland stayed strongly overvalued (+49%).
-
----
-
-## 1. Business questions
-
-| # | Question | Who it is for | Main analysis task |
-|---|---|---|---|
-| 1 | **Work time cost:** how many minutes of work at the average wage does one Big Mac cost in each country? | Consumers comparing their own purchasing power with other countries | Find the distribution, extremes and outliers, and compare countries |
-| 2 | **Price vs. inflation:** did the Big Mac price change in line with cumulative inflation, and do currency moves, GDP per capita or region relate to the gap? | Economists and researchers | Discover dependency and correlation, and spot outliers |
-| 3 | **Currency valuation:** is the local currency over- or undervalued against the US dollar, and how has that changed over time? | Economists and policy makers | Find trends, extremes and changes of direction |
-
-A price in dollars alone can mislead: a Big Mac that looks cheap can still be expensive for a worker on a low wage. That is why question 1 measures the price in **minutes of work** instead of dollars.
-
----
-
-## 2. Data
+## 1. Data
 
 | Source | What it adds | Raw size |
 |---|---|---|
@@ -70,7 +48,27 @@ A price in dollars alone can mislead: a Big Mac that looks cheap can still be ex
 
 ---
 
-## 3. Visualization design
+## 2. Business questions
+
+| # | Question | Who it is for | Main analysis task |
+|---|---|---|---|
+| 1 | **Work time cost:** how many minutes of work at the average wage does one Big Mac cost in each country? | Consumers comparing their own purchasing power with other countries | Find the distribution, extremes and outliers, and compare countries |
+| 2 | **Price vs. inflation:** did the Big Mac price change in line with cumulative inflation, and do currency moves, GDP per capita or region relate to the gap? | Economists and researchers | Discover dependency and correlation, and spot outliers |
+| 3 | **Currency valuation:** is the local currency over- or undervalued against the US dollar, and how has that changed over time? | Economists and policy makers | Find trends, extremes and changes of direction |
+
+A price in dollars alone can mislead: a Big Mac that looks cheap can still be expensive for a worker on a low wage. That is why question 1 measures the price in **minutes of work** instead of dollars.
+
+---
+
+## 3. Key insights
+
+- **The same burger costs 9 minutes of work in the US and 219 in Egypt.** In 2024 the median across 51 countries was about 21 minutes. Egypt's work time more than doubled in under a decade, from 105 minutes in 2015.
+- **In most countries the Big Mac outpaced inflation.** Since each country's first year in the data, its price rose faster than local inflation in 45 of 69 countries (median gap +17%). Uruguay (+111%) and Russia (−70%) are the extremes.
+- **Currency valuation can reverse over time.** In July 2026, 30 currencies looked overvalued against the US dollar and 31 undervalued. Japan moved from +26% overvalued in 2000 to −47% undervalued in 2026, while Switzerland stayed strongly overvalued (+49%).
+
+---
+
+## 4. Visualization design
 
 For each question we designed **two alternatives**. We compared them using Munzner's *What–Why–How* framework: which visual channel encodes the most important attribute, and how accurately people can read it. Then we picked the stronger one.
 
@@ -116,7 +114,7 @@ For each question we designed **two alternatives**. We compared them using Munzn
 
 ---
 
-## 4. Limitations and next steps
+## 5. Limitations and next steps
 
 - **Average wage ≠ typical worker.** Median wage data exists for only 31 countries, so the average is used. It is skewed upward in unequal economies.
 - **Different base years.** Question 2 measures each country from its own first year in the data, so countries are compared over different periods.
