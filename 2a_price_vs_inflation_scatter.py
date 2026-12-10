@@ -124,7 +124,7 @@ Circles <b>above the dashed line</b> got more expensive than inflation explains.
   <div class="controls">
    <button id="play">▶ Play</button>
    <span>Year <input type="range" id="year"> <span id="yearLbl"></span></span>
-   <button id="zMain" class="on">Main group</button><button id="zAll">Show all</button>
+   <button id="zMain">Main group</button><button id="zAll" class="on">Show all</button>
   </div>
  </div>
  <div class="panel">
@@ -140,8 +140,10 @@ const FRAMES = __FRAMES__, META = __META__, REGIONS = __REGIONS__;
 const CLIP = __CLIP__, GDP_MAX = __GDPMAX__, MAX_D = __MAXD__, CURTXT = "__CURTXT__";
 const SCALE = [[0,'#b2182b'],[0.25,'#ef8a62'],[0.5,'#f7f7f7'],[0.75,'#67a9cf'],[1,'#2166ac']];
 const YEARS = Object.keys(FRAMES).map(Number).sort((a,b)=>a-b);
-const selected = new Set(Object.keys(META));
-let year = YEARS[YEARS.length-1], zoomAll = false, timer = null;
+// Default view: countries with the most interesting price-vs-inflation stories (users can select all)
+const DEFAULT = ['ARG','TUR','SAU','POL','USA','JPN','ISR','CHE','BRA','IDN'];
+const selected = new Set(DEFAULT.filter(i => i in META));
+let year = YEARS[YEARS.length-1], zoomAll = true, timer = null;
 
 // fixed axis ranges (all countries, all years) so circles move smoothly
 const allv = Object.values(FRAMES).flat().flatMap(p=>[p.x,p.y]).sort((a,b)=>a-b);

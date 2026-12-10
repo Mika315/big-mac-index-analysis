@@ -157,7 +157,9 @@ const COLORS = ['#2171b5','#6baed6','#f7f7f7','#fd8d3c','#a63603'];
 const heat = d3.scaleDiverging([-CLIP_HEAT, 0, CLIP_HEAT], d3.interpolateRgbBasis(COLORS)).clamp(true);
 const GDP_MAX = d3.max(ROWS, r => r.gdp_last);
 const gdpLen = d3.scaleLinear().domain([0, GDP_MAX]).range([0, GDPW]);
-const chosen = new Set(ROWS.map(r => r.iso));
+// Default view: countries with the most interesting price-vs-inflation stories (users can select all)
+const DEFAULT = ['ARG','TUR','SAU','POL','USA','JPN','ISR','CHE','BRA','IDN'];
+const chosen = new Set(ROWS.map(r => r.iso).filter(i => DEFAULT.includes(i)));
 let sortBy = 'gapDesc', showCur = false, selected = ROWS.find(r => r.iso === 'ISR') ? 'ISR' : ROWS[0].iso;
 const last = r => r.gap[r.gap.length - 1];
 const fmtPct = v => (v > 0 ? '+' : '') + v.toFixed(0) + '%';

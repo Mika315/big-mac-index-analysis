@@ -25,7 +25,7 @@ import plotly.graph_objects as go
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / 'data' / 'processed' / 'bigmac_clean.csv'
 OUTPUT = HERE / '3_currency_valuation.html'
-DEFAULT_COUNTRIES = ['Switzerland', 'Japan']
+DEFAULT_COUNTRIES = ['Switzerland', 'Japan', 'Israel']
 PALETTE = px.colors.qualitative.Dark24 + px.colors.qualitative.Alphabet + px.colors.qualitative.Light24
 
 # ---------------------------------------------------------------- data
@@ -85,7 +85,7 @@ search.addEventListener('input',()=>boxes.forEach((b,i)=>b.row.hidden=!countries
 function setAll(fn){countries.forEach((c,i)=>{c.selected=fn(c);boxes[i].cb.checked=c.selected;});update();}
 document.getElementById('log-scale').onchange=function(){Plotly.relayout(graph,{'yaxis.type':this.checked?'log':'linear','yaxis.autorange':true,'yaxis.rangemode':this.checked?'normal':'tozero','yaxis.title.text':this.checked?'Price (USD, log scale)':'Price (USD)'});};
 document.getElementById('show-reference').onchange=update;
-document.getElementById('all').onclick=()=>setAll(()=>true);document.getElementById('clear').onclick=()=>setAll(()=>false);document.getElementById('reset').onclick=()=>{document.getElementById('log-scale').checked=false;document.getElementById('log-scale').onchange();document.getElementById('show-reference').checked=true;setAll(c=>['Switzerland','Japan'].includes(c.name));};update();
+document.getElementById('all').onclick=()=>setAll(()=>true);document.getElementById('clear').onclick=()=>setAll(()=>false);document.getElementById('reset').onclick=()=>{document.getElementById('log-scale').checked=false;document.getElementById('log-scale').onchange();document.getElementById('show-reference').checked=true;setAll(c=>['Switzerland','Japan','Israel'].includes(c.name));};update();
 '''
 
 html = (
