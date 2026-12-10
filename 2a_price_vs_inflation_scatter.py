@@ -1,10 +1,10 @@
 """
-Task 3 - Alternative B (colour = currency vs. USD, size = GDP per capita,
+Question 2 - Price vs. inflation, scatter view (colour = currency vs. USD, size = GDP per capita,
                          + choose which countries to show)
 "How did the Big Mac cost change over the years, and does the change match inflation?"
 
 Reads ONLY bigmac_clean.csv (same folder as this file), writes
-task3_alt_B_select.html next to it and opens it in the browser.
+2a_price_vs_inflation_scatter.html next to it and opens it in the browser.
 
 Encoding
   x      = cumulative inflation since the country's first year (growth factor, log)
@@ -34,7 +34,7 @@ MAX_D = 42                     # circle diameter (px) of the richest country
 
 here = os.path.dirname(os.path.abspath(__file__))
 csv = next((a for a in sys.argv[1:] if a.endswith('.csv')), os.path.join(here, 'data', 'processed', 'bigmac_clean.csv'))
-out_html = os.path.join(here, 'task3_alt_B_select.html')          # project folder, next to dashboard.py
+out_html = os.path.join(here, '2a_price_vs_inflation_scatter.html')          # project folder, next to dashboard.py
 df = pd.read_csv(csv)
 
 # ---------------------------------------------------------------- preparation

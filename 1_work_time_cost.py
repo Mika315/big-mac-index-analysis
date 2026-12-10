@@ -1,12 +1,12 @@
 """
-Task 1 - Work time to afford one Big Mac (interactive).
+Question 1 - Work time to afford one Big Mac (interactive).
 
 * Bar chart: minutes of work at the average wage needed for one Big Mac, burger at the end of each bar.
 * Choose countries (search / select all / clear), year slider + Play to run through the years.
 * "How many Big Macs can my work buy?" - enter the minutes you worked, pick a country,
   and see how many burgers that work time buys there (and in the other selected countries).
 
-Reads bigmac_clean.csv (same folder), writes task1_work_minutes.html next to it.
+Reads bigmac_clean.csv (same folder), writes 1_work_time_cost.html next to it.
 """
 import base64
 import json
@@ -18,7 +18,7 @@ from plotly.offline import get_plotlyjs
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "data" / "processed" / "bigmac_clean.csv"
-OUTPUT = HERE / "task1_work_minutes.html"
+OUTPUT = HERE / "1_work_time_cost.html"
 MIN_COUNTRIES_PER_YEAR = 5
 DEFAULT_YEAR = 2020
 DEFAULT_COUNTRIES = ["Denmark", "Ireland", "Qatar", "Germany", "Lithuania", "Latvia",
