@@ -6,6 +6,8 @@ An interactive data analysis of purchasing power across 73 countries (2000–202
 
 **Tech stack:** Python · Pandas · NumPy · Plotly · Streamlit
 
+**Team project by:** Shani Levi, Naama Noyman, Mika Yamin
+
 ---
 
 ## Research questions
