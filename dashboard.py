@@ -48,15 +48,8 @@ CSS = f"""
                letter-spacing: .08em; text-transform: uppercase; }}
   .mc-hero h1 {{ color: {DARK}; font-weight: 700; margin: .5rem 0 .2rem; font-size: 2.1rem; }}
   .mc-hero p {{ margin: 0; font-size: 1.05rem; color: {GREY}; }}
-  .mc-insight {{ display: flex; gap: 16px; flex-wrap: wrap; margin-top: 18px; }}
-  .mc-about, .mc-findings {{ flex: 1 1 320px; background: {CREAM}; border-radius: 12px; padding: 12px 16px;
-                            color: {DARK}; font-size: .95rem; line-height: 1.55; }}
-  .mc-about {{ border-left: 5px solid {YELLOW}; }}
-  .mc-findings {{ border-left: 5px solid {RED}; }}
-  .mc-about > b, .mc-findings > b {{ display: block; margin-bottom: 4px; color: {DARK}; }}
-  .mc-hero .mc-about p {{ margin: 0; font-size: .95rem; color: {DARK}; }}
-  .mc-findings ul {{ margin: 0; padding-left: 18px; }}
-  .mc-findings li {{ margin-bottom: 3px; }}
+  .mc-about {{ margin-top: 12px; background: {CREAM}; border-left: 5px solid {YELLOW}; border-radius: 10px;
+               padding: 8px 14px; color: {DARK}; font-size: .93rem; line-height: 1.5; }}
   .mc-note {{ background: #fff; border-left: 6px solid {YELLOW}; border-radius: 10px;
              padding: 10px 14px; color: {DARK}; margin-bottom: 12px; }}
 
@@ -158,15 +151,9 @@ CURRENCY_SVG = """<svg viewBox="0 0 280 170" aria-hidden="true">
 
 
 # ---------------------------------------------------------------- helpers
-def hero(title: str, subtitle: str, kicker: str, about: str = "", findings: tuple = ()) -> None:
-    """Page header with an optional 'about this question' paragraph and key findings."""
-    extra = ""
-    if about or findings:
-        items = "".join(f"<li>{f}</li>" for f in findings)
-        extra = ('<div class="mc-insight">'
-                 + (f'<div class="mc-about"><b>About this question</b><p>{about}</p></div>' if about else "")
-                 + (f'<div class="mc-findings"><b>Key findings</b><ul>{items}</ul></div>' if findings else "")
-                 + "</div>")
+def hero(title: str, subtitle: str, kicker: str, about: str = "") -> None:
+    """Page header with an optional short 'about this question' paragraph."""
+    extra = f'<div class="mc-about"><b>About this question:</b> {about}</div>' if about else ""
     st.markdown(
         f'<div class="mc-hero"><span class="mc-kicker">{kicker}</span>'
         f"<h1>{title}</h1><p>{subtitle}</p>{extra}</div>",
@@ -174,15 +161,20 @@ def hero(title: str, subtitle: str, kicker: str, about: str = "", findings: tupl
     )
 
 
-@st.cache_data(show_spinner="Loading chart…")
 def team_html(script: str, html_rel: str) -> str:
-    """Return the team's HTML page as-is; run its script once if the HTML does not exist yet."""
+    """Return the chart's HTML page; run its script once if the HTML does not exist yet."""
     path = HERE / html_rel
     if not path.exists():
         # BROWSER=true -> the script's webbrowser.open() does nothing on the server
         subprocess.run([sys.executable, str(HERE / script)], cwd=HERE, check=True,
                        env={**os.environ, "BROWSER": "true"})
-    return path.read_text(encoding="utf-8")
+    return _read_html(str(path), path.stat().st_mtime)
+
+
+@st.cache_data(show_spinner="Loading chart…")
+def _read_html(path: str, mtime: float) -> str:
+    """Cached file read; the modification time is part of the cache key, so an updated chart is never stale."""
+    return Path(path).read_text(encoding="utf-8")
 
 
 def embed(script: str, html_rel: str, height: int, note: str = "") -> None:
@@ -279,41 +271,18 @@ def home() -> None:
 
 
 # ---------------------------------------------------------------- page texts (about + key findings)
-ABOUT_Q1 = ("A price in US dollars can hide how affordable a product really is: a Big Mac that looks cheap "
-            "may still be expensive for someone on a low wage. Here the price is measured in minutes of work "
-            "at the country's average hourly wage, which compares the real purchasing power of workers.")
-FINDINGS_Q1 = (
-    "In 2024 the median across 51 countries was about <b>21 minutes</b> of work per Big Mac.",
-    "Workers in the US, Switzerland and Denmark earn one in about <b>9 minutes</b>; in Egypt it takes "
-    "<b>187 minutes</b> and in Sri Lanka <b>393</b>.",
-    "Egypt's work time nearly doubled from 105 minutes (2015) to 187 (2024), as its currency lost value.",
-)
-ABOUT_Q2 = ("If the Big Mac gets more expensive faster than inflation, it is becoming pricier relative to other "
-            "goods in that country. Each country is measured from its first year in the data, and the charts "
-            "test whether currency moves, GDP per capita or region relate to the gap.")
-FINDINGS_Q2 = (
-    "In <b>62 of 70</b> countries the Big Mac price rose faster than cumulative inflation; the median "
-    "country is about <b>35% above</b> inflation.",
-    "Countries whose currency lost more than half its value against the US dollar show a much larger gap "
-    "(median <b>+64%</b>) than countries with stable currencies (<b>+30%</b>).",
-    "GDP per capita shows no clear link with the gap; Argentina and Lebanon are the extreme cases.",
-)
-ABOUT_Q3 = ("The GDP-adjusted Big Mac Index compares the actual US-dollar price of a Big Mac with the price "
-            "expected for a country at that income level. Above the expected price, the currency looks "
-            "overvalued against the dollar; below it, undervalued.")
-FINDINGS_Q3 = (
-    "In July 2026, <b>30</b> currencies looked overvalued and <b>31</b> undervalued (8 within ±5%).",
-    "Europe leans overvalued (median <b>+16%</b>), while Asia (<b>−24%</b>) and Africa (<b>−35%</b>) "
-    "lean undervalued.",
-    "Switzerland has stayed strongly overvalued (+49% in 2026); Japan flipped from <b>+26%</b> in 2000 to "
-    "<b>−47%</b> in 2026.",
-)
+ABOUT_Q1 = ("A dollar price can hide real affordability, so here the Big Mac is priced in minutes of work "
+            "at each country's average wage.")
+ABOUT_Q2 = ("Tracks whether the Big Mac got more expensive faster or slower than general inflation since each "
+            "country's first year, and whether currency moves, income or region relate to the gap.")
+ABOUT_Q3 = ("Compares the actual dollar price of a Big Mac with the GDP-adjusted expected price: above it, the "
+            "currency looks overvalued against the dollar; below it, undervalued.")
 
 # ---------------------------------------------------------------- content pages
 def page_t1() -> None:
     hero("Work Time Cost",
          "How many minutes of work does a Big Mac cost, by country and year?", "Question 1",
-         ABOUT_Q1, FINDINGS_Q1)
+         ABOUT_Q1)
     embed("1_work_time_cost.py", "1_work_time_cost.html", 1500,
           "Pick countries on the chart and press Play to run through the years.")
 
@@ -321,14 +290,14 @@ def page_t1() -> None:
 def page_t3a() -> None:
     hero("Price vs. Inflation \u00b7 Scatter view",
          "Did Big Mac prices keep pace with inflation? Select countries and compare.", "Question 2",
-         ABOUT_Q2, FINDINGS_Q2)
+         ABOUT_Q2)
     embed("2a_price_vs_inflation_scatter.py", "2a_price_vs_inflation_scatter.html", 980)
 
 
 def page_t3b() -> None:
     hero("Price vs. Inflation \u00b7 Heatmap view",
          "Cumulative gap between Big Mac price growth and inflation, by country and year.", "Question 2",
-         ABOUT_Q2, FINDINGS_Q2)
+         ABOUT_Q2)
     embed("2b_price_vs_inflation_heatmap.py", "2b_price_vs_inflation_heatmap.html", 980)
 
 
@@ -336,7 +305,7 @@ def page_t4() -> None:
     hero("Currency Valuation",
          "Is the local currency over- or undervalued against the US dollar? "
          "Actual vs. expected Big Mac price in USD over time.", "Question 3",
-         ABOUT_Q3, FINDINGS_Q3)
+         ABOUT_Q3)
     embed("3_currency_valuation.py", "3_currency_valuation.html", 1400,
           "Pick countries on the left. The shaded area between the solid and dashed lines is the valuation gap.")
 
