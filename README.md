@@ -4,6 +4,8 @@
 
 An interactive data analysis of purchasing power across 73 countries (2000–2026). It extends *The Economist*'s Big Mac Index with wage, inflation and GDP data. The project asks how many minutes of work a Big Mac costs, whether its price kept pace with inflation, and which currencies are over- or undervalued against the US dollar.
 
+### 🔗 [Live dashboard: big-mac-index-analysis.streamlit.app](https://big-mac-index-analysis.streamlit.app)
+
 **Tech stack:** Python · Pandas · NumPy · Plotly · Streamlit
 
 **Team project by:** Shani Levi, Naama Noyman, Mika Yamin
