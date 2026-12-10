@@ -261,35 +261,38 @@ def home() -> None:
 
 # ---------------------------------------------------------------- content pages
 def page_t1() -> None:
-    hero("Work minutes per Big Mac",
-         "How many minutes of work does a Big Mac cost, by country and year?", "Task 1")
-    embed("task1_work_minutes.py", "task1_work_minutes.html", 1500,
+    hero("Work Time Cost",
+         "How many minutes of work does a Big Mac cost, by country and year?", "Question 1")
+    embed("1_work_time_cost.py", "1_work_time_cost.html", 1500,
           "Pick countries on the chart and press Play to run through the years.")
 
 
 def page_t3a() -> None:
-    hero("Task 3 · Option A", "Team's comparison page: select countries and compare.", "Task 3")
-    embed("task3_alt_B_select.py", "task3_alt_B_select.html", 980)
+    hero("Price vs. Inflation \u00b7 Scatter view",
+         "Did Big Mac prices keep pace with inflation? Select countries and compare.", "Question 2")
+    embed("2a_price_vs_inflation_scatter.py", "2a_price_vs_inflation_scatter.html", 980)
 
 
 def page_t3b() -> None:
-    hero("Task 3 · Option B", "Team's heatmap: speed of work by country and year.", "Task 3")
-    embed("task3_alt_heatmap.py", "task3_alt_heatmap.html", 980)
+    hero("Price vs. Inflation \u00b7 Heatmap view",
+         "Cumulative gap between Big Mac price growth and inflation, by country and year.", "Question 2")
+    embed("2b_price_vs_inflation_heatmap.py", "2b_price_vs_inflation_heatmap.html", 980)
 
 
 def page_t4() -> None:
-    hero("Currency valuation over time",
-         "Percentage above or below the Big Mac fair value against the US dollar.", "Task 4")
-    embed("task4_currency_valuation_updated.py", "task4_currency_valuation_over_time.html", 1400,
-          "Each country has its own time axis and scale.")
+    hero("Currency Valuation",
+         "Is the local currency over- or undervalued against the US dollar? "
+         "Actual vs. expected Big Mac price in USD over time.", "Question 3")
+    embed("3_currency_valuation.py", "3_currency_valuation.html", 1400,
+          "Pick countries on the left. The shaded area between the solid and dashed lines is the valuation gap.")
 
 
 # ---------------------------------------------------------------- navigation
 home_p = st.Page(home, title="Home", icon=":material/home:", default=True)
-p_t1 = st.Page(page_t1, title="Work minutes", icon=":material/timer:")
-p_t3a = st.Page(page_t3a, title="Task 3 · Option A", icon=":material/compare_arrows:")
-p_t3b = st.Page(page_t3b, title="Task 3 · Option B", icon=":material/bar_chart:")
-p_t4 = st.Page(page_t4, title="Currency valuation", icon=":material/currency_exchange:")
+p_t1 = st.Page(page_t1, title="1 \u00b7 Work Time Cost", icon=":material/timer:", url_path="work-time-cost")
+p_t3a = st.Page(page_t3a, title="2a \u00b7 Price vs. Inflation (Scatter)", icon=":material/compare_arrows:", url_path="price-vs-inflation-scatter")
+p_t3b = st.Page(page_t3b, title="2b \u00b7 Price vs. Inflation (Heatmap)", icon=":material/bar_chart:", url_path="price-vs-inflation-heatmap")
+p_t4 = st.Page(page_t4, title="3 \u00b7 Currency Valuation", icon=":material/currency_exchange:", url_path="currency-valuation")
 
 st.markdown(CSS, unsafe_allow_html=True)
 st.navigation([home_p, p_t1, p_t3a, p_t3b, p_t4]).run()

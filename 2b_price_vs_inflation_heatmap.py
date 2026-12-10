@@ -1,8 +1,8 @@
 """
-Task 3 - Alternative design: heatmap (country x year) + linked detail view
+Question 2 - Price vs. inflation, heatmap view (country x year) + linked detail view
 "How did the Big Mac cost change over the years, and does the change match inflation?"
 
-Reads ONLY data/processed/bigmac_clean.csv, writes task3_alt_heatmap.html in the
+Reads ONLY data/processed/bigmac_clean.csv, writes 2b_price_vs_inflation_heatmap.html in the
 project folder (next to dashboard.py) and opens it in the browser.
 
 Encoding
@@ -33,7 +33,7 @@ CUR_THRESHOLD = 10    # currency markers: change vs. USD bigger than this, in %
 
 here = os.path.dirname(os.path.abspath(__file__))
 csv = next((a for a in sys.argv[1:] if a.endswith('.csv')), os.path.join(here, 'data', 'processed', 'bigmac_clean.csv'))
-out_html = os.path.join(here, 'task3_alt_heatmap.html')            # project folder, next to dashboard.py
+out_html = os.path.join(here, '2b_price_vs_inflation_heatmap.html')            # project folder, next to dashboard.py
 df = pd.read_csv(csv)
 
 # ---------------------------------------------------------------- preparation
