@@ -20,9 +20,10 @@ HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "data" / "processed" / "bigmac_clean.csv"
 OUTPUT = HERE / "1_work_time_cost.html"
 MIN_COUNTRIES_PER_YEAR = 5
-DEFAULT_YEAR = 2020
-DEFAULT_COUNTRIES = ["Denmark", "Ireland", "Qatar", "Germany", "Lithuania", "Latvia",
-                     "Chile", "Mexico", "China", "Jordan", "Vietnam", "Pakistan"]
+DEFAULT_YEAR = 2024
+# Default view: a readable mix of rich and emerging economies (users can select all)
+DEFAULT_COUNTRIES = ["United States", "Switzerland", "Israel", "Japan", "Germany",
+                     "Poland", "Mexico", "Brazil", "India", "Egypt"]
 
 # ---------------------------------------------------------------- data
 df = pd.read_csv(SOURCE, parse_dates=["date"])

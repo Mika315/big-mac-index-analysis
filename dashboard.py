@@ -48,11 +48,20 @@ CSS = f"""
                letter-spacing: .08em; text-transform: uppercase; }}
   .mc-hero h1 {{ color: {DARK}; font-weight: 700; margin: .5rem 0 .2rem; font-size: 2.1rem; }}
   .mc-hero p {{ margin: 0; font-size: 1.05rem; color: {GREY}; }}
+  .mc-insight {{ display: flex; gap: 16px; flex-wrap: wrap; margin-top: 18px; }}
+  .mc-about, .mc-findings {{ flex: 1 1 320px; background: {CREAM}; border-radius: 12px; padding: 12px 16px;
+                            color: {DARK}; font-size: .95rem; line-height: 1.55; }}
+  .mc-about {{ border-left: 5px solid {YELLOW}; }}
+  .mc-findings {{ border-left: 5px solid {RED}; }}
+  .mc-about > b, .mc-findings > b {{ display: block; margin-bottom: 4px; color: {DARK}; }}
+  .mc-hero .mc-about p {{ margin: 0; font-size: .95rem; color: {DARK}; }}
+  .mc-findings ul {{ margin: 0; padding-left: 18px; }}
+  .mc-findings li {{ margin-bottom: 3px; }}
   .mc-note {{ background: #fff; border-left: 6px solid {YELLOW}; border-radius: 10px;
              padding: 10px 14px; color: {DARK}; margin-bottom: 12px; }}
 
-  /* home page (RTL) */
-  .home {{ direction: rtl; text-align: right; font-family: "Segoe UI", Arial, sans-serif; color: {BROWN}; }}
+  /* home page */
+  .home {{ direction: ltr; text-align: left; font-family: "Segoe UI", Arial, sans-serif; color: {BROWN}; }}
   .home-hero {{ background: #fff; border-radius: 22px; padding: 30px 30px 26px;
                border-bottom: 8px solid {YELLOW}; box-shadow: 0 4px 14px rgba(90,46,18,.08); margin-bottom: 22px; }}
   .home-kicker {{ display: inline-block; background: {YELLOW}; color: {DARK}; font-weight: 700; border-radius: 999px;
@@ -61,7 +70,7 @@ CSS = f"""
   .home-hero p {{ margin: 0; font-size: 1.02rem; max-width: 760px; color: {GREY}; line-height: 1.6; }}
   .stats {{ display: flex; gap: 14px; flex-wrap: wrap; margin-top: 20px; }}
   .stat {{ flex: 1 1 160px; background: {CREAM}; border-radius: 16px; padding: 14px 18px;
-          border-right: 6px solid {RED}; }}
+          border-left: 6px solid {RED}; }}
   .stat .v {{ font-size: 2rem; font-weight: 900; color: {RED}; line-height: 1; }}
   .stat .l {{ font-size: .9rem; color: {BROWN}; margin-top: 4px; font-weight: 700; }}
 
@@ -73,12 +82,12 @@ CSS = f"""
   .qcard .art svg {{ width: 100%; height: auto; display: block; }}
   .qcard p {{ margin: 0 0 8px; color: {GREY}; font-size: .92rem; }}
 
-  .info {{ background: #fff; border-radius: 16px; padding: 16px 18px; border-right: 6px solid {YELLOW};
+  .info {{ background: #fff; border-radius: 16px; padding: 16px 18px; border-left: 6px solid {YELLOW};
           min-height: 190px; }}
   .info h3 {{ margin: 0 0 6px; font-size: 1.05rem; font-weight: 900; color: {BROWN}; }}
   .info p {{ margin: 0; font-size: .94rem; color: {BROWN}; line-height: 1.6; }}
   .sources {{ margin-top: 18px; background: #fff; border-radius: 16px; padding: 12px 18px;
-             border-right: 8px solid {RED}; color: {BROWN}; font-weight: 700; }}
+             border-left: 8px solid {RED}; color: {BROWN}; font-weight: 700; }}
 
   /* home page buttons: the page links, styled as red pills */
   div[data-testid="stPageLink"] a {{ background: {RED} !important; color: #fff !important; border-radius: 999px;
@@ -140,19 +149,27 @@ CURRENCY_SVG = """<svg viewBox="0 0 280 170" aria-hidden="true">
 <rect x="8" y="52" width="84" height="14" rx="6" fill="#7A4A26"/>
 <path d="M10 68 L90 68 Q90 80 80 80 L20 80 Q10 80 10 68 Z" fill="#E8A045"/>
 </g>
-<text x="28" y="118" font-size="12" font-weight="800" fill="#DA291C">בחסר</text>
-<text x="252" y="118" text-anchor="end" font-size="12" font-weight="800" fill="#5A2E12">ביתר</text>
+<text x="28" y="118" font-size="12" font-weight="800" fill="#DA291C">Under</text>
+<text x="252" y="118" text-anchor="end" font-size="12" font-weight="800" fill="#5A2E12">Over</text>
 <path d="M40 148 L120 148" stroke="#DA291C" stroke-width="4" stroke-linecap="round"/>
 <path d="M240 148 L160 148" stroke="#5A2E12" stroke-width="4" stroke-linecap="round"/>
-<text x="140" y="166" text-anchor="middle" font-size="12" font-weight="800" fill="#7A7267">מול הדולר האמריקאי</text>
+<text x="140" y="166" text-anchor="middle" font-size="12" font-weight="800" fill="#7A7267">vs. the US dollar</text>
 </svg>"""
 
 
 # ---------------------------------------------------------------- helpers
-def hero(title: str, subtitle: str, kicker: str) -> None:
+def hero(title: str, subtitle: str, kicker: str, about: str = "", findings: tuple = ()) -> None:
+    """Page header with an optional 'about this question' paragraph and key findings."""
+    extra = ""
+    if about or findings:
+        items = "".join(f"<li>{f}</li>" for f in findings)
+        extra = ('<div class="mc-insight">'
+                 + (f'<div class="mc-about"><b>About this question</b><p>{about}</p></div>' if about else "")
+                 + (f'<div class="mc-findings"><b>Key findings</b><ul>{items}</ul></div>' if findings else "")
+                 + "</div>")
     st.markdown(
         f'<div class="mc-hero"><span class="mc-kicker">{kicker}</span>'
-        f"<h1>{title}</h1><p>{subtitle}</p></div>",
+        f"<h1>{title}</h1><p>{subtitle}</p>{extra}</div>",
         unsafe_allow_html=True,
     )
 
@@ -177,27 +194,28 @@ def embed(script: str, html_rel: str, height: int, note: str = "") -> None:
 # ---------------------------------------------------------------- home page
 QUESTIONS = [
     # (number, title, text, art, page key)
-    ("שאלה 1 · זמן", "כמה דקות עבודה עולה ביג מאק אחד?",
-     "השכר הממוצע בכל מדינה, נמדד בזמן שלוקח להרוויח ביג מאק אחד.", CLOCK_SVG, "t1"),
-    ("שאלה 2 · מחיר ואינפלציה", "האם מחיר הביג מאק עלה באותו קצב כמו האינפלציה?",
-     "הקו האדום הוא מחיר הביג מאק, והקו המקווקו הוא האינפלציה, שנה אחר שנה.", PRICE_SVG, "t3a"),
-    ("שאלה 3 · מטבע", "האם המטבע מוערך ביתר או בחסר מול הדולר?",
-     "אילו מטבעות זולים ואילו יקרים, ביחס לביג מאק.", CURRENCY_SVG, "t4"),
+    ("Question 1 · Time", "How many minutes of work does one Big Mac cost?",
+     "The average wage in each country, measured as the time it takes to earn one Big Mac.", CLOCK_SVG, "t1"),
+    ("Question 2 · Price & inflation", "Did the Big Mac price rise at the same pace as inflation?",
+     "The red line is the Big Mac price and the dashed line is inflation, year by year.", PRICE_SVG, "t3a"),
+    ("Question 3 · Currency", "Is the currency over- or undervalued against the US dollar?",
+     "Which currencies are cheap and which are expensive, measured in Big Macs.", CURRENCY_SVG, "t4"),
 ]
 
-BUTTONS = {"t1": "לפתיחת דקות העבודה", "t3a": "לפתיחת מחיר ואינפלציה", "t4": "לפתיחת שערי המטבע"}
+BUTTONS = {"t1": "Explore work time", "t3a": "Explore price & inflation", "t4": "Explore currencies"}
 
 INFO_CARDS = [
-    ("למה דווקא ביג מק?",
-     "הביג מק נמכר במדינות רבות בעולם ומיוצר באופן דומה יחסית. מחירו משקף מגוון עלויות מקומיות, "
-     "כגון שכר עבודה, חומרי גלם, שכירות ומיסוי, ולכן הוא מהווה בסיס מעניין להשוואה בין כלכלות."),
-    ("מה כלכלנים לומדים מהמדד?",
-     "המדד מסייע להמחיש את עקרון שוויון כוח הקנייה (PPP) ולזהות פערים אפשריים בין שערי החליפין בפועל "
-     "לבין השערים המשתמעים ממחירי המוצר. הוא אינו מדד כלכלי מושלם, אך מהווה כלי פשוט להמחשת תופעות "
-     "כלכליות מורכבות."),
-    ("הידעת?",
-     "מדד הביג מק התחיל בשנת 1986 כהמחשה קלילה לתיאוריה כלכלית, והפך לאחד המדדים הכלכליים המוכרים "
-     "בעולם. אפילו נולד בעקבותיו מונח בשם Burgernomics – כלכלה באמצעות המבורגרים."),
+    ("Why the Big Mac?",
+     "The Big Mac is sold in many countries and made in a fairly similar way everywhere. Its price reflects "
+     "a range of local costs, such as wages, ingredients, rent and taxes, which makes it an interesting "
+     "basis for comparing economies."),
+    ("What do economists learn from it?",
+     "The index illustrates purchasing power parity (PPP) and helps spot gaps between actual exchange rates "
+     "and the rates implied by Big Mac prices. It is not a perfect economic measure, but it is a simple way "
+     "to illustrate complex economic effects."),
+    ("Did you know?",
+     "The Big Mac Index began in 1986 as a light-hearted illustration of economic theory and became one of "
+     "the best-known economic indicators in the world. It even gave rise to a term: Burgernomics."),
 ]
 
 
@@ -211,16 +229,16 @@ def home() -> None:
         flat(f"""
         <div class="home">
           <div class="home-hero">
-            <span class="home-kicker">מדד הביג מק</span>
-            <h1>מה המבורגר אחד יכול לספר לנו על הכלכלה העולמית?</h1>
-            <p>בשנת 1986 פרסם המגזין The Economist לראשונה את מדד הביג מק (Big Mac Index), שהפך המבורגר פשוט
-            לכלי להשוואה כלכלית בין מדינות. באמצעות השוואת מחירו של אותו מוצר ברחבי העולם, ניתן לבחון פערים
-            בכוח הקנייה ובהערכת שווי מטבעות. המחקר שלנו מרחיב את המדד המקורי באמצעות שילוב נתוני שכר,
-            אינפלציה ותוצר לנפש.</p>
+            <span class="home-kicker">The Big Mac Index</span>
+            <h1>What can one burger tell us about the global economy?</h1>
+            <p>In 1986, The Economist first published the Big Mac Index, turning a simple burger into a tool
+            for comparing economies. Comparing the price of the same product around the world reveals gaps in
+            purchasing power and currency valuation. Our analysis extends the original index with wage,
+            inflation and GDP per capita data.</p>
             <div class="stats">
-              <div class="stat"><div class="v">73</div><div class="l">מדינות</div></div>
-              <div class="stat"><div class="v">2000–2026</div><div class="l">שנים</div></div>
-              <div class="stat"><div class="v">3</div><div class="l">שאלות מחקר</div></div>
+              <div class="stat"><div class="v">73</div><div class="l">Countries</div></div>
+              <div class="stat"><div class="v">2000–2026</div><div class="l">Years</div></div>
+              <div class="stat"><div class="v">3</div><div class="l">Research questions</div></div>
             </div>
           </div>
         </div>
@@ -254,35 +272,71 @@ def home() -> None:
             )
 
     st.markdown(
-        flat('<div class="home sources"><b>מקורות הנתונים:</b> The Economist · World Bank · OECD · ILO</div>'),
+        flat('<div class="home sources"><b>Data sources:</b> The Economist · World Bank · OECD · ILO</div>'),
         unsafe_allow_html=True,
     )
 
 
+
+# ---------------------------------------------------------------- page texts (about + key findings)
+ABOUT_Q1 = ("A price in US dollars can hide how affordable a product really is: a Big Mac that looks cheap "
+            "may still be expensive for someone on a low wage. Here the price is measured in minutes of work "
+            "at the country's average hourly wage, which compares the real purchasing power of workers.")
+FINDINGS_Q1 = (
+    "In 2024 the median across 51 countries was about <b>21 minutes</b> of work per Big Mac.",
+    "Workers in the US, Switzerland and Denmark earn one in about <b>9 minutes</b>; in Egypt it takes "
+    "<b>187 minutes</b> and in Sri Lanka <b>393</b>.",
+    "Egypt's work time nearly doubled from 105 minutes (2015) to 187 (2024), as its currency lost value.",
+)
+ABOUT_Q2 = ("If the Big Mac gets more expensive faster than inflation, it is becoming pricier relative to other "
+            "goods in that country. Each country is measured from its first year in the data, and the charts "
+            "test whether currency moves, GDP per capita or region relate to the gap.")
+FINDINGS_Q2 = (
+    "In <b>62 of 70</b> countries the Big Mac price rose faster than cumulative inflation; the median "
+    "country is about <b>35% above</b> inflation.",
+    "Countries whose currency lost more than half its value against the US dollar show a much larger gap "
+    "(median <b>+64%</b>) than countries with stable currencies (<b>+30%</b>).",
+    "GDP per capita shows no clear link with the gap; Argentina and Lebanon are the extreme cases.",
+)
+ABOUT_Q3 = ("The GDP-adjusted Big Mac Index compares the actual US-dollar price of a Big Mac with the price "
+            "expected for a country at that income level. Above the expected price, the currency looks "
+            "overvalued against the dollar; below it, undervalued.")
+FINDINGS_Q3 = (
+    "In July 2026, <b>30</b> currencies looked overvalued and <b>31</b> undervalued (8 within ±5%).",
+    "Europe leans overvalued (median <b>+16%</b>), while Asia (<b>−24%</b>) and Africa (<b>−35%</b>) "
+    "lean undervalued.",
+    "Switzerland has stayed strongly overvalued (+49% in 2026); Japan flipped from <b>+26%</b> in 2000 to "
+    "<b>−47%</b> in 2026.",
+)
+
 # ---------------------------------------------------------------- content pages
 def page_t1() -> None:
     hero("Work Time Cost",
-         "How many minutes of work does a Big Mac cost, by country and year?", "Question 1")
+         "How many minutes of work does a Big Mac cost, by country and year?", "Question 1",
+         ABOUT_Q1, FINDINGS_Q1)
     embed("1_work_time_cost.py", "1_work_time_cost.html", 1500,
           "Pick countries on the chart and press Play to run through the years.")
 
 
 def page_t3a() -> None:
     hero("Price vs. Inflation \u00b7 Scatter view",
-         "Did Big Mac prices keep pace with inflation? Select countries and compare.", "Question 2")
+         "Did Big Mac prices keep pace with inflation? Select countries and compare.", "Question 2",
+         ABOUT_Q2, FINDINGS_Q2)
     embed("2a_price_vs_inflation_scatter.py", "2a_price_vs_inflation_scatter.html", 980)
 
 
 def page_t3b() -> None:
     hero("Price vs. Inflation \u00b7 Heatmap view",
-         "Cumulative gap between Big Mac price growth and inflation, by country and year.", "Question 2")
+         "Cumulative gap between Big Mac price growth and inflation, by country and year.", "Question 2",
+         ABOUT_Q2, FINDINGS_Q2)
     embed("2b_price_vs_inflation_heatmap.py", "2b_price_vs_inflation_heatmap.html", 980)
 
 
 def page_t4() -> None:
     hero("Currency Valuation",
          "Is the local currency over- or undervalued against the US dollar? "
-         "Actual vs. expected Big Mac price in USD over time.", "Question 3")
+         "Actual vs. expected Big Mac price in USD over time.", "Question 3",
+         ABOUT_Q3, FINDINGS_Q3)
     embed("3_currency_valuation.py", "3_currency_valuation.html", 1400,
           "Pick countries on the left. The shaded area between the solid and dashed lines is the valuation gap.")
 
