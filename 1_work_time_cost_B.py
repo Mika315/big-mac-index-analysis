@@ -1,106 +1,96 @@
- const series=d3.range(years[0],years.at(-1)+1).map(y=>history.find(d=>d.y===y));
- const pair=(s,v)=>'<div class="line spread"><span>'+s+'</span><b>'+v+'</b></div>';
- tip.innerHTML+='<strong>'+fmt(a.m)+' min</strong> · '+a.region+
- pair('World rank', (all.indexOf(a)+1)+' / '+all.length)+
- pair('Regional rank', (all.filter(d=>d.region===a.region).indexOf(a)+1)+' / '+all.filter(d=>d.region===a.region).length)+
- pair('Big Mac',fmt(a.price)+' '+a.currency+' · $'+fmt(a.usd))+
- pair('Hourly wage',fmt(a.wage)+' '+a.currency)+pair('GDP per capita',a.gdp?'$'+fmt(Math.round(a.gdp)):'—')+
- pair('Population',a.pop?fmt(a.pop/1e6)+'M':'—')+pair('Inflation',a.infl==null?'—':fmt(a.infl)+'%')+
- pair('Minutes vs. prior year',prev?d3.format('+.1%')(a.m/prev.m-1):'—')+
- '<small>Minutes · '+years[0]+'–'+years.at(-1)+' · peak '+fmt(d3.max(history,d=>d.m))+'</small><svg viewBox="0 0 258 56"><path style="stroke:#83d5bc;stroke-width:2" fill="none" d="'+line(series)+'"/>'+history.map(d=>'<circle cx="'+X(d.y)+'" cy="'+Y(d.m)+'" r="'+(d===a?4:1.4)+'" fill="'+(d===a?'orange':'white')+'"/>').join('')+'</svg><small>'+a.source+' · '+(a.sub||'')+(a.estimated?' · interpolated wage':'')+'</small>'+(a.m>1000?'<br>⚠ Extreme value. Verify wage units.':'');
- }
- if(e?.currentTarget.closest('#map')){
- const row=document.querySelector('.row.hot'),box=$('rows');
- if(row)box.scrollTop+=row.getBoundingClientRect().top-box.getBoundingClientRect().top-box.clientHeight/2;
- }
- tip.hidden=false;
- if(pinned){
-  tip.classList.add('locked');
-  tip.insertAdjacentHTML('afterbegin','<div class="line spread pinHead"><b>Pinned</b><button id="closePin">Close ×</button></div>');
-  $('closePin').onclick=unpin;
-  tip.style.left=Math.max(4,Math.min(innerWidth-tip.offsetWidth-5,pinned.x))+'px';
-  tip.style.top=Math.max(4,Math.min(innerHeight-tip.offsetHeight-5,pinned.y))+'px';
-  return;
- }
- tip.style.left=Math.max(3,e.clientX<innerWidth/2?e.clientX+14:e.clientX-tip.offsetWidth-14)+'px';
- tip.style.top=Math.max(3,Math.min(innerHeight-tip.offsetHeight-5,e.clientY-70))+'px';
-}
+"""Run next to data/processed/bigmac_clean.csv to build an offline map."""
+from pathlib import Path
+import json, urllib.request, webbrowser
+import pandas as pd
 
-function unpin(){
- pinned=null;
- $('tip').classList.remove('locked');
- clearHover();
-}
-function pin(e,d){
- if(pinned?.id===d.id){unpin();return}
- if(!list.some(a=>a.id===d.id)&&all.some(a=>a.id===d.id))return;
- unpin();
- show(e,d.id,d.name);
- const rect=$('tip').getBoundingClientRect();
- pinned={id:d.id,name:d.name,x:rect.x,y:rect.y};
- show(null,d.id,d.name);
-}
-function bind(s){
- s.attr('data-code',d=>d.id)
-  .on('pointerenter',(e,d)=>{if(!pinned)show(e,d.id,d.name)})
-  .on('pointerleave',()=>{if(!pinned)clearHover()})
-  .on('click',pin);
-}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')unpin()});
-window.addEventListener('resize',()=>{if(pinned)show(null,pinned.id,pinned.name)});
-bind(shapes);bind(dots);
-function filter(){
- clearHover();
+HERE = Path(__file__).resolve().parent
+SOURCE = HERE / "data/processed/bigmac_clean.csv"
+OUTPUT = HERE / "work_time_map.html"
+ASSETS = HERE / "data/map_assets"
+ASSETS.mkdir(exist_ok=True, parents=True)
+DEFAULT_YEAR = 2024
+MIN_COUNTRIES_PER_YEAR = 5
 
- [...$('bands').children].forEach((b,i)=>{b.classList.toggle('active',i===selected+1);b.setAttribute('aria-pressed',i===selected+1)});
- labels.selectAll('text').style('fill',f=>list.some(d=>d.id===f.id)?null:'#607069');
- $('count').textContent=list.filter(inside).length+' of '+list.length+' in range';
- const lookup=new Map(list.map(a=>[a.id,a]));
- for(const s of [shapes,dots])s.attr('fill',f=>lookup.has(f.id)?color(lookup.get(f.id).m):all.some(a=>a.id===f.id)?'#f3f5f4':'#d7deda').classed('dim',f=>lookup.has(f.id)&&!inside(lookup.get(f.id)));
- dots.style('display',f=>lookup.has(f.id)?null:'none');
- d3.selectAll('.row').classed('dim',d=>!inside(d));
- if(pinned)show(null,pinned.id,pinned.name);
-}
-function render(){
+df = pd.read_csv(SOURCE, parse_dates=["date"])
+bad_sa = df.name.eq("South Africa") & df.date.between("2016-01-01", "2017-07-01")
+df.loc[bad_sa, ["hourly_wage", "minutes_work_avg_wage"]] = pd.NA
+panel = (df.sort_values("date").groupby(["iso_a3","year"], as_index=False)
+         .last().dropna(subset=["minutes_work_avg_wage"]))
+counts = panel.groupby("year").name.nunique()
+years = [int(y) for y in counts[counts >= MIN_COUNTRIES_PER_YEAR].index]
+if not years:
+    raise ValueError("No years with sufficient coverage")
+panel = panel[panel.year.isin(years)].copy()
+fields = dict(iso_a3="id",year="y",name="name",region="region",sub_region="sub",
+              currency_code="currency",dollar_price="usd",local_price="price",
+              hourly_wage="wage",minutes_work_avg_wage="m",gdp_per_capita="gdp",
+              cpi_inflation_pct="infl",population="pop",wage_source="source",
+              wage_interpolated="estimated")
+panel = panel[list(fields)].rename(columns=fields)
+panel["m"] = panel.m.map(lambda n: round(float(n),2))
 
- year=years[+$('timeline').value];$('year').textContent=year;
- all=data.filter(a=>a.y===year).sort((a,b)=>a.m-b.m);
- list=all.filter(a=>region==='World'||a.region===region);
- $('title').textContent=region+' · '+year;
- for(const b of $('regions').children)b.classList.toggle('active',region===b.textContent);
- const cap=Math.min(500,d3.max(list,d=>d.m)||1);
- $('ranknote').textContent=list.length?'Minutes · #1 = shortest'+(list.some(d=>d.m>500)?' · // capped at 500':''):'No data for this region and year';
+def asset(name,url):
+    file = ASSETS / name
+    if not file.exists():
+        with urllib.request.urlopen(url,timeout=60) as response:
+            file.write_bytes(response.read())
+    return file.read_text(encoding="utf-8")
 
- const q=$('search').value.trim().toLowerCase();
- const shown=list.filter(a=>a.name.toLowerCase().includes(q)||a.id.toLowerCase()===q);
- const mode=$('sort').selectedIndex;
- if(mode>=2)shown.sort((a,b)=>a.name.localeCompare(b.name,'en'));
- if(mode%2)shown.reverse();
- if(!shown.length&&list.length)$('ranknote').textContent='No match in '+region+' for '+year;
- const rows=d3.select('#rows').selectAll('.row').data(shown,d=>d.id).join('div').attr('class','row').html(a=>'<small>'+(list.indexOf(a)+1)+'</small><span>'+a.name+'</span><i style="background:'+color(a.m)+';width:'+Math.min(100,100*a.m/cap)+'%"></i><b>'+(a.m>500?'// ':'')+fmt(a.m)+'</b>');
- bind(rows);$('rows').scrollTop=0;filter();
-}
+cdn = "https://cdn.jsdelivr.net/npm/d3@7.9.0/"
+d3 = asset("d3.min.js",cdn+"dist/d3.min.js")
+license_text = asset("d3-license.txt",cdn+"LICENSE")
+geo = json.loads(asset("world.geojson","https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson"))
+world = []
+for f in geo["features"]:
+    p = f["properties"]
+    if p["ADM0_A3"] != "ATA":
+        world.append(dict(type="Feature",id=p["ADM0_A3"],name=p["NAME"],
+                          region=p["REGION_UN"],point=[p["LABEL_X"],p["LABEL_Y"]],
+                          geometry=f["geometry"]))
+html = r"""
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Big Mac • Work minutes atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#123b35;font:14px Arial,sans-serif}main{max-width:1450px;margin:auto;padding:2vw}h1{font: bold clamp(27px,3vw,46px) Georgia;margin:10px 0}small,p,footer{color:#556d69;line-height:1.5}small{font-size:13px}header{font-weight:bold;letter-spacing:2px;font-size:12px;color:#087965}nav,.line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}nav{margin:22px 0 14px}button,select{border:1px solid #d6e1dc;color:inherit;background:white;font:inherit;padding:9px 14px;border-radius:20px;cursor:pointer}button:hover,.hot{background:#fff0c7}button.active,#play{color:white;background:#105448}section{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px}article,aside,.time{background:white;border:1px solid #dde6df;border-radius:18px;padding:18px;min-width:0}article{display:flex;flex-direction:column;justify-content:space-between}h2{font-size:18px;margin:0 0 6px}.spread{justify-content:space-between}#map{width:100%;display:block
+@media(max-width:900px){section{grid-template-columns:1fr}#rows{height:300px}.time{gap:6px;padding:10px}article,aside{padding:12px}nav button{padding:7px 10px}}
 
-$('search').oninput=render;
-$('sort').onchange=render;
-function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
-$('timeline').oninput=()=>{stop();render()};
-$('play').onclick=()=>{
- if(timer)return stop();
+#bands{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#bands button{border-radius:7px;padding:10px 9px;font-weight:600}
+#bands i,.grey{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:middle;margin-right:6px;border:1px solid #0001}
+.grey{background:#d7deda}
+.names text{font:600 14px Arial;text-anchor:middle;fill:#193e32;stroke:white;stroke-width:3px;paint-order:stroke;cursor:pointer}
+.names text.hot{fill:#8c4200;stroke:#ffeaa3!important;stroke-width:4px!important}
+.names line,.names circle{pointer-events:none}
+#search{padding:10px;border-radius:7px;border:1px solid #bfcfc7;width:100%;font:inherit;margin:9px 0}
+#rows{height:405px}.row{font-size:14px;min-height:36px}
+.row.dim{opacity:1;color:#61756c}.row.dim i{opacity:.17}
+.row.hot i{opacity:1}.row.hot{color:#123b35}
+#map{overflow:hidden}#tip{font-size:13px}
+@media(max-width:750px){.viewport{overflow:auto}#map.regional{min-width:850px}}
 
- if(year===years.at(-1)){$('timeline').value=0;render()}
- $('play').textContent='Ⅱ Pause';
- timer=setInterval(()=>{$('timeline').value=years.indexOf(year)+1;render();if(year===years.at(-1))stop()},1500);
-};
-zoom();render();
-</script></html>
-"""
-html = (html.replace("/*DATA*/",panel.to_json(orient="records"))
-        .replace("/*WORLD*/",json.dumps(world,separators=(",",":")))
-        .replace("/*YEARS*/",json.dumps(years))
-        .replace("/*DEFAULT*/",str(DEFAULT_YEAR if DEFAULT_YEAR in years else years[-1]))
-        .replace("/*D3*/",d3))
-OUTPUT.write_text(html+"\n<!-- "+license_text+" -->",encoding="utf-8")
-print("Created",OUTPUT)
-if __name__ == "__main__":
-    webbrowser.open(OUTPUT.as_uri())
+#tip.locked{pointer-events:auto;max-height:90vh;overflow:auto;border:2px solid #ffda88}
+#closePin{padding:4px 10px;background:transparent;color:white;border-color:#ffffff80}
+#tip .pinHead{color:#ffda88;margin-bottom:10px}
+#toggleNames{padding:7px 14px}
+#map [data-code]{cursor:pointer}
+</style>
+<main><header>BIG MAC INDEX &nbsp; / &nbsp; PURCHASING POWER</header>
+<h1>How long does it take to earn a Big Mac?</h1>
+<small>Minutes of work at the local average wage · Hover for details. Click a country or ranking row to pin its information.</small>
+<div class="line spread"><nav id="regions"></nav><button id="toggleNames"></button></div>
+<section><article>
+<div class="line spread"><h2 id="title"></h2><small id="count"></small></div>
+
+<div class="viewport"><svg id="map" viewBox="0 0 900 450" aria-label="Work minutes by country"><g></g></svg>
+</div>
+<div><div class="line spread"><b>Highlight by work time</b><small><i class="grey"></i>No data</small></div>
+<div id="bands"></div><small>Choose a time range to highlight countries. Select All times to reset.</small></div>
+</article><aside><div class="line spread"><h2>Country ranking</h2><select id="sort" aria-label="Sort countries"><option>Shortest first</option><option>Longest first</option><option>Name A–Z</option><option>Name Z–A</option></select></div>
+<input id="search" type="search" placeholder="Find a country in this list" aria-label="Search ranking">
+<small id="ranknote"></small><div id="rows"></div></aside></section>
+
+<div class="time"><button id="play">▶ Play</button><strong id="year"></strong><small id="first"></small><input id="timeline" type="range" min="0" aria-label="Year"><small id="last"></small></div>
+<footer>Last available work time by year. Each interval includes its lower bound only. Ranking uses all countries with data in the current view. Small locations use dots.<br>Sources: The Economist · OECD · ILO · World Bank · Natural Earth · D3.js</footer>
+</main><div id="tip" hidden></div>
+<script>/*D3*/</script>
+<script>
