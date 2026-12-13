@@ -2,9 +2,8 @@
 Question 1B - Interactive Big Mac Work Time Map.
 
 Features:
-- Elliptical world map
-- Regional zoom
-- Show / Hide country names
+- Equal Earth world map
+- Smooth animated regional zoom
 - Interactive country ranking
 - Alphabetical sorting
 - Country search
@@ -82,7 +81,7 @@ df.loc[
 # 4. ONE OBSERVATION PER COUNTRY PER YEAR
 # ============================================================
 
-# Consistent with Question 1.
+# Same preprocessing as Question 1.
 
 panel = (
     df.sort_values("date")
@@ -111,7 +110,6 @@ years = sorted(
 )
 
 if not years:
-
     raise ValueError(
         "No years contain enough countries."
     )
@@ -128,7 +126,7 @@ default_year = (
 
 
 # ============================================================
-# 6. PREPARE DATA FOR JAVASCRIPT
+# 6. PREPARE DATA
 # ============================================================
 
 fields = {
@@ -186,7 +184,7 @@ data_json = panel.to_json(
 
 
 # ============================================================
-# 7. DOWNLOAD AND CACHE MAP ASSETS
+# 7. LOAD MAP ASSETS
 # ============================================================
 
 def load_asset(filename, url):
@@ -265,10 +263,9 @@ for feature in geo["features"]:
 
     country_code = properties["ADM0_A3"]
 
-    # Remove Antarctica
+    # Remove Antarctica.
 
     if country_code == "ATA":
-
         continue
 
     world.append({
@@ -278,8 +275,6 @@ for feature in geo["features"]:
         "id": country_code,
 
         "name": properties["NAME"],
-
-        "region": properties["REGION_UN"],
 
         "point": [
 
@@ -302,7 +297,7 @@ world_json = json.dumps(
 
 
 # ============================================================
-# 9. HTML
+# 9. HTML DASHBOARD
 # ============================================================
 
 html = r"""
@@ -367,7 +362,7 @@ h2 {
     color: #596779;
     font-size: 14px;
     line-height: 1.7;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
 }
 
 button {
@@ -378,7 +373,10 @@ button {
     padding: 10px 16px;
     font: inherit;
     cursor: pointer;
-    transition: background 0.2s;
+    transition:
+        background 0.2s,
+        color 0.2s,
+        border-color 0.2s;
 }
 
 button:hover {
@@ -406,44 +404,22 @@ input[type="range"] {
     cursor: pointer;
 }
 
-small {
-    color: #62736b;
-    line-height: 1.5;
-}
-
 
 /* ========================================================= */
 /* REGION BUTTONS                                            */
 /* ========================================================= */
 
-.top-controls {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 16px;
-}
-
 #regionButtons {
     display: flex;
+    justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 10px;
+    margin-bottom: 18px;
 }
 
-#toggleNames {
-    border: 1px solid #236c43;
-    color: #236c43;
-    background: white;
-    font-weight: bold;
-}
-
-#toggleNames:hover {
-    background: #e5f3e9;
-}
-
-#toggleNames.names-on {
-    background: #e5f3e9;
+#regionButtons button {
+    min-width: 95px;
 }
 
 
@@ -493,20 +469,26 @@ small {
 .map-viewport {
     width: 100%;
     overflow: hidden;
+    background: white;
+    border-radius: 8px;
 }
 
 #map {
-    width: 100%;
     display: block;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
     background: white;
 }
 
 .country {
-    stroke: white;
-    stroke-width: 0.7px;
+    stroke: #ffffff;
+    stroke-width: 0.75px;
     vector-effect: non-scaling-stroke;
     cursor: pointer;
-    transition: opacity 0.2s;
+    transition:
+        opacity 0.3s ease,
+        fill 0.35s ease;
 }
 
 .country.highlight {
@@ -518,45 +500,17 @@ small {
 .country-marker {
     stroke: white;
     stroke-width: 0.8px;
+    vector-effect: non-scaling-stroke;
     cursor: pointer;
+    transition:
+        opacity 0.3s ease,
+        fill 0.35s ease;
 }
 
 .country-marker.highlight {
     stroke: #f39c12;
     stroke-width: 2.5px;
     opacity: 1 !important;
-}
-
-.country-label {
-    font-family: Arial, sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    text-anchor: middle;
-    fill: #173c2d;
-    stroke: white;
-    stroke-width: 3px;
-    paint-order: stroke;
-    cursor: pointer;
-}
-
-.country-label.highlight {
-    fill: #a25900 !important;
-    stroke: #ffe8ad;
-    stroke-width: 4px;
-}
-
-.label-line {
-    stroke: #667c70;
-    stroke-width: 0.8px;
-    fill: none;
-    pointer-events: none;
-}
-
-.label-point {
-    fill: #274b3c;
-    stroke: white;
-    stroke-width: 0.5px;
-    pointer-events: none;
 }
 
 
@@ -629,7 +583,7 @@ small {
 
 
 /* ========================================================= */
-/* RANKING                                                   */
+/* COUNTRY RANKING                                           */
 /* ========================================================= */
 
 #search {
@@ -691,7 +645,9 @@ small {
 .rank-bar {
     height: 13px;
     border-radius: 3px;
-    transition: opacity 0.2s;
+    transition:
+        opacity 0.25s,
+        width 0.4s;
 }
 
 .rank-value {
@@ -718,7 +674,7 @@ small {
 
 
 /* ========================================================= */
-/* TIMELINE                                                  */
+/* TIME SLIDER                                               */
 /* ========================================================= */
 
 .time-panel {
@@ -757,7 +713,7 @@ small {
 
 
 /* ========================================================= */
-/* TOOLTIP                                                   */
+/* INFORMATION WINDOW                                        */
 /* ========================================================= */
 
 #tooltip {
@@ -912,16 +868,17 @@ small {
         font-size: 22px;
     }
 
-}
-
-@media (max-width: 750px) {
-
-    .map-viewport {
-        overflow-x: auto;
+    #regionButtons button {
+        min-width: auto;
+        padding: 8px 12px;
     }
 
-    #map.names-visible {
-        min-width: 800px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
     }
 
 }
@@ -957,25 +914,15 @@ small {
 
     <!-- REGION SELECTION -->
 
-    <div class="top-controls">
-
-        <div id="regionButtons"></div>
-
-        <button id="toggleNames">
-
-            Show country names
-
-        </button>
-
-    </div>
+    <div id="regionButtons"></div>
 
 
-    <!-- MAIN LAYOUT -->
+    <!-- MAIN DASHBOARD -->
 
     <div class="layout">
 
 
-        <!-- MAP -->
+        <!-- WORLD MAP -->
 
         <section class="panel map-panel">
 
@@ -1038,7 +985,7 @@ small {
         </section>
 
 
-        <!-- RANKING -->
+        <!-- COUNTRY RANKING -->
 
         <aside class="panel">
 
@@ -1130,7 +1077,7 @@ small {
     </section>
 
 
-    <!-- SOURCES -->
+    <!-- DATA SOURCES -->
 
     <div class="source">
 
@@ -1199,13 +1146,7 @@ let regionalLookup = new Map();
 
 let pinnedCountry = null;
 
-let currentProjection = null;
-
-const labelState = {
-
-    World: false
-
-};
+let isZooming = false;
 
 const width = 900;
 
@@ -1216,12 +1157,6 @@ const tooltip = d3.select("#tooltip");
 const mapGroup = d3.select("#mapGroup");
 
 const yearSlider = document.getElementById("yearSlider");
-
-const countryCatalog = new Map(
-
-    data.map(d => [d.id, d])
-
-);
 
 yearSlider.min = 0;
 
@@ -1235,7 +1170,7 @@ document.getElementById("lastYear").textContent = maxYear;
 
 
 // ============================================================
-// 12. COLOR SCALE AND TIME RANGES
+// 12. COLOR SCALE AND WORK TIME RANGES
 // ============================================================
 
 const colors = [
@@ -1251,6 +1186,7 @@ const colors = [
     "#05372d"
 
 ];
+
 
 const timeRanges = [
 
@@ -1325,7 +1261,7 @@ function isInRange(country) {
 
 
 // ============================================================
-// 13. CREATE INTERACTIVE RANGE BUTTONS
+// 13. CREATE RANGE BUTTONS
 // ============================================================
 
 const rangeContainer = document.getElementById(
@@ -1343,6 +1279,7 @@ allButton.dataset.index = "-1";
 
 allButton.classList.add("active");
 
+
 allButton.addEventListener("click", () => {
 
     selectedRange = -1;
@@ -1350,6 +1287,7 @@ allButton.addEventListener("click", () => {
     updateRangeFilter();
 
 });
+
 
 rangeContainer.appendChild(allButton);
 
@@ -1359,6 +1297,7 @@ timeRanges.forEach((range, index) => {
     const button = document.createElement("button");
 
     button.dataset.index = index;
+
 
     button.innerHTML = `
 
@@ -1373,6 +1312,7 @@ timeRanges.forEach((range, index) => {
         ${range.label}
 
     `;
+
 
     button.addEventListener("click", () => {
 
@@ -1390,157 +1330,121 @@ timeRanges.forEach((range, index) => {
 
     });
 
+
     rangeContainer.appendChild(button);
 
 });
 
 
 // ============================================================
-// 14. ELLIPTICAL WORLD MAP - MOLLWEIDE PROJECTION
+// 14. EQUAL EARTH WORLD MAP
 // ============================================================
 
-function mollweideRaw(lambda, phi) {
+// A single projection is used for every region.
+// This allows smooth movement between geographical areas.
 
-    let low = -Math.PI / 2;
+const projection = d3.geoEqualEarth()
 
-    let high = Math.PI / 2;
+    .fitExtent(
 
-    for (let i = 0; i < 30; i++) {
+        [
 
-        const theta = (low + high) / 2;
+            [12, 12],
 
-        if (
+            [width - 12, height - 12]
 
-            2 * theta + Math.sin(2 * theta)
+        ],
 
-            < Math.PI * Math.sin(phi)
+        {
 
-        ) {
+            type: "FeatureCollection",
 
-            low = theta;
-
-        } else {
-
-            high = theta;
+            features: world
 
         }
 
-    }
-
-    const theta = (low + high) / 2;
-
-    return [
-
-        2 * lambda * Math.cos(theta) / Math.PI,
-
-        Math.sin(theta)
-
-    ];
-
-}
+    );
 
 
-function createWorldProjection() {
-
-    return d3.geoProjection(mollweideRaw)
-
-        .scale(221)
-
-        .translate([450, 225]);
-
-}
+const geoPath = d3.geoPath(projection);
 
 
 // ============================================================
-// 15. REGION BOUNDS
+// 15. GEOGRAPHICAL REGION SETTINGS
 // ============================================================
+
+// [West, South, East, North]
 
 const regionBounds = {
 
     "World": null,
 
     "Europe": [
-        -13, 34, 45, 72
+
+        -13,
+
+        34,
+
+        43,
+
+        72
+
     ],
 
     "Asia": [
-        23, -12, 151, 57
+
+        23,
+
+        -12,
+
+        151,
+
+        57
+
     ],
 
     "Americas": [
-        -131, -56, -32, 76
+
+        -132,
+
+        -56,
+
+        -32,
+
+        76
+
     ],
 
     "Africa": [
-        -20, -36, 55, 38
+
+        -20,
+
+        -36,
+
+        55,
+
+        38
+
     ],
 
     "Oceania": [
-        110, -49, 180, 0
+
+        110,
+
+        -49,
+
+        180,
+
+        0
+
     ]
 
 };
 
 
 // ============================================================
-// 16. CREATE REGIONAL PROJECTION
+// 16. DRAW WORLD MAP
 // ============================================================
-
-function createRegionalProjection(bounds) {
-
-    const [west, south, east, north] = bounds;
-
-    const ratio = Math.cos(
-
-        (south + north) * Math.PI / 360
-
-    );
-
-    return d3.geoProjection(
-
-        (x, y) => [ratio * x, y]
-
-    )
-
-    .center([
-
-        (west + east) / 2,
-
-        (south + north) / 2
-
-    ])
-
-    .scale(
-
-        Math.min(
-
-            820 / ((east - west) * ratio),
-
-            408 / (north - south)
-
-        ) * 180 / Math.PI
-
-    )
-
-    .translate([450, 225]);
-
-}
-
-
-// ============================================================
-// 17. DRAW MAP ELEMENTS
-// ============================================================
-
-const outline = mapGroup
-
-    .append("path")
-
-    .attr("fill", "#f5f9fa")
-
-    .attr("stroke", "#a7b9af")
-
-    .attr("stroke-width", 1.2);
-
 
 const countryPaths = mapGroup
 
@@ -1552,10 +1456,12 @@ const countryPaths = mapGroup
 
     .attr("class", "country")
 
-    .attr("id", d => "country-" + d.id);
+    .attr("id", d => "country-" + d.id)
+
+    .attr("d", geoPath);
 
 
-// Small country markers.
+// Small-country markers.
 
 const markerCodes = [
 
@@ -1590,18 +1496,310 @@ const markers = mapGroup
 
     .attr("class", "country-marker")
 
+    .attr("cx", d => projection(d.point)[0])
+
+    .attr("cy", d => projection(d.point)[1])
+
     .attr("r", 3.2);
 
 
-const labelsGroup = mapGroup
+// ============================================================
+// 17. SMOOTH ZOOM VARIABLES
+// ============================================================
 
-    .append("g")
+// Camera position is stored as:
+// [centerX, centerY, visibleWidth]
 
-    .attr("id", "countryLabels");
+let currentView = [
+
+    width / 2,
+
+    height / 2,
+
+    width
+
+];
+
+
+const ZOOM_DURATION = 1200;
 
 
 // ============================================================
-// 18. REGION BUTTONS
+// 18. CALCULATE REGION CAMERA POSITION
+// ============================================================
+
+function calculateRegionView(region) {
+
+    const bounds = regionBounds[region];
+
+
+    // Return to the original world view.
+
+    if (bounds === null) {
+
+        return [
+
+            width / 2,
+
+            height / 2,
+
+            width
+
+        ];
+
+    }
+
+
+    const [west, south, east, north] = bounds;
+
+    const points = [];
+
+
+    // Sample the region boundary to account for projection
+    // curvature and calculate accurate zoom bounds.
+
+    const samples = 40;
+
+
+    for (let i = 0; i <= samples; i++) {
+
+        const fraction = i / samples;
+
+        const longitude =
+
+            west + (east - west) * fraction;
+
+        const latitude =
+
+            south + (north - south) * fraction;
+
+
+        points.push(
+
+            projection([longitude, south]),
+
+            projection([longitude, north]),
+
+            projection([west, latitude]),
+
+            projection([east, latitude])
+
+        );
+
+    }
+
+
+    const [x0, x1] = d3.extent(
+
+        points,
+
+        d => d[0]
+
+    );
+
+
+    const [y0, y1] = d3.extent(
+
+        points,
+
+        d => d[1]
+
+    );
+
+
+    const centerX = (x0 + x1) / 2;
+
+    const centerY = (y0 + y1) / 2;
+
+
+    const padding = 30;
+
+
+    const scale = Math.min(
+
+        (width - padding * 2) / (x1 - x0),
+
+        (height - padding * 2) / (y1 - y0)
+
+    );
+
+
+    return [
+
+        centerX,
+
+        centerY,
+
+        width / scale
+
+    ];
+
+}
+
+
+// ============================================================
+// 19. APPLY CAMERA POSITION
+// ============================================================
+
+function applyView(view) {
+
+    currentView = view;
+
+
+    const centerX = view[0];
+
+    const centerY = view[1];
+
+    const visibleWidth = view[2];
+
+
+    const scale = width / visibleWidth;
+
+
+    const translateX =
+
+        width / 2 - centerX * scale;
+
+
+    const translateY =
+
+        height / 2 - centerY * scale;
+
+
+    mapGroup.attr(
+
+        "transform",
+
+        `translate(${translateX},${translateY})
+         scale(${scale})`
+
+    );
+
+
+    // Keep small-country markers at a constant screen size.
+
+    markers.attr(
+
+        "r",
+
+        3.2 / scale
+
+    );
+
+}
+
+
+// ============================================================
+// 20. SMOOTH ANIMATED ZOOM
+// ============================================================
+
+function zoomToRegion(region) {
+
+    const targetView = calculateRegionView(region);
+
+
+    // Stop any unfinished zoom animation.
+
+    mapGroup.interrupt("regionZoom");
+
+
+    const startView = [...currentView];
+
+
+    const sameView = startView.every(
+
+        (value, index) =>
+
+            Math.abs(value - targetView[index]) < 0.01
+
+    );
+
+
+    if (sameView) {
+
+        applyView(targetView);
+
+        isZooming = false;
+
+        return;
+
+    }
+
+
+    // Respect system accessibility settings.
+
+    const reduceMotion = window.matchMedia(
+
+        "(prefers-reduced-motion: reduce)"
+
+    ).matches;
+
+
+    if (reduceMotion) {
+
+        applyView(targetView);
+
+        isZooming = false;
+
+        return;
+
+    }
+
+
+    // D3 zoom interpolation creates a continuous
+    // geographical movement between camera positions.
+
+    const interpolateView = d3.interpolateZoom(
+
+        startView,
+
+        targetView
+
+    );
+
+
+    isZooming = true;
+
+
+    mapGroup
+
+        .transition("regionZoom")
+
+        .duration(ZOOM_DURATION)
+
+        .ease(d3.easeCubicInOut)
+
+        .tween("camera", function() {
+
+            return function(t) {
+
+                const view = interpolateView(t);
+
+                applyView(view);
+
+            };
+
+        })
+
+        .on("end", function() {
+
+            applyView(targetView);
+
+            isZooming = false;
+
+        })
+
+        .on("interrupt", function() {
+
+            isZooming = false;
+
+        });
+
+}
+
+
+// ============================================================
+// 21. CREATE REGION BUTTONS
 // ============================================================
 
 Object.keys(regionBounds).forEach(region => {
@@ -1610,23 +1808,34 @@ Object.keys(regionBounds).forEach(region => {
 
     button.textContent = region;
 
+
     if (region === "World") {
 
         button.classList.add("active");
 
     }
 
+
     button.addEventListener("click", () => {
 
-        if (selectedRegion !== region) {
+        if (selectedRegion === region) {
 
-            unpinCountry();
+            return;
 
         }
 
+
+        unpinCountry();
+
         selectedRegion = region;
 
-        document.getElementById("search").value = "";
+
+        document.getElementById(
+
+            "search"
+
+        ).value = "";
+
 
         document
 
@@ -1638,13 +1847,16 @@ Object.keys(regionBounds).forEach(region => {
 
             });
 
+
         button.classList.add("active");
 
-        zoomToRegion();
+
+        zoomToRegion(region);
 
         updateDashboard();
 
     });
+
 
     document
 
@@ -1653,692 +1865,6 @@ Object.keys(regionBounds).forEach(region => {
         .appendChild(button);
 
 });
-
-
-// ============================================================
-// 19. ZOOM TO SELECTED REGION
-// ============================================================
-
-function zoomToRegion() {
-
-    const bounds = regionBounds[selectedRegion];
-
-    if (bounds === null) {
-
-        currentProjection = createWorldProjection();
-
-    } else {
-
-        currentProjection = createRegionalProjection(
-
-            bounds
-
-        );
-
-    }
-
-    const path = d3.geoPath(currentProjection);
-
-    outline.attr(
-
-        "d",
-
-        bounds === null
-
-            ? path({type: "Sphere"})
-
-            : null
-
-    );
-
-    countryPaths.attr("d", path);
-
-    markers
-
-        .attr("cx", d =>
-
-            currentProjection(d.point)[0]
-
-        )
-
-        .attr("cy", d =>
-
-            currentProjection(d.point)[1]
-
-        );
-
-
-    // Smooth zoom animation.
-
-    mapGroup.interrupt();
-
-    if (bounds !== null) {
-
-        mapGroup
-
-            .attr(
-
-                "transform",
-
-                "translate(45,22.5) scale(0.9)"
-
-            )
-
-            .transition()
-
-            .duration(500)
-
-            .ease(d3.easeCubicInOut)
-
-            .attr(
-
-                "transform",
-
-                "translate(0,0) scale(1)"
-
-            );
-
-    } else {
-
-        mapGroup.attr("transform", null);
-
-    }
-
-
-    drawCountryLabels();
-
-    updateLabelVisibility();
-
-}
-
-
-// ============================================================
-// 20. SHOW / HIDE COUNTRY NAMES
-// ============================================================
-
-function updateLabelVisibility() {
-
-    const visible =
-
-        labelState[selectedRegion] ?? true;
-
-    labelsGroup.style(
-
-        "display",
-
-        visible ? null : "none"
-
-    );
-
-    const button = document.getElementById(
-
-        "toggleNames"
-
-    );
-
-    button.textContent = visible
-
-        ? "Hide country names"
-
-        : "Show country names";
-
-    button.classList.toggle(
-
-        "names-on",
-
-        visible
-
-    );
-
-    button.setAttribute(
-
-        "aria-pressed",
-
-        visible
-
-    );
-
-    document.getElementById("map")
-
-        .classList.toggle(
-
-            "names-visible",
-
-            visible
-
-        );
-
-}
-
-
-document.getElementById("toggleNames")
-
-    .addEventListener("click", () => {
-
-        const currentState =
-
-            labelState[selectedRegion] ?? true;
-
-        labelState[selectedRegion] = !currentState;
-
-        updateLabelVisibility();
-
-    });
-
-
-// ============================================================
-// 21. DRAW COUNTRY LABELS
-// ============================================================
-
-function drawCountryLabels() {
-
-    labelsGroup.selectAll("*").remove();
-
-
-    // Alternative geographical anchor locations.
-
-    const anchors = {
-
-        RUS: [38, 59],
-
-        USA: [-99, 39],
-
-        CAN: [-106, 57],
-
-        FRA: [2, 47],
-
-        NOR: [9, 61],
-
-        NZL: [172, -42]
-
-    };
-
-
-    const points = world
-
-        .filter(feature => {
-
-            const country = countryCatalog.get(
-
-                feature.id
-
-            );
-
-            if (selectedRegion === "World") {
-
-                return countryCatalog.has(feature.id);
-
-            }
-
-            const region =
-
-                country?.region || feature.region;
-
-            return region === selectedRegion;
-
-        })
-
-        .map(feature => {
-
-            const coordinates =
-
-                anchors[feature.id] || feature.point;
-
-            const [x, y] = currentProjection(
-
-                coordinates
-
-            );
-
-            const country = countryCatalog.get(
-
-                feature.id
-
-            );
-
-            return {
-
-                ...feature,
-
-                x: x,
-
-                y: y,
-
-                name: country?.name || feature.name
-
-            };
-
-        })
-
-        .filter(feature =>
-
-            feature.x >= 0 &&
-
-            feature.x <= width &&
-
-            feature.y >= 0 &&
-
-            feature.y <= height
-
-        )
-
-        .sort((a, b) =>
-
-            Number(countryCatalog.has(b.id)) -
-
-            Number(countryCatalog.has(a.id))
-
-        );
-
-
-    // --------------------------------------------------------
-    // Special label layout for Europe
-    // --------------------------------------------------------
-
-    if (selectedRegion === "Europe") {
-
-        const centralCountries = [
-
-            "GBR", "UKR", "SWE", "ESP",
-
-            "RUS", "POL", "NOR", "LTU",
-
-            "LVA", "FRA", "FIN", "EST",
-
-            "ISL", "FRO", "DEU", "BLR",
-
-            "GRC", "ITA", "PRT", "IRL",
-
-            "DNK", "ALD"
-
-        ];
-
-
-        // Place small-country names on the sides.
-
-        for (const side of [-1, 1]) {
-
-            const group = points
-
-                .filter(point =>
-
-                    !centralCountries.includes(point.id) &&
-
-                    (point.x < 445 ? -1 : 1) === side
-
-                )
-
-                .sort((a, b) => a.y - b.y);
-
-
-            if (group.length === 0) continue;
-
-
-            const step = Math.min(
-
-                20,
-
-                420 / Math.max(1, group.length - 1)
-
-            );
-
-
-            const top = Math.max(
-
-                12,
-
-                Math.min(
-
-                    437 - step * (group.length - 1),
-
-                    Math.max(
-
-                        100,
-
-                        d3.mean(group, p => p.y) -
-
-                        step * (group.length - 1) / 2
-
-                    )
-
-                )
-
-            );
-
-
-            group.forEach((point, index) => {
-
-                const y = top + step * index;
-
-                const x = side < 0 ? 174 : 705;
-
-
-                labelsGroup
-
-                    .append("polyline")
-
-                    .attr("class", "label-line")
-
-                    .attr(
-
-                        "points",
-
-                        [
-
-                            [point.x, point.y],
-
-                            [side < 0 ? 270 : 640, y],
-
-                            [x, y]
-
-                        ].join(" ")
-
-                    );
-
-
-                labelsGroup
-
-                    .append("circle")
-
-                    .attr("class", "label-point")
-
-                    .attr("cx", point.x)
-
-                    .attr("cy", point.y)
-
-                    .attr("r", 2.7);
-
-
-                labelsGroup
-
-                    .append("text")
-
-                    .datum(point)
-
-                    .attr("class", "country-label")
-
-                    .attr("x", x + side * 6)
-
-                    .attr("y", y + 5)
-
-                    .style(
-
-                        "text-anchor",
-
-                        side < 0 ? "end" : "start"
-
-                    )
-
-                    .text(point.name);
-
-            });
-
-        }
-
-
-        // Labels inside larger European countries.
-
-        const offsets = {
-
-            PRT: [-26, 12],
-
-            IRL: [-13, 7],
-
-            GBR: [1, -6],
-
-            ALD: [-10, 1],
-
-            BLR: [23, 7],
-
-            ITA: [-5, 22],
-
-            DNK: [0, -10],
-
-            EST: [8, -7],
-
-            LTU: [-6, 3],
-
-            LVA: [4, 0],
-
-            FRA: [-10, 1],
-
-            DEU: [0, -4],
-
-            FRO: [-23, -21]
-
-        };
-
-
-        points
-
-            .filter(point =>
-
-                centralCountries.includes(point.id)
-
-            )
-
-            .forEach(point => {
-
-                const shift =
-
-                    offsets[point.id] || [0, 0];
-
-                labelsGroup
-
-                    .append("text")
-
-                    .datum(point)
-
-                    .attr("class", "country-label")
-
-                    .attr("x", point.x + shift[0])
-
-                    .attr("y", point.y + 5 + shift[1])
-
-                    .text(point.name);
-
-            });
-
-
-        bindCountryEvents(
-
-            labelsGroup.selectAll(".country-label")
-
-        );
-
-        return;
-
-    }
-
-
-    // --------------------------------------------------------
-    // Automatic label placement for other regions
-    // --------------------------------------------------------
-
-    const boxes = [];
-
-    const canvas = document.createElement("canvas");
-
-    const context = canvas.getContext("2d");
-
-    context.font = "600 13px Arial";
-
-
-    for (const point of points) {
-
-        const textWidth =
-
-            context.measureText(point.name).width / 2 + 4;
-
-        let best = null;
-
-
-        // Find a nearby free position.
-
-        for (
-
-            let radius = 0;
-
-            radius < 480 && !best;
-
-            radius += 4
-
-        ) {
-
-            for (let i = 0; i < 32; i++) {
-
-                const x =
-
-                    point.x +
-
-                    radius * Math.cos(i * Math.PI / 16);
-
-                const y =
-
-                    point.y +
-
-                    radius * Math.sin(i * Math.PI / 16);
-
-
-                if (
-
-                    x < textWidth ||
-
-                    x > width - textWidth ||
-
-                    y < 11 ||
-
-                    y > height - 11
-
-                ) {
-
-                    continue;
-
-                }
-
-
-                const overlaps = boxes.some(box =>
-
-                    Math.abs(box.x - x) <
-
-                        box.width + textWidth &&
-
-                    Math.abs(box.y - y) < 18
-
-                );
-
-
-                if (overlaps) continue;
-
-
-                const coversCountry = points.some(other =>
-
-                    other !== point &&
-
-                    Math.abs(other.x - x) < textWidth - 2 &&
-
-                    Math.abs(other.y - y) < 8
-
-                );
-
-
-                if (coversCountry) continue;
-
-
-                best = {
-
-                    x: x,
-
-                    y: y,
-
-                    width: textWidth
-
-                };
-
-                break;
-
-            }
-
-        }
-
-
-        if (!best) continue;
-
-        boxes.push(best);
-
-        const x = best.x;
-
-        const y = best.y;
-
-
-        // Leader line for displaced labels.
-
-        if (
-
-            Math.hypot(
-
-                x - point.x,
-
-                y - point.y
-
-            ) > 10
-
-        ) {
-
-            labelsGroup
-
-                .insert("line", ":first-child")
-
-                .attr("class", "label-line")
-
-                .attr("x1", point.x)
-
-                .attr("y1", point.y)
-
-                .attr("x2", x)
-
-                .attr("y2", y);
-
-
-            labelsGroup
-
-                .append("circle")
-
-                .attr("class", "label-point")
-
-                .attr("cx", point.x)
-
-                .attr("cy", point.y)
-
-                .attr("r", 2.4);
-
-        }
-
-
-        labelsGroup
-
-            .append("text")
-
-            .datum(point)
-
-            .attr("class", "country-label")
-
-            .attr("x", x)
-
-            .attr("y", y + 5)
-
-            .text(point.name);
-
-    }
-
-
-    bindCountryEvents(
-
-        labelsGroup.selectAll(".country-label")
-
-    );
-
-}
 
 
 // ============================================================
@@ -2360,6 +1886,7 @@ function formatNumber(value, digits = 2) {
         return "N/A";
 
     }
+
 
     return value.toLocaleString("en-US", {
 
@@ -2386,6 +1913,7 @@ function highlightCountry(code) {
 
         );
 
+
     markers
 
         .classed(
@@ -2396,17 +1924,6 @@ function highlightCountry(code) {
 
         );
 
-    labelsGroup
-
-        .selectAll(".country-label")
-
-        .classed(
-
-            "highlight",
-
-            d => d.id === code
-
-        );
 
     d3.selectAll(".rank-row")
 
@@ -2423,15 +1940,23 @@ function highlightCountry(code) {
 
 function clearHighlight() {
 
-    countryPaths.classed("highlight", false);
+    countryPaths.classed(
 
-    markers.classed("highlight", false);
+        "highlight",
 
-    labelsGroup
+        false
 
-        .selectAll(".country-label")
+    );
 
-        .classed("highlight", false);
+
+    markers.classed(
+
+        "highlight",
+
+        false
+
+    );
+
 
     d3.selectAll(".rank-row")
 
@@ -2447,6 +1972,7 @@ function hideTooltip() {
         return;
 
     }
+
 
     clearHighlight();
 
@@ -2475,6 +2001,9 @@ function positionTooltip(event) {
         y = pinnedCountry.y;
 
     } else {
+
+        if (!event) return;
+
 
         x = event.clientX + 18;
 
@@ -2544,7 +2073,7 @@ function pinCountry(event, feature) {
     event.stopPropagation();
 
 
-    // Clicking the same country again closes the window.
+    // Clicking the same country closes the information window.
 
     if (
 
@@ -2561,7 +2090,7 @@ function pinCountry(event, feature) {
     }
 
 
-    // Do not pin a country outside the selected region.
+    // Ignore countries outside the selected region.
 
     if (
 
@@ -2578,8 +2107,6 @@ function pinCountry(event, feature) {
 
     unpinCountry();
 
-
-    // First calculate the normal tooltip position.
 
     showCountryInfo(
 
@@ -2637,7 +2164,7 @@ function unpinCountry() {
 }
 
 
-// Close with Escape.
+// Close pinned information with Escape.
 
 document.addEventListener("keydown", event => {
 
@@ -2650,7 +2177,7 @@ document.addEventListener("keydown", event => {
 });
 
 
-// Keep pinned window inside the screen.
+// Keep pinned information inside the screen.
 
 window.addEventListener("resize", () => {
 
@@ -2664,12 +2191,13 @@ window.addEventListener("resize", () => {
 
 
 // ============================================================
-// 26. TOOLTIP CONTENT
+// 26. COUNTRY INFORMATION WINDOW
 // ============================================================
 
 function showCountryInfo(event, code, countryName) {
 
     const country = regionalLookup.get(code);
+
 
     clearHighlight();
 
@@ -2679,7 +2207,9 @@ function showCountryInfo(event, code, countryName) {
     let content = "";
 
 
-    // Pinned header.
+    // --------------------------------------------------------
+    // Pinned information header
+    // --------------------------------------------------------
 
     if (pinnedCountry !== null) {
 
@@ -2702,7 +2232,9 @@ function showCountryInfo(event, code, countryName) {
     }
 
 
-    // Missing data.
+    // --------------------------------------------------------
+    // Missing data
+    // --------------------------------------------------------
 
     if (!country) {
 
@@ -2726,6 +2258,7 @@ function showCountryInfo(event, code, countryName) {
 
         `;
 
+
         tooltip
 
             .style("display", "block")
@@ -2735,9 +2268,11 @@ function showCountryInfo(event, code, countryName) {
 
         if (pinnedCountry !== null) {
 
-            document.getElementById("closePin")
+            document.getElementById(
 
-                .onclick = unpinCountry;
+                "closePin"
+
+            ).onclick = unpinCountry;
 
         }
 
@@ -2842,7 +2377,7 @@ function showCountryInfo(event, code, countryName) {
 
 
     // --------------------------------------------------------
-    // Historical data
+    // Historical information
     // --------------------------------------------------------
 
     const history = data
@@ -3091,9 +2626,11 @@ function showCountryInfo(event, code, countryName) {
 
     if (pinnedCountry !== null) {
 
-        document.getElementById("closePin")
+        document.getElementById(
 
-            .onclick = unpinCountry;
+            "closePin"
+
+        ).onclick = unpinCountry;
 
     }
 
@@ -3151,7 +2688,7 @@ function drawSparkline(history) {
         .range([h - 22, 12]);
 
 
-    // Missing years are displayed as gaps.
+    // Missing years appear as gaps in the line.
 
     const series = d3.range(
 
@@ -3257,6 +2794,7 @@ function bindCountryEvents(selection) {
 
         .attr("data-code", d => d.id)
 
+
         .on("pointerenter", function(event, d) {
 
             if (pinnedCountry !== null) {
@@ -3264,6 +2802,14 @@ function bindCountryEvents(selection) {
                 return;
 
             }
+
+
+            if (isZooming && this.closest("#map")) {
+
+                return;
+
+            }
+
 
             showCountryInfo(
 
@@ -3276,7 +2822,7 @@ function bindCountryEvents(selection) {
             );
 
 
-            // Scroll ranking to the highlighted country.
+            // Scroll ranking to highlighted country.
 
             if (this.closest("#map")) {
 
@@ -3286,23 +2832,45 @@ function bindCountryEvents(selection) {
 
                 );
 
+
                 const container = document.getElementById(
 
                     "ranking"
 
                 );
 
+
                 if (row) {
 
-                    container.scrollTop +=
+                    const rowRect =
 
-                        row.getBoundingClientRect().top -
+                        row.getBoundingClientRect();
 
-                        container.getBoundingClientRect().top -
+                    const containerRect =
 
-                        container.clientHeight / 2 +
+                        container.getBoundingClientRect();
 
-                        row.offsetHeight / 2;
+
+                    const outsideVisibleArea =
+
+                        rowRect.top < containerRect.top ||
+
+                        rowRect.bottom > containerRect.bottom;
+
+
+                    if (outsideVisibleArea) {
+
+                        container.scrollTop +=
+
+                            rowRect.top -
+
+                            containerRect.top -
+
+                            container.clientHeight / 2 +
+
+                            row.offsetHeight / 2;
+
+                    }
 
                 }
 
@@ -3311,9 +2879,29 @@ function bindCountryEvents(selection) {
         })
 
 
-        .on("pointermove", function(event) {
+        .on("pointermove", function(event, d) {
 
-            if (pinnedCountry === null) {
+            if (
+
+                pinnedCountry === null &&
+
+                !isZooming
+
+            ) {
+
+                if (tooltip.style("display") === "none") {
+
+                    showCountryInfo(
+
+                        event,
+
+                        d.id,
+
+                        d.name
+
+                    );
+
+                }
 
                 positionTooltip(event);
 
@@ -3334,6 +2922,12 @@ function bindCountryEvents(selection) {
 
 
         .on("click", function(event, d) {
+
+            if (isZooming && this.closest("#map")) {
+
+                return;
+
+            }
 
             pinCountry(event, d);
 
@@ -3363,17 +2957,20 @@ function updateMap() {
 
             );
 
+
             if (country) {
 
                 return getColor(country.minutes);
 
             }
 
+
             if (globalLookup.has(feature.id)) {
 
                 return "#edf2ef";
 
             }
+
 
             return "#d7dcd9";
 
@@ -3400,6 +2997,7 @@ function updateMap() {
 
             );
 
+
             return country
 
                 ? getColor(country.minutes)
@@ -3407,21 +3005,6 @@ function updateMap() {
                 : "#d7dcd9";
 
         });
-
-
-    labelsGroup
-
-        .selectAll(".country-label")
-
-        .style("fill", feature =>
-
-            regionalLookup.has(feature.id)
-
-                ? "#173c2d"
-
-                : "#64756c"
-
-        );
 
 }
 
@@ -3433,6 +3016,7 @@ function updateMap() {
 function updateRanking() {
 
     const ranking = d3.select("#ranking");
+
 
     ranking.selectAll("*").remove();
 
@@ -3486,6 +3070,7 @@ function updateRanking() {
 
     }
 
+
     if (sorting === "descending") {
 
         sortedData.sort((a, b) =>
@@ -3496,6 +3081,7 @@ function updateRanking() {
 
     }
 
+
     if (sorting === "alphabetical") {
 
         sortedData.sort((a, b) =>
@@ -3505,6 +3091,7 @@ function updateRanking() {
         );
 
     }
+
 
     if (sorting === "reverseAlphabetical") {
 
@@ -3594,7 +3181,7 @@ function updateRanking() {
         );
 
 
-    // Original rank remains unchanged when sorted alphabetically.
+    // Rank remains based on work minutes.
 
     rows.append("div")
 
@@ -3635,7 +3222,7 @@ function updateRanking() {
         );
 
 
-    // Exact value.
+    // Exact number of minutes.
 
     rows.append("div")
 
@@ -3651,9 +3238,11 @@ function updateRanking() {
     bindCountryEvents(rows);
 
 
-    document.getElementById("ranking")
+    document.getElementById(
 
-        .scrollTop = 0;
+        "ranking"
+
+    ).scrollTop = 0;
 
 }
 
@@ -3683,11 +3272,13 @@ function updateRangeFilter() {
 
             );
 
+
             if (!country) {
 
                 return 1;
 
             }
+
 
             return isInRange(country)
 
@@ -3710,11 +3301,13 @@ function updateRangeFilter() {
 
             );
 
+
             if (!country) {
 
                 return 1;
 
             }
+
 
             return isInRange(country)
 
@@ -3738,7 +3331,7 @@ function updateRangeFilter() {
         );
 
 
-    // Selected range button.
+    // Selected time range button.
 
     document
 
@@ -3752,6 +3345,7 @@ function updateRangeFilter() {
 
                 === selectedRange;
 
+
             button.classList.toggle(
 
                 "active",
@@ -3759,6 +3353,7 @@ function updateRangeFilter() {
                 active
 
             );
+
 
             button.setAttribute(
 
@@ -3771,7 +3366,7 @@ function updateRangeFilter() {
         });
 
 
-    // Country count.
+    // Number of countries in range.
 
     const visibleCount = currentData.filter(
 
@@ -3826,7 +3421,7 @@ function updateDashboard() {
     }
 
 
-    // All countries in selected year.
+    // All available countries in selected year.
 
     worldData = data
 
@@ -3845,7 +3440,7 @@ function updateDashboard() {
         );
 
 
-    // Countries in selected geographical region.
+    // Selected geographical region.
 
     currentData = worldData.filter(country =>
 
@@ -3856,7 +3451,7 @@ function updateDashboard() {
     );
 
 
-    // Fast lookup tables.
+    // Global lookup.
 
     globalLookup = new Map(
 
@@ -3870,6 +3465,8 @@ function updateDashboard() {
 
     );
 
+
+    // Regional lookup.
 
     regionalLookup = new Map(
 
@@ -3895,7 +3492,7 @@ function updateDashboard() {
         `${selectedRegion} · ${selectedYear}`;
 
 
-    // Year display.
+    // Selected year.
 
     document.getElementById(
 
@@ -3934,7 +3531,7 @@ document.getElementById("search")
 
 
 // ============================================================
-// 34. SORTING
+// 34. COUNTRY SORTING
 // ============================================================
 
 document.getElementById("sortSelect")
@@ -3973,6 +3570,7 @@ function stopAnimation() {
 
     animationTimer = null;
 
+
     document.getElementById(
 
         "playButton"
@@ -3999,7 +3597,7 @@ document.getElementById("playButton")
         }
 
 
-        // Restart animation from first year.
+        // Restart from the first available year.
 
         if (selectedYear === maxYear) {
 
@@ -4051,7 +3649,7 @@ document.getElementById("playButton")
 // 38. INITIALIZE DASHBOARD
 // ============================================================
 
-zoomToRegion();
+applyView(currentView);
 
 updateDashboard();
 
