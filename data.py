@@ -135,6 +135,17 @@ oecd_hourly = df['oecd_avg_annual_wage'] / (df['weekly_hours'] * 52)
 ilo_hourly  = df['ilo_avg_hourly_wage'].fillna(df['ilo_avg_monthly_wage'] / 173.3)
 df['hourly_wage'] = np.where(df['wage_source'] == 'OECD', oecd_hourly, ilo_hourly)
 
+# ADDED: Taiwan has no OECD/ILO wage series. Use Taiwan's Ministry of Labor annual
+# average monthly earnings divided by average monthly working hours (data/raw/extra_wages.csv).
+extra = pd.read_csv(os.path.join(path, 'extra_wages.csv'))
+extra['extra_hourly'] = extra['monthly_earnings'] / extra['monthly_hours']
+df = df.merge(extra[['iso_a3', 'year', 'extra_hourly']], on=['iso_a3', 'year'], how='left')
+has_extra = df['extra_hourly'].notna()
+df.loc[has_extra, 'hourly_wage'] = df.loc[has_extra, 'extra_hourly']
+df.loc[has_extra, 'wage_source'] = 'Taiwan MOL'
+df = df.drop(columns='extra_hourly')
+
+
 df = df.sort_values(['iso_a3', 'date'])
 before = df['hourly_wage'].isna()
 df['hourly_wage'] = df.groupby('iso_a3')['hourly_wage'].transform(
