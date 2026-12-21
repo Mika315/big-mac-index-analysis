@@ -30,7 +30,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from country_picker import PICKER_CSS, PICKER_JS
-from viz_common import VIZ_CSS, VIZ_JS
+from viz_common import VIZ_CSS, VIZ_JS, help_html
 from plotly.offline import get_plotlyjs
 
 CURRENCY_MODE = 'yoy'          # 'yoy' or 'cumulative'
@@ -119,7 +119,7 @@ __PICKER_CSS__
  <h1 class="vz-title">Did the Big Mac price keep up with inflation?</h1>
  <p class="vz-sub">Each circle is a country. Right = more inflation, up = bigger Big Mac price rise, measured from the country's first year.
  Above the dashed line = the Big Mac rose faster than inflation. Size = GDP per capita.</p></div>
- <div class="vz-tabs" role="tablist"><button data-tab="chart" class="on" type="button">&#128202; Chart</button><button data-tab="table" type="button">&#9638; Table</button></div>
+ <div class="vz-tabs" role="tablist"><button data-tab="chart" class="on" type="button">&#128202; Chart</button><button data-tab="table" type="button">&#9638; Table</button></div>__HELP__
 </header>
 <div class="vz-controls">
  <span id="picker"></span>
@@ -298,7 +298,7 @@ page = (HTML.replace('__FRAMES__', json.dumps(frames))
             .replace('__REGIONS__', json.dumps(regions))
             .replace('__CLIP__', str(CLIP)).replace('__GDPMAX__', str(gdp_max))
             .replace('__MAXD__', str(MAX_D)).replace('__CURTXT__', cur_txt)
-            .replace('__VIZ_CSS__', VIZ_CSS).replace('__VIZ_JS__', VIZ_JS).replace('__NEVER__', json.dumps(never))
+            .replace('__VIZ_CSS__', VIZ_CSS).replace('__HELP__', help_html('t3a')).replace('__VIZ_JS__', VIZ_JS).replace('__NEVER__', json.dumps(never))
             .replace('__PICKER_CSS__', PICKER_CSS).replace('__PICKER_JS__', PICKER_JS)
             .replace('__PLOTLYJS__', get_plotlyjs()))   # Plotly built in, so the page also works offline
 with open(out_html, 'w', encoding='utf-8') as f:

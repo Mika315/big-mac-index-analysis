@@ -14,7 +14,7 @@ from pathlib import Path
 import pandas as pd
 
 from flags import FLAGS
-from viz_common import VIZ_CSS, VIZ_JS
+from viz_common import VIZ_CSS, VIZ_JS, help_html
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "data" / "processed" / "bigmac_clean.csv"
@@ -103,7 +103,7 @@ input[type=range]{flex:1 1 200px;min-width:140px;accent-color:#2E7D32}
 <header class="vz-head"><div class="txt">
  <h1 class="vz-title">World Big Mac ranking</h1>
  <p class="vz-sub">Countries ranked by the price of a Big Mac in US dollars; #1 is the most expensive.</p></div>
- <div class="vz-tabs" role="tablist"><button data-tab="board" class="on" type="button">&#127942; Leaderboard</button><button data-tab="game" type="button">&#127918; Higher or Lower</button></div>
+ <div class="vz-tabs" role="tablist"><button data-tab="board" class="on" type="button">&#127942; Leaderboard</button><button data-tab="game" type="button">&#127918; Higher or Lower</button></div>__HELP__
 </header>
 
 <section data-pane="board">
@@ -234,7 +234,7 @@ vzTabs(t=>{if(t==='game'&&!round)newRound()});
 drawBoard();
 </script></body></html>"""
 
-html = (html.replace("__VIZ_CSS__", VIZ_CSS).replace("__VIZ_JS__", VIZ_JS)
+html = (html.replace("__VIZ_CSS__", VIZ_CSS).replace("__HELP__", help_html("rank")).replace("__VIZ_JS__", VIZ_JS)
             .replace("__PRICES__", json.dumps(prices)).replace("__COUNTRIES__", json.dumps(countries))
             .replace("__FLAGS__", json.dumps(flags)).replace("__YEARS__", json.dumps(years))
             .replace("__DEFAULT__", default_iso))

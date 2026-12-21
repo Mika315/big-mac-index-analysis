@@ -40,6 +40,8 @@ main{max-width:1500px;margin:6px auto;padding:0 8px}
 .help[open] summary{background:#B81F15}
 .help .bubble{position:absolute;right:0;top:40px;width:320px;background:#fff;border:1px solid #e6dccb;border-radius:12px;padding:10px 14px;
   box-shadow:0 8px 24px rgba(0,0,0,.16);font-size:14px;line-height:1.5;z-index:60;color:#243448}
+.vz-qhelp{margin-left:10px;align-self:center}
+.vz-qhelp summary{width:26px;height:26px;font-size:14px}
 .help .bubble ul{margin:0;padding-left:18px}.help .bubble li{margin:3px 0}.help .bubble b{color:#1B5E20}
 
 button{font:inherit;cursor:pointer}
@@ -105,7 +107,11 @@ input[type=range]{flex:1 1 200px;min-width:140px;accent-color:#2E7D32}
 <header class="vz-head"><div class="txt">
  <h1 class="vz-title">World Big Mac ranking</h1>
  <p class="vz-sub">Countries ranked by the price of a Big Mac in US dollars; #1 is the most expensive.</p></div>
- <div class="vz-tabs" role="tablist"><button data-tab="board" class="on" type="button">&#127942; Leaderboard</button><button data-tab="game" type="button">&#127918; Higher or Lower</button></div>
+ <div class="vz-tabs" role="tablist"><button data-tab="board" class="on" type="button">&#127942; Leaderboard</button><button data-tab="game" type="button">&#127918; Higher or Lower</button></div><details class="help vz-qhelp"><summary aria-label="How to use this chart">?</summary><div class="bubble"><ul>
+      <li><b>Leaderboard</b>: choose your country and a year to see its place.</li>
+      <li>Click any row to jump to that country.</li>
+      <li><b>Higher or Lower</b>: click the flag with the more expensive Big Mac.</li>
+      </ul></div></details>
 </header>
 
 <section data-pane="board">

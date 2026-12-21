@@ -65,7 +65,7 @@ CSS = f"""
   h1, h2, h3 {{ color: {DARK}; }}
 
   /* content pages header */
-  .mc-hero {{ background: #fff; color: {DARK}; border-radius: 16px; padding: 14px 70px 14px 24px;
+  .mc-hero {{ background: #fff; color: {DARK}; border-radius: 16px; padding: 14px 24px;
              box-shadow: 0 2px 10px rgba(90,46,18,.07);
              margin-bottom: .6rem; }}
   .mc-kicker {{ display: inline-block; background: {YELLOW}; color: {DARK}; font-weight: 700;
@@ -377,58 +377,29 @@ def home() -> None:
 Q2 = ("How has the cost of a Big Mac changed over the years? Does the change match inflation, "
       "and do economic characteristics (regional and national) affect the price?")
 
-# "How to use" text shown in the red question-mark bubble above each visualization
-HELP = {
-    "t1": """<ul>
-      <li><b>Countries</b>: choose countries or whole regions.</li>
-      <li><b>Year</b> slider or <b>▶ Play</b>: move through the years.</li>
-      <li><b>Table</b> tab: the same numbers as a table.</li>
-      <li><b>How many Big Macs?</b> opens the calculator.</li>
-      </ul>""",
-    "t3a": """<ul>
-      <li><b>Countries</b>: choose countries or whole regions.</li>
-      <li><b>Year</b> slider or <b>▶ Play</b>: move through the years.</li>
-      <li><b>Colour by</b>: currency or region.</li>
-      <li><b>Main group / Show all</b>: zoom level. Hover a circle for details.</li>
-      <li><b>Table</b> tab: the same numbers as a table.</li>
-      </ul>""",
-    "t4": """<ul>
-      <li><b>Countries</b>: choose countries or whole regions; <b>Sort by</b> orders the charts.</li>
-      <li>Tick <b>World median</b> or <b>Middle 50% band</b> to compare with the world.</li>
-      <li><b>Click a chart</b> to enlarge it; <b>← Back</b> returns.</li>
-      <li><b>Side by side</b>: compare all countries at one date.</li>
-      <li><b>Table</b> tab: the same numbers as a table.</li>
-      </ul>""",
-    "rank": """<ul>
-      <li><b>Leaderboard</b>: choose your country and a year to see its place.</li>
-      <li>Click any row to jump to that country.</li>
-      <li><b>Higher or Lower</b>: click the flag with the more expensive Big Mac.</li>
-      </ul>""",
-}
 
 
 def page_t1() -> None:
     hero("Work minutes per Big Mac",
          "How many minutes of work does one Big Mac cost, by country and year?", "Task 1",
-         HELP["t1"], WHY["t1"])
+         why=WHY["t1"])
     embed("1_work_time_cost.py", "1_work_time_cost.html", 800)   # scrolls inside, so the title and year slider stay visible
 
 
 def page_t3a() -> None:
-    hero("Price vs. inflation", Q2, "Task 2", HELP["t3a"], WHY["t2"])
+    hero("Price vs. inflation", Q2, "Task 2", why=WHY["t2"])
     embed("2a_price_vs_inflation_scatter.py", "2a_price_vs_inflation_scatter.html", 850)
 
 
 def page_t4() -> None:
     hero("Currency valuation over time",
          "Is the local currency over- or undervalued against the US dollar, according to the Big Mac Index?", "Task 3",
-         HELP["t4"], WHY["t3"])
+         why=WHY["t3"])
     embed("3b_currency_valuation.py", "3b_currency_valuation.html", 800)
 
 
 def page_rank() -> None:
-    hero("World Big Mac ranking", "Where does your country rank by the price of a Big Mac in US dollars?", "Extra",
-         HELP["rank"])
+    hero("World Big Mac ranking", "Where does your country rank by the price of a Big Mac in US dollars?", "Extra")
     embed("world_ranking.py", "world_ranking.html", 760)
 
 

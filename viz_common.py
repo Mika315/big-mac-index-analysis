@@ -49,6 +49,8 @@ main{max-width:1500px;margin:6px auto;padding:0 8px}
 .help[open] summary{background:#B81F15}
 .help .bubble{position:absolute;right:0;top:40px;width:320px;background:#fff;border:1px solid #e6dccb;border-radius:12px;padding:10px 14px;
   box-shadow:0 8px 24px rgba(0,0,0,.16);font-size:14px;line-height:1.5;z-index:60;color:#243448}
+.vz-qhelp{margin-left:10px;align-self:center}
+.vz-qhelp summary{width:26px;height:26px;font-size:14px}
 .help .bubble ul{margin:0;padding-left:18px}.help .bubble li{margin:3px 0}.help .bubble b{color:#1B5E20}
 """
 
@@ -80,6 +82,42 @@ function vzTable(el,cols,rows){
 document.addEventListener('click',e=>{document.querySelectorAll('details.help[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('details.help[open]').forEach(d=>d.open=false)});
 """
+
+# "How to use" text for the red ? next to each chart's Chart/Table tabs
+HELP = {
+    "t1": """<ul>
+      <li><b>Countries</b>: choose countries or whole regions.</li>
+      <li><b>Year</b> slider or <b>▶ Play</b>: move through the years.</li>
+      <li><b>Table</b> tab: the same numbers as a table.</li>
+      <li><b>How many Big Macs?</b> opens the calculator.</li>
+      </ul>""",
+    "t3a": """<ul>
+      <li><b>Countries</b>: choose countries or whole regions.</li>
+      <li><b>Year</b> slider or <b>▶ Play</b>: move through the years.</li>
+      <li><b>Colour by</b>: currency or region.</li>
+      <li><b>Main group / Show all</b>: zoom level. Hover a circle for details.</li>
+      <li><b>Table</b> tab: the same numbers as a table.</li>
+      </ul>""",
+    "t4": """<ul>
+      <li><b>Countries</b>: choose countries or whole regions; <b>Sort by</b> orders the charts.</li>
+      <li>Tick <b>World median</b> or <b>Middle 50% band</b> to compare with the world.</li>
+      <li><b>Click a chart</b> to enlarge it; <b>← Back</b> returns.</li>
+      <li><b>Side by side</b>: compare all countries at one date.</li>
+      <li><b>Table</b> tab: the same numbers as a table.</li>
+      </ul>""",
+    "rank": """<ul>
+      <li><b>Leaderboard</b>: choose your country and a year to see its place.</li>
+      <li>Click any row to jump to that country.</li>
+      <li><b>Higher or Lower</b>: click the flag with the more expensive Big Mac.</li>
+      </ul>""",
+}
+
+
+def help_html(key):
+    """Red question mark with a short how-to bubble, placed next to the chart's tabs."""
+    return ('<details class="help vz-qhelp"><summary aria-label="How to use this chart">?</summary>'
+            f'<div class="bubble">{HELP[key]}</div></details>')
+
 
 DATA_SOURCES = ("The Economist Big Mac Index; World Bank (inflation, GDP per capita); "
                 "OECD and ILO (wages).")

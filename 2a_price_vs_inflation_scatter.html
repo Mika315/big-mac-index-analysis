@@ -3661,6 +3661,8 @@ main{max-width:1500px;margin:6px auto;padding:0 8px}
 .help[open] summary{background:#B81F15}
 .help .bubble{position:absolute;right:0;top:40px;width:320px;background:#fff;border:1px solid #e6dccb;border-radius:12px;padding:10px 14px;
   box-shadow:0 8px 24px rgba(0,0,0,.16);font-size:14px;line-height:1.5;z-index:60;color:#243448}
+.vz-qhelp{margin-left:10px;align-self:center}
+.vz-qhelp summary{width:26px;height:26px;font-size:14px}
 .help .bubble ul{margin:0;padding-left:18px}.help .bubble li{margin:3px 0}.help .bubble b{color:#1B5E20}
 
  .vz-controls label{display:flex;align-items:center;gap:6px;color:#465567}
@@ -3700,7 +3702,13 @@ main{max-width:1500px;margin:6px auto;padding:0 8px}
  <h1 class="vz-title">Did the Big Mac price keep up with inflation?</h1>
  <p class="vz-sub">Each circle is a country. Right = more inflation, up = bigger Big Mac price rise, measured from the country's first year.
  Above the dashed line = the Big Mac rose faster than inflation. Size = GDP per capita.</p></div>
- <div class="vz-tabs" role="tablist"><button data-tab="chart" class="on" type="button">&#128202; Chart</button><button data-tab="table" type="button">&#9638; Table</button></div>
+ <div class="vz-tabs" role="tablist"><button data-tab="chart" class="on" type="button">&#128202; Chart</button><button data-tab="table" type="button">&#9638; Table</button></div><details class="help vz-qhelp"><summary aria-label="How to use this chart">?</summary><div class="bubble"><ul>
+      <li><b>Countries</b>: choose countries or whole regions.</li>
+      <li><b>Year</b> slider or <b>▶ Play</b>: move through the years.</li>
+      <li><b>Colour by</b>: currency or region.</li>
+      <li><b>Main group / Show all</b>: zoom level. Hover a circle for details.</li>
+      <li><b>Table</b> tab: the same numbers as a table.</li>
+      </ul></div></details>
 </header>
 <div class="vz-controls">
  <span id="picker"></span>

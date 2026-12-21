@@ -18,7 +18,7 @@ import pandas as pd
 from plotly.offline import get_plotlyjs
 
 from country_picker import PICKER_CSS, PICKER_JS
-from viz_common import VIZ_CSS, VIZ_JS
+from viz_common import VIZ_CSS, VIZ_JS, help_html
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "data" / "processed" / "bigmac_clean.csv"
@@ -118,7 +118,7 @@ __PICKER_CSS__
  <header class="vz-head"><div class="txt">
   <h1 class="vz-title" id="title">Work Time to Afford One Big Mac</h1>
   <p class="vz-sub">Minutes of work at the average hourly wage needed to buy one Big Mac</p></div>
-  <div class="vz-tabs" role="tablist"><button data-tab="chart" class="on" type="button">&#128202; Chart</button><button data-tab="table" type="button">&#9638; Table</button></div>
+  <div class="vz-tabs" role="tablist"><button data-tab="chart" class="on" type="button">&#128202; Chart</button><button data-tab="table" type="button">&#9638; Table</button></div>__HELP__
  </header>
  <div class="vz-controls">
   <span id="picker"></span>
@@ -305,7 +305,7 @@ setAvail();
 draw();
 </script></body></html>"""
 
-html = (html.replace("__VIZ_CSS__", VIZ_CSS)
+html = (html.replace("__VIZ_CSS__", VIZ_CSS).replace("__HELP__", help_html("t1"))
             .replace("__VIZ_JS__", VIZ_JS)
             .replace("__NEVER__", json.dumps(never))
             .replace("__PICKER_CSS__", PICKER_CSS)

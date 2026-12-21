@@ -15,7 +15,7 @@ import pandas as pd
 from plotly.offline import get_plotlyjs
 
 from country_picker import PICKER_CSS, PICKER_JS
-from viz_common import VIZ_CSS, VIZ_JS
+from viz_common import VIZ_CSS, VIZ_JS, help_html
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / 'data' / 'processed' / 'bigmac_clean.csv'
@@ -105,7 +105,7 @@ details.panel[open]>summary .sub{display:none}
 <header class="vz-head"><div class="txt">
  <h1 class="vz-title">Currency valuation over time</h1>
  <p class="vz-sub">How far each currency is above (orange) or below (blue) its Big Mac fair value against the US dollar, adjusted for GDP per capita.</p></div>
- <div class="vz-tabs" role="tablist"><button data-tab="chart" class="on" type="button">&#128202; Chart</button><button data-tab="table" type="button">&#9638; Table</button></div>
+ <div class="vz-tabs" role="tablist"><button data-tab="chart" class="on" type="button">&#128202; Chart</button><button data-tab="table" type="button">&#9638; Table</button></div>__HELP__
 </header>
 <div class="vz-controls">
  <span id="picker"></span>
@@ -284,7 +284,7 @@ function drawAll(){drawSnapshot();drawPanels();setMissing();if(vzCurrent()==='ta
 drawAll();
 </script></body></html>'''
 
-html = (html.replace('__VIZ_CSS__', VIZ_CSS).replace('__VIZ_JS__', VIZ_JS)
+html = (html.replace('__VIZ_CSS__', VIZ_CSS).replace('__HELP__', help_html('t4')).replace('__VIZ_JS__', VIZ_JS)
             .replace('__PICKER_CSS__', PICKER_CSS).replace('__PICKER_JS__', PICKER_JS)
             .replace('__NEVER__', json.dumps(never))
             .replace('__PLOTLY__', get_plotlyjs())
