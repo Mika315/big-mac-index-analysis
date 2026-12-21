@@ -52,21 +52,21 @@ input[type=range]{flex:1 1 200px;min-width:140px;accent-color:#2E7D32}
 .score .bigflag{width:150px;height:112px;margin:4px auto 10px;border-radius:8px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.3);
   animation:pop .5s ease}
 .score .bigflag svg{width:100%;height:100%;display:block}
-.score .nm{font-size:25px;font-weight:bold}
+.score .nm{font-size:22px;font-weight:bold}
 .score .rank{font-family:"Courier New",monospace;font-size:64px;font-weight:900;line-height:1;margin:8px 0 2px;color:#FFC72C;
   text-shadow:0 3px 0 rgba(0,0,0,.25)}
-.score .of{font-size:19px;opacity:.9}
-.score .price{font-size:25px;margin-top:8px}
+.score .of{font-size:17px;opacity:.9}
+.score .price{font-size:22px;margin-top:8px}
 .score .medal{font-size:40px;height:44px}
-.score .say{font-size:16px;opacity:.9;margin-top:8px;line-height:1.5}
+.score .say{font-size:14px;opacity:.9;margin-top:8px;line-height:1.5}
 .score svg.spark{display:block;margin:10px auto 0;background:rgba(255,255,255,.08);border-radius:8px}
-.score .sparklbl{font-size:14px;opacity:.8;margin-top:3px}
+.score .sparklbl{font-size:12px;opacity:.8;margin-top:3px}
 @keyframes pop{0%{transform:scale(.6) rotate(-6deg);opacity:0}70%{transform:scale(1.06) rotate(1deg)}100%{transform:none;opacity:1}}
-.list{max-height:640px;overflow:auto;border:1px solid #edf0f3;border-radius:10px;scroll-behavior:smooth}
+.list{max-height:520px;overflow:auto;border:1px solid #edf0f3;border-radius:10px;scroll-behavior:smooth}
 .row{display:grid;grid-template-columns:52px 34px minmax(110px,180px) 1fr 70px;gap:10px;align-items:center;padding:6px 12px;border-bottom:1px solid #f1f3f5;
   cursor:pointer;transition:background .2s}
 .row:hover{background:#f6faf6}
-.row .rk{font-family:"Courier New",monospace;font-weight:900;font-size:20px;color:#596779;text-align:right}
+.row .rk{font-family:"Courier New",monospace;font-weight:900;font-size:18px;color:#596779;text-align:right}
 .row .bar{height:12px;border-radius:6px;background:#C8E6C9;position:relative;overflow:hidden}
 .row .bar i{position:absolute;inset:0 auto 0 0;background:#66BB6A;border-radius:6px;transition:width .6s ease}
 .row .pr{text-align:right;font-weight:bold}
@@ -74,35 +74,35 @@ input[type=range]{flex:1 1 200px;min-width:140px;accent-color:#2E7D32}
 .row.me .rk{color:#B8860B}
 .row.me .bar i{background:#FFC72C}
 @keyframes glow{50%{background:#FFECB3}}
-.row.us .nm::after{content:"  · reference";color:#9aa5b1;font-size:14px}
+.row.us .nm::after{content:"  · reference";color:#9aa5b1;font-size:12px}
 /* game */
 .game{text-align:center}
-.q{font-size:22px;margin:6px 0 14px}
+.q{font-size:19px;margin:6px 0 14px}
 .cards{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;max-width:860px;margin:0 auto}
 .gc{border:3px solid #dce2e8;border-radius:18px;padding:16px;background:#fff;transition:transform .15s,border-color .2s,box-shadow .2s;cursor:pointer}
 .gc:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(36,52,72,.12);border-color:#66BB6A}
 .gc .gf{width:100%;max-width:220px;aspect-ratio:4/3;margin:0 auto 10px;border-radius:10px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .gc .gf svg{width:100%;height:100%;display:block}
-.gc .gn{font-size:25px;font-weight:bold}
+.gc .gn{font-size:22px;font-weight:bold}
 .gc .gp{font-family:"Courier New",monospace;font-size:34px;font-weight:900;height:40px;margin-top:6px;color:#1B5E20}
 .gc.right{border-color:#2E7D32;box-shadow:0 0 0 6px rgba(46,125,50,.15)}
 .gc.wrong{border-color:#DA291C;animation:shake .4s}
 .gc.done{cursor:default;transform:none}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.vs{font-weight:900;font-size:30px;color:#DA291C}
+.vs{font-weight:900;font-size:26px;color:#DA291C}
 .hud{display:flex;justify-content:center;gap:12px;margin:16px 0 4px;flex-wrap:wrap}
 .hud div{background:#f5f7fa;border-radius:12px;padding:8px 16px;min-width:110px}
 .hud b{display:block;font-family:"Courier New",monospace;font-size:32px;color:#1B5E20}
-.hud span{font-size:15px;color:#596779}
-#msg{min-height:28px;font-size:21px;font-weight:bold;margin:10px 0}
-#next{background:#1B5E20;color:#fff;border:0;border-radius:10px;padding:10px 22px;font-size:20px}
+.hud span{font-size:13px;color:#596779}
+#msg{min-height:28px;font-size:18px;font-weight:bold;margin:10px 0}
+#next{background:#1B5E20;color:#fff;border:0;border-radius:10px;padding:10px 22px;font-size:18px}
 #next[hidden]{display:none}
 @media(max-width:760px){.board{grid-template-columns:1fr}.score{position:static}.cards{grid-template-columns:1fr}.vs{display:none}}
 </style></head><body><main>
 <article class="vz-card">
 <header class="vz-head"><div class="txt">
  <h1 class="vz-title">World Big Mac ranking</h1>
- <p class="vz-sub">Where does a country rank by the price of a Big Mac in US dollars? #1 is the most expensive.</p></div>
+ <p class="vz-sub">Countries ranked by the price of a Big Mac in US dollars; #1 is the most expensive.</p></div>
  <div class="vz-tabs" role="tablist"><button data-tab="board" class="on" type="button">&#127942; Leaderboard</button><button data-tab="game" type="button">&#127918; Higher or Lower</button></div>
 </header>
 
@@ -147,7 +147,6 @@ input[type=range]{flex:1 1 200px;min-width:140px;accent-color:#2E7D32}
  <p class="vz-missing" id="missing"></p>
  <p><b>Data source:</b> The Economist Big Mac Index (price of a Big Mac converted to US dollars at market exchange rates, last
  measurement of each year). Flags: flag-icons (MIT licence).</p></div>
- <button class="vz-dl" id="dl" type="button">&#11015; Download CSV</button>
 </footer>
 </article>
 </main>
@@ -202,10 +201,6 @@ function drawBoard(){
 }
 sel.onchange=()=>{me=sel.value;drawBoard()};
 slider.oninput=()=>{year=YEARS[+slider.value];drawBoard()};
-$('dl').onclick=()=>vzDownload('big_mac_world_ranking.csv',
-  [{key:'year',label:'Year'},{key:'rank',label:'Rank (1 = most expensive)'},{key:'country',label:'Country'},{key:'price',label:'Big Mac price (US$)'}],
-  YEARS.flatMap(y=>ranked(y).map(o=>({year:y,rank:o.r,country:C[o.iso].name,price:o.p}))));
-
 // ---------- Higher or Lower
 const gy=$('gYear'); [...YEARS].reverse().forEach(y=>gy.add(new Option(y,y)));
 let score=0,streak=0,best=0,round=null;

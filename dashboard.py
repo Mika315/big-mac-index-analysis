@@ -51,45 +51,46 @@ CSS = f"""
   header[data-testid="stHeader"] {{ background: {GREEN}; border-bottom: 3px solid {YELLOW}; }}
   header[data-testid="stHeader"] * {{ color: #fff !important; }}
   header[data-testid="stHeader"]::before {{ content: "Big Mac Index"; position: absolute; left: 28px; top: 50%;
-      transform: translateY(-50%); color: #fff; font-family: Heebo, sans-serif; font-weight: 900; font-size: 1.44rem; }}
+      transform: translateY(-50%); color: #fff; font-family: Heebo, sans-serif; font-weight: 900; font-size: 1.30rem; }}
   header[data-testid="stHeader"]::after {{ content: ""; position: absolute; left: 196px; top: 50%;
       transform: translateY(-50%); width: 34px; height: 30px;
       background: url("{HEADER_BURGER}") no-repeat center / contain; }}
   section[data-testid="stSidebar"] > div {{ background: {SIDEBAR}; }}
-  section[data-testid="stSidebar"] {{ border-right: 1px solid #E6DCCB; }}
+  section[data-testid="stSidebar"] {{ border-right: 1px solid #E6DCCB; width: 236px !important; min-width: 236px !important; }}   /* narrower sidebar leaves more room for the charts */
   section[data-testid="stSidebar"] * {{ color: {DARK} !important; }}
-  section[data-testid="stSidebar"] a span {{ font-size: 1.08rem !important; }}
+  section[data-testid="stSidebar"] a span {{ font-size: 0.97rem !important; }}
   section[data-testid="stSidebar"] a[aria-current="page"] {{ background: #fff !important; box-shadow: inset 3px 0 0 {GREEN}; }}
   section[data-testid="stSidebar"] a:hover {{ background: rgba(255,255,255,.7) !important; }}
-  .block-container {{ padding: 4.5rem 2.5rem 2rem; max-width: 1680px; }}   /* use the full width of a desktop screen */
+  .block-container {{ padding: 4rem 2rem 1.5rem; max-width: 1680px; }}   /* use the full width of a desktop screen */
   h1, h2, h3 {{ color: {DARK}; }}
 
   /* content pages header */
-  .mc-hero {{ background: #fff; color: {DARK}; border-radius: 18px; padding: 28px 34px;
+  .mc-hero {{ background: #fff; color: {DARK}; border-radius: 16px; padding: 14px 70px 14px 24px;
              box-shadow: 0 2px 10px rgba(90,46,18,.07);
-             margin-bottom: 1.2rem; }}
+             margin-bottom: .6rem; }}
   .mc-kicker {{ display: inline-block; background: {YELLOW}; color: {DARK}; font-weight: 700;
-               border-radius: 999px; padding: 2px 14px; font-size: 1.06rem;
+               border-radius: 999px; padding: 2px 14px; font-size: 0.95rem;
                letter-spacing: 0; }}
-  .mc-hero h1 {{ color: {DARK}; font-weight: 900; font-family: Heebo, sans-serif; letter-spacing: -.5px; margin: .5rem 0 .2rem; font-size: 2.42rem; }}
-  .mc-hero p {{ margin: .6rem 0 0; font-size: 1.5rem; font-weight: 700; line-height: 1.4; color: {DARK}; font-family: Heebo, sans-serif; }}
+  .mc-hero h1 {{ color: {DARK}; font-weight: 900; font-family: Heebo, sans-serif; letter-spacing: -.5px; margin: .5rem 0 .2rem; font-size: 2.18rem; }}
+  .mc-hero p {{ margin: .35rem 0 0; font-size: 1.35rem; font-weight: 700; line-height: 1.4; color: {DARK}; font-family: Heebo, sans-serif; }}
   .mc-hero, .mc-note {{ direction: ltr; text-align: left; }}
+  .mc-hero .mc-bubble p {{ font-size: 1rem; font-weight: 400; margin: 0 0 .3rem; }}
   .mc-hero {{ position: relative; }}
-  .mc-why {{ margin-top: 14px; padding: 10px 14px; background: {CREAM}; border-radius: 12px;
-      border-left: 4px solid {GREEN}; color: {BROWN}; font-size: 1.19rem; line-height: 1.6; max-width: 900px; }}
+  .mc-why {{ margin-top: 8px; padding: 6px 12px; line-height: 1.45 !important; background: {CREAM}; border-radius: 12px;
+      border-left: 4px solid {GREEN}; color: {BROWN}; font-size: 1rem; line-height: 1.45; max-width: none; }}
   .mc-why b {{ color: {GREEN}; margin-left: 4px; }}
-  .mc-help-row {{ position: relative; height: 34px; margin-bottom: -6px; z-index: 50; }}
-  .mc-help {{ position: absolute; left: 6px; top: 0; z-index: 50; }}
-  div[data-testid="stMarkdown"]:has(.mc-help-row), div[data-testid="stElementContainer"]:has(.mc-help-row) {{ overflow: visible !important; z-index: 50; }}
+  /* the red ? sits in the top-right corner of the page header, so it does not take a row of its own */
+  .mc-help {{ position: absolute; right: 18px; top: 14px; z-index: 50; }}
+  div[data-testid="stMarkdown"]:has(.mc-help), div[data-testid="stElementContainer"]:has(.mc-help) {{ overflow: visible !important; z-index: 50; }}
   .mc-help summary {{ list-style: none; cursor: pointer; width: 34px; height: 34px; border-radius: 50%;
-      background: {RED}; color: #fff; font-weight: 900; font-size: 1.44rem; display: flex;
+      background: {RED}; color: #fff; font-weight: 900; font-size: 1.30rem; display: flex;
       align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(218,41,28,.35);
       transition: transform .15s; user-select: none; }}
   .mc-help summary::-webkit-details-marker {{ display: none; }}
   .mc-help summary:hover {{ transform: scale(1.08); }}
   .mc-help[open] summary {{ background: #B81F15; }}
-  .mc-bubble {{ direction: ltr; text-align: left; position: absolute; left: 0; top: 46px; width: 380px; background: #fff; color: {DARK};
-      border-radius: 14px; padding: 12px 14px; font-size: 1.19rem; line-height: 1.5;
+  .mc-bubble {{ direction: ltr; text-align: left; position: absolute; right: 0; top: 46px; width: 380px; background: #fff; color: {DARK};
+      border-radius: 14px; padding: 12px 14px; font-size: 1.07rem; line-height: 1.5;
       box-shadow: 0 8px 24px rgba(0,0,0,.16); border: 1px solid #EFE6D6; }}
   .mc-bubble ul {{ margin: 6px 0 0; padding-left: 18px; }}
   .mc-bubble li {{ margin: 3px 0; }}
@@ -104,53 +105,53 @@ CSS = f"""
   .home-hero {{ background: #fff; border-radius: 22px; padding: 30px 30px 26px;
                box-shadow: 0 2px 10px rgba(90,46,18,.07); margin-bottom: 22px; }}
   .home-kicker {{ display: inline-block; background: {YELLOW}; color: {DARK}; font-weight: 700; border-radius: 999px;
-                 padding: 2px 12px; font-size: 0.98rem; }}
-  .home-hero h1 {{ margin: 4px 0 8px; font-size: 2.30rem; font-weight: 900; letter-spacing: -.5px; line-height: 1.2; color: {DARK}; }}
-  .home-hero p {{ margin: 0; font-size: 1.27rem; max-width: none; color: {GREY}; line-height: 1.6; }}
+                 padding: 2px 12px; font-size: 0.88rem; }}
+  .home-hero h1 {{ margin: 4px 0 8px; font-size: 2.07rem; font-weight: 900; letter-spacing: -.5px; line-height: 1.2; color: {DARK}; }}
+  .home-hero p {{ margin: 0; font-size: 1.14rem; max-width: none; color: {GREY}; line-height: 1.6; }}
   .stats {{ display: flex; gap: 14px; flex-wrap: wrap; margin-top: 20px; }}
   .stat {{ flex: 1 1 160px; background: {CREAM}; border-radius: 16px; padding: 14px 18px;
           border-left: 4px solid {YELLOW}; }}
-  .stat .v {{ font-size: 1.95rem; white-space: nowrap; font-weight: 900; color: {RED}; line-height: 1; }}
-  .stat .l {{ font-size: 1.12rem; color: {BROWN}; margin-top: 4px; font-weight: 700; }}
+  .stat .v {{ font-size: 1.75rem; white-space: nowrap; font-weight: 900; color: {RED}; line-height: 1; }}
+  .stat .l {{ font-size: 1.01rem; color: {BROWN}; margin-top: 4px; font-weight: 700; }}
 
   .qcard {{ background: #fff; border-radius: 20px; padding: 18px 18px 14px; border-top: 8px solid {YELLOW};
            box-shadow: 0 2px 10px rgba(90,46,18,.07); min-height: 0; transition: transform .15s, box-shadow .15s; }}
   .qcard:hover {{ transform: translateY(-3px); box-shadow: 0 8px 20px rgba(90,46,18,.12); }}
-  .qcard .num {{ font-size: 1.00rem; font-weight: 900; color: {RED}; }}
-  .qcard h2 {{ margin: 6px 0 8px; font-size: 1.44rem; font-weight: 700; line-height: 1.35; color: {BROWN}; min-height: 4.2em !important; font-family: Heebo, sans-serif !important; }}
+  .qcard .num {{ font-size: 0.90rem; font-weight: 900; color: {RED}; }}
+  .qcard h2 {{ margin: 6px 0 8px; font-size: 1.30rem; font-weight: 700; line-height: 1.35; color: {BROWN}; min-height: 4.2em !important; font-family: Heebo, sans-serif !important; }}
   .home [data-testid="stHeaderActionElements"], .mc-hero [data-testid="stHeaderActionElements"] {{ display: none !important; }}
   .qcard .art {{ background: {CREAM}; border-radius: 14px; padding: 10px; margin-bottom: 12px; }}
   .qcard .art svg {{ width: 100%; height: auto; max-height: 250px; display: block; margin: 0 auto; }}   /* keep the illustration in proportion to the text */
-  .qcard p {{ margin: 0 0 8px; color: {GREY}; font-size: 1.15rem; }}
+  .qcard p {{ margin: 0 0 8px; color: {GREY}; font-size: 1.03rem; }}
 
   .info {{ background: #fff; border-radius: 16px; padding: 16px 18px; border-left: 6px solid {YELLOW};
           }}
   .rank-teaser {{ display: flex; align-items: center; gap: 18px; margin-top: 1.2rem; padding: 18px 22px; border-radius: 18px;
       background: linear-gradient(120deg, {GREEN}, #2E7D32); color: #fff; box-shadow: 0 6px 18px rgba(27,94,32,.2); }}
-  .rank-teaser h3 {{ color: {YELLOW} !important; margin: 0 0 4px; font-size: 1.9rem; font-family: Heebo, sans-serif; font-weight: 900; }}
-  .rank-teaser p {{ margin: 0; color: #fff; font-size: 1.2rem; }}
+  .rank-teaser h3 {{ color: {YELLOW} !important; margin: 0 0 4px; font-size: 1.71rem; font-family: Heebo, sans-serif; font-weight: 900; }}
+  .rank-teaser p {{ margin: 0; color: #fff; font-size: 1.08rem; }}
   .rank-teaser .trophy {{ font-size: 56px; }}
   .info-row {{ display: flex; gap: 1rem; align-items: stretch; direction: ltr; margin-top: .6rem; }}
   .info-row .info {{ flex: 1 1 0; min-width: 0; }}
-  .info h3 {{ margin: 0 0 6px; font-size: 1.31rem; font-weight: 900; color: {BROWN}; }}
-  .info p {{ margin: 0; font-size: 1.17rem; color: {BROWN}; line-height: 1.6; }}
+  .info h3 {{ margin: 0 0 6px; font-size: 1.18rem; font-weight: 900; color: {BROWN}; }}
+  .info p {{ margin: 0; font-size: 1.05rem; color: {BROWN}; line-height: 1.6; }}
   .sources {{ margin-top: 18px; background: #fff; border-radius: 16px; padding: 12px 18px;
              border-left: 6px solid {GREEN}; color: {BROWN}; font-weight: 700; }}
   .site-foot {{ direction: ltr; margin-top: 28px; padding: 18px 4px 6px; border-top: 1px solid #E6DCCB;
                display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-               color: {GREY}; font-size: 1.06rem; font-family: Heebo, sans-serif; }}
+               color: {GREY}; font-size: 0.95rem; font-family: Heebo, sans-serif; }}
 
   /* home page buttons: the page links, styled as red pills */
   div[data-testid="stPageLink"] {{ display: flex; justify-content: flex-start; }}
   div[data-testid="stPageLink"] a {{ background: {GREEN_BTN} !important; color: #fff !important; border-radius: 999px;
-     padding: 5px 16px; font-weight: 700; justify-content: center; font-size: 1.12rem; }}
-  div[data-testid="stPageLink"] a p {{ color: #fff !important; font-size: 1.1rem !important; }}
+     padding: 5px 16px; font-weight: 700; justify-content: center; font-size: 1.01rem; }}
+  div[data-testid="stPageLink"] a p {{ color: #fff !important; font-size: 0.99rem !important; }}
   div[data-testid="stPageLink"] a {{ padding: 8px 20px !important; }}
   div[data-testid="stPageLink"] a:hover {{ background: {GREEN} !important; }}
   div[data-testid="stPageLink"] a span {{ color: #fff !important; }}
 
   @media (max-width: 860px) {{
-    .home-hero h1 {{ font-size: 1.95rem; }}
+    .home-hero h1 {{ font-size: 1.75rem; }}
     .qcard, .info, .qcard h2 {{ min-height: 0; }}
     .info-row {{ flex-direction: column; }}
   }}
@@ -227,14 +228,12 @@ def hero(title: str, subtitle: str, kicker: str, note: str = "", why: str = "") 
     tip = (f'<details class="mc-help"><summary aria-label="How to use this chart">?</summary>'
            f'<div class="mc-bubble">{note}</div></details>') if note else ""
     st.markdown(
-        f'<div class="mc-hero"><span class="mc-kicker">{kicker}</span>'
+        flat(f'<div class="mc-hero">{tip}<span class="mc-kicker">{kicker}</span>'
         f"<p>{subtitle}</p>"            # the chart's own frame carries the title, so it is not repeated here
         + (f'<div class="mc-why">{why}</div>' if why else "")
-        + "</div>",
+        + "</div>"),
         unsafe_allow_html=True,
     )
-    if tip:   # question mark sits right above the visualisation
-        st.markdown(flat(f'<div class="mc-help-row">{tip}</div>'), unsafe_allow_html=True)
 
 
 @st.cache_data(show_spinner="Loading chart…")
@@ -383,7 +382,7 @@ HELP = {
     "t1": """<ul>
       <li><b>Countries</b>: choose countries or whole regions.</li>
       <li><b>Year</b> slider or <b>▶ Play</b>: move through the years.</li>
-      <li><b>Table</b> tab: the same numbers as a table; <b>Download CSV</b> saves them.</li>
+      <li><b>Table</b> tab: the same numbers as a table.</li>
       <li><b>How many Big Macs?</b> opens the calculator.</li>
       </ul>""",
     "t3a": """<ul>
@@ -391,14 +390,14 @@ HELP = {
       <li><b>Year</b> slider or <b>▶ Play</b>: move through the years.</li>
       <li><b>Colour by</b>: currency or region.</li>
       <li><b>Main group / Show all</b>: zoom level. Hover a circle for details.</li>
-      <li><b>Table</b> tab and <b>Download CSV</b> for the numbers.</li>
+      <li><b>Table</b> tab: the same numbers as a table.</li>
       </ul>""",
     "t4": """<ul>
       <li><b>Countries</b>: choose countries or whole regions; <b>Sort by</b> orders the charts.</li>
       <li>Tick <b>World median</b> or <b>Middle 50% band</b> to compare with the world.</li>
       <li><b>Click a chart</b> to enlarge it; <b>← Back</b> returns.</li>
       <li><b>Side by side</b>: compare all countries at one date.</li>
-      <li><b>Table</b> tab and <b>Download CSV</b> for the numbers.</li>
+      <li><b>Table</b> tab: the same numbers as a table.</li>
       </ul>""",
     "rank": """<ul>
       <li><b>Leaderboard</b>: choose your country and a year to see its place.</li>
@@ -412,25 +411,25 @@ def page_t1() -> None:
     hero("Work minutes per Big Mac",
          "How many minutes of work does one Big Mac cost, by country and year?", "Task 1",
          HELP["t1"], WHY["t1"])
-    embed("1_work_time_cost.py", "1_work_time_cost.html", 960)   # scrolls inside, so the title and year slider stay visible
+    embed("1_work_time_cost.py", "1_work_time_cost.html", 800)   # scrolls inside, so the title and year slider stay visible
 
 
 def page_t3a() -> None:
     hero("Price vs. inflation", Q2, "Task 2", HELP["t3a"], WHY["t2"])
-    embed("2a_price_vs_inflation_scatter.py", "2a_price_vs_inflation_scatter.html", 980)
+    embed("2a_price_vs_inflation_scatter.py", "2a_price_vs_inflation_scatter.html", 850)
 
 
 def page_t4() -> None:
     hero("Currency valuation over time",
          "Is the local currency over- or undervalued against the US dollar, according to the Big Mac Index?", "Task 3",
          HELP["t4"], WHY["t3"])
-    embed("3b_currency_valuation.py", "3b_currency_valuation.html", 1200)
+    embed("3b_currency_valuation.py", "3b_currency_valuation.html", 800)
 
 
 def page_rank() -> None:
     hero("World Big Mac ranking", "Where does your country rank by the price of a Big Mac in US dollars?", "Extra",
          HELP["rank"])
-    embed("world_ranking.py", "world_ranking.html", 940)
+    embed("world_ranking.py", "world_ranking.html", 760)
 
 
 # ---------------------------------------------------------------- navigation

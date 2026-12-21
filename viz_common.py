@@ -2,34 +2,33 @@
 
 Every chart page uses the same frame (like Our World in Data):
     one white card = green title + subtitle + Chart / Table tabs + controls + chart + footer
-    footer = missing-data note + "Data source: ..." line + Download CSV button.
+    footer = missing-data note + "Data source: ..." line.
 
 VIZ_CSS  - styles for the frame, tabs, table, footer and the red question-mark help bubble.
 VIZ_JS   - small helpers:
     vzTabs(onShow)                      Chart / Table tabs; onShow('chart'|'table') is called on switch
     vzTable(el, columns, rows)          sortable HTML table (click a header to sort)
-    vzDownload(name, columns, rows)     download rows as a CSV file
     help bubbles (<details class="help">) and popups close when you click anywhere else or press Esc
 """
 
 VIZ_CSS = """
 *{box-sizing:border-box}
-body{margin:0;background:#f5f7fa;color:#243448;font:17px Arial,sans-serif}
-main{max-width:1500px;margin:14px auto;padding:0 14px}
-.vz-card{background:#fff;border:1px solid #dce2e8;border-radius:12px;padding:16px 20px 12px;text-align:left}
+body{margin:0;background:#f5f7fa;color:#243448;font:15px Arial,sans-serif}
+main{max-width:1500px;margin:6px auto;padding:0 8px}
+.vz-card{background:#fff;border:1px solid #dce2e8;border-radius:12px;padding:12px 18px 10px;text-align:left}
 .vz-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:10px}
 .vz-head .txt{flex:1 1 420px;min-width:0}
-.vz-title{font-size:26px;line-height:1.25;margin:0 0 4px;color:#1B5E20;text-align:left}
+.vz-title{font-size:23px;line-height:1.25;margin:0 0 4px;color:#1B5E20;text-align:left}
 .vz-sub{margin:0;color:#596779;line-height:1.45;text-align:left;max-width:900px}
 .vz-tabs{display:inline-flex;border:1px solid #cbd4df;border-radius:8px;overflow:hidden}
 .vz-tabs button{border:0;border-radius:0;margin:0;padding:6px 14px;background:#fff;font:inherit;cursor:pointer;color:#465567}
 .vz-tabs button+button{border-left:1px solid #cbd4df}
 .vz-tabs button.on{background:#e8f3e9;color:#1B5E20;font-weight:bold}
-.vz-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 0 10px;border-bottom:1px solid #edf0f3;margin-bottom:8px}
+.vz-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 0 10px;border-bottom:1px solid #edf0f3;margin-bottom:8px}
 .vz-controls .sep{width:1px;height:22px;background:#dce2e8}
 [data-pane][hidden]{display:none}
 .vz-table{max-height:620px;overflow:auto;border:1px solid #edf0f3;border-radius:8px}
-.vz-table table{border-collapse:collapse;width:100%;font-size:16px}
+.vz-table table{border-collapse:collapse;width:100%;font-size:14px}
 .vz-table th,.vz-table td{padding:6px 10px;border-bottom:1px solid #edf0f3;text-align:right;white-space:nowrap}
 .vz-table th:first-child,.vz-table td:first-child{text-align:left}
 .vz-table th{position:sticky;top:0;background:#f5f7fa;cursor:pointer;user-select:none;color:#243448}
@@ -38,11 +37,9 @@ main{max-width:1500px;margin:14px auto;padding:0 14px}
 .vz-table tr:hover td{background:#fafcfa}
 .vz-table td.na{color:#9aa5b1;font-style:italic}
 .vz-foot{display:flex;align-items:flex-end;gap:14px;border-top:1px solid #edf0f3;margin-top:8px;padding-top:8px}
-.vz-foot .txt{flex:1;min-width:0;font-size:15px;color:#596779;line-height:1.5}
+.vz-foot .txt{flex:1;min-width:0;font-size:13px;color:#596779;line-height:1.5}
 .vz-foot p{margin:2px 0}
 .vz-missing{color:#7b8794;font-style:italic}
-.vz-dl{font:inherit;font-size:16px;background:#fff;border:1px solid #cbd4df;border-radius:6px;padding:6px 10px;cursor:pointer;white-space:nowrap}
-.vz-dl:hover{background:#edf2f7}
 :focus-visible{outline:3px solid #FFC72C;outline-offset:2px}
 /* red question mark + help bubble */
 .help{position:relative;display:inline-block}
@@ -51,7 +48,7 @@ main{max-width:1500px;margin:14px auto;padding:0 14px}
 .help summary::-webkit-details-marker{display:none}
 .help[open] summary{background:#B81F15}
 .help .bubble{position:absolute;right:0;top:40px;width:320px;background:#fff;border:1px solid #e6dccb;border-radius:12px;padding:10px 14px;
-  box-shadow:0 8px 24px rgba(0,0,0,.16);font-size:16px;line-height:1.5;z-index:60;color:#243448}
+  box-shadow:0 8px 24px rgba(0,0,0,.16);font-size:14px;line-height:1.5;z-index:60;color:#243448}
 .help .bubble ul{margin:0;padding-left:18px}.help .bubble li{margin:3px 0}.help .bubble b{color:#1B5E20}
 """
 
@@ -78,12 +75,6 @@ function vzTable(el,cols,rows){
   }
   if(!rows.length){el.innerHTML='<p style="padding:12px;color:#7b8794">Select countries from the Countries menu.</p>';return}
   render();
-}
-function vzDownload(name,cols,rows){
-  const q=v=>{if(v===null||v===undefined||Number.isNaN(v))return '';const s=String(v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
-  const csv=[cols.map(c=>q(c.label)).join(',')].concat(rows.map(r=>cols.map(c=>q(r[c.key])).join(','))).join('\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name;
-  document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
 }
 // help bubbles close when clicking anywhere else, or with Esc
 document.addEventListener('click',e=>{document.querySelectorAll('details.help[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});

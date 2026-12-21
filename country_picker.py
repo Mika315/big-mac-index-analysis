@@ -19,21 +19,21 @@ Call picker.sync() after changing `selected` from outside the menu.
 PICKER_CSS = """
 .cp{position:relative;display:inline-block}
 .cp-btn{font:inherit;font-weight:bold;background:#fff;border:1px solid #cbd4df;border-radius:5px;padding:5px 10px;cursor:pointer;color:inherit;margin:0}
-.cp-btn::after{content:" \\25BE";font-size:14px}
+.cp-btn::after{content:" \\25BE";font-size:12px}
 .cp-btn:hover{background:#edf2f7}
 .cp-menu{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:50;width:300px;background:#fff;border:1px solid #dce2e8;
   border-radius:9px;box-shadow:0 10px 28px rgba(36,52,72,.18);padding:12px;text-align:left;font-weight:normal}
 .cp.open .cp-menu{display:block}
 .cp-menu input[type=search]{width:100%;padding:7px;border:1px solid #cbd4df;border-radius:5px;margin:0 0 8px;font:inherit}
 .cp-actions{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
-.cp-actions button{font:inherit;font-size:16px;background:#fff;border:1px solid #cbd4df;border-radius:5px;padding:4px 8px;cursor:pointer;margin:0}
+.cp-actions button{font:inherit;font-size:14px;background:#fff;border:1px solid #cbd4df;border-radius:5px;padding:4px 8px;cursor:pointer;margin:0}
 .cp-actions button:hover{background:#edf2f7}
 .cp-list{max-height:330px;overflow:auto}
 .cp-region{display:flex;align-items:center;gap:6px;margin:10px 0 2px;padding:3px 4px;border-radius:5px;cursor:pointer;
-  font-size:15px;font-weight:bold;letter-spacing:.05em;text-transform:uppercase;color:#465567;background:#f1f4f7}
+  font-size:13px;font-weight:bold;letter-spacing:.05em;text-transform:uppercase;color:#465567;background:#f1f4f7}
 .cp-region:hover{background:#e6ecf2}
 .cp-region .cnt{margin-left:auto;font-weight:normal;letter-spacing:0;text-transform:none;color:#7b8794}
-.cp-list label{display:block;padding:3px 0 3px 18px;cursor:pointer;font-size:18px}
+.cp-list label{display:block;padding:3px 0 3px 18px;cursor:pointer;font-size:16px}
 .cp-list label.cp-region{display:flex;padding:4px 6px}
 .cp-list input[type=checkbox]{accent-color:#2E7D32}
 .cp-list [hidden]{display:none}

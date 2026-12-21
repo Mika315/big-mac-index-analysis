@@ -104,14 +104,14 @@ HTML = r"""<!DOCTYPE html>
 <style>
 __VIZ_CSS__
  .vz-controls label{display:flex;align-items:center;gap:6px;color:#465567}
- button{font:inherit;font-size:16px;padding:5px 10px;border:1px solid #cbd4df;border-radius:6px;background:#fff;cursor:pointer;color:inherit}
+ button{font:inherit;font-size:14px;padding:5px 10px;border:1px solid #cbd4df;border-radius:6px;background:#fff;cursor:pointer;color:inherit}
  button:hover{background:#edf2f7}
  button.on{background:#1B5E20;color:#fff;border-color:#1B5E20}
  select{font:inherit;padding:5px 6px;border:1px solid #cbd4df;border-radius:6px;background:#fff}
  input[type=range]{flex:1 1 140px;min-width:110px;accent-color:#2E7D32}
- #yearLbl{font-weight:bold;font-size:20px;min-width:44px}
- #chart{width:100%;height:640px}
- .count{color:#657384;font-size:15px}
+ #yearLbl{font-weight:bold;font-size:18px;min-width:44px}
+ #chart{width:100%;height:560px}
+ .count{color:#657384;font-size:13px}
 __PICKER_CSS__
 </style></head><body><main>
 <article class="vz-card">
@@ -141,7 +141,6 @@ __PICKER_CSS__
  <p class="vz-missing" id="missing"></p>
  <p><b>Data source:</b> The Economist Big Mac Index (local prices, exchange rates); World Bank (inflation, GDP per capita).
  Growth is measured from each country's first year with data; currency change is against the previous year.</p></div>
- <button class="vz-dl" id="dl" type="button">&#11015; Download CSV</button>
 </footer>
 </article>
 </main>
@@ -184,7 +183,7 @@ function relabelTools(){
 
 function circles(arr, hov, labels, extra){
   return Object.assign({x:arr.map(p=>p.x), y:arr.map(p=>p.y), mode:labels?'markers+text':'markers',
-    text:labels?arr.map(p=>META[p.iso].name):[], textposition:'top center', textfont:{size:14,color:'#333'},
+    text:labels?arr.map(p=>META[p.iso].name):[], textposition:'top center', textfont:{size:12,color:'#333'},
     hoverinfo:'text', hovertext:arr.map(hov)}, extra);
 }
 
@@ -206,7 +205,7 @@ function draw(){
     traces.push(circles(w, hov, labels, {showlegend:false,
       marker:{size:size(w), color:w.map(p=>Math.max(-CLIP,Math.min(CLIP,p.cur))), cmin:-CLIP, cmax:CLIP, colorscale:SCALE,
         opacity:0.9, line:{width:1,color:'#555'},
-        colorbar:{title:{text:`Local currency<br>vs. US dollar<br><span style="font-size:14px">(${CURTXT})</span>`,side:'top'},
+        colorbar:{title:{text:`Local currency<br>vs. US dollar<br><span style="font-size:12px">(${CURTXT})</span>`,side:'top'},
           len:0.45, y:0.76, x:0.8, tickvals:[-CLIP,-CLIP/2,0,CLIP/2,CLIP],
           ticktext:[`≤−${CLIP}% weakened`,`−${CLIP/2}%`,'0',`+${CLIP/2}%`,`≥+${CLIP}% strengthened`]}}}));
     traces.push(circles(nw, hov, labels, {name:'No currency data',
@@ -222,7 +221,7 @@ function draw(){
      marker:{size:ref.map(diam), color:'#e6e6e6', line:{width:1,color:'#555'}}});
   const legendY = colorBy==='currency' ? 0.42 : 0.95;
   const layout = {
-    margin:{t:20,r:10,b:60,l:70}, plot_bgcolor:'#fcfcfc', paper_bgcolor:'#fff', hovermode:'closest', font:{size:15},
+    margin:{t:20,r:10,b:60,l:70}, plot_bgcolor:'#fcfcfc', paper_bgcolor:'#fff', hovermode:'closest', font:{size:13},
     uirevision: (zoomAll?'all':'main'),                             // keep the user's zoom while playing through the years
     showlegend:true, legend:{x:0.8,y:legendY,yanchor:'top',itemclick:false,itemdoubleclick:false,itemsizing:colorBy==='region'?'constant':'trace'},
     xaxis:{domain:[0,0.74], type:'log', range:r, gridcolor:'#eee', zeroline:false,
@@ -233,14 +232,14 @@ function draw(){
     yaxis2:{domain:[0.02,0.24], range:[-0.6,2.6], visible:false, fixedrange:true},
     annotations:[
       {xref:'paper',yref:'paper',x:0.01,y:0.99,xanchor:'left',showarrow:false,
-       text:'↖ Big Mac rose faster than inflation',font:{color:'#666',size:15}},
+       text:'↖ Big Mac rose faster than inflation',font:{color:'#666',size:13}},
       {xref:'paper',yref:'paper',x:0.73,y:0.01,xanchor:'right',showarrow:false,
-       text:'Big Mac rose slower than inflation ↘',font:{color:'#666',size:15}},
+       text:'Big Mac rose slower than inflation ↘',font:{color:'#666',size:13}},
       {xref:'paper',yref:'paper',x:0.83,y:0.27,xanchor:'left',showarrow:false,align:'left',
        text:'<b>Circle size</b><br>GDP per capita'}]
   };
   Plotly.react('chart', traces, layout, {displaylogo:false, responsive:true, displayModeBar:true, showLink:false, showSendToCloud:false, showEditInChartStudio:false,
-    modeBarButtonsToRemove:['sendDataToCloud','select2d','lasso2d','zoomIn2d','zoomOut2d','autoScale2d','toggleSpikelines',
+    modeBarButtonsToRemove:['toImage','sendDataToCloud','select2d','lasso2d','zoomIn2d','zoomOut2d','autoScale2d','toggleSpikelines',
                             'hoverClosestCartesian','hoverCompareCartesian'],
     toImageButtonOptions:{filename:'bigmac_price_vs_inflation_'+year, scale:2}}).then(relabelTools);
   const off = pts.filter(p => Math.log10(Math.max(p.x,p.y)) > r[1]).map(p=>META[p.iso].name);
@@ -255,7 +254,7 @@ function draw(){
   if (vzCurrent()==='table') drawTable();
 }
 
-// ---------- table view and CSV
+// ---------- table view
 const pct0 = v => v===null ? null : Math.round(v*10)/10;
 function rowsFor(y){ return (FRAMES[y]||[]).filter(p=>selected.has(p.iso)).map(p=>({
   country:META[p.iso].name, region:META[p.iso].region, year:y, since:META[p.iso].base,
@@ -267,9 +266,6 @@ const TCOLS=[{key:'country',label:'Country'},{key:'region',label:'Region'},{key:
   {key:'gdp',label:'GDP per capita (US$)',fmt:v=>Math.round(v).toLocaleString('en-US')}];
 function drawTable(){ vzTable(document.getElementById('tbl'), TCOLS, rowsFor(year)); }
 vzTabs(t => { if (t==='table') drawTable(); else Plotly.Plots.resize('chart'); });
-document.getElementById('dl').onclick = () =>
-  vzDownload('big_mac_price_vs_inflation.csv', [{key:'year',label:'Year'}].concat(TCOLS), YEARS.flatMap(rowsFor));
-
 // ---------- country menu (popup, grouped by region)
 __PICKER_JS__
 const picker = countryPicker({mount: document.getElementById('picker'),

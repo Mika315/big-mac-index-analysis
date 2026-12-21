@@ -3625,22 +3625,22 @@ return Plotly;
 <style>
 
 *{box-sizing:border-box}
-body{margin:0;background:#f5f7fa;color:#243448;font:17px Arial,sans-serif}
-main{max-width:1500px;margin:14px auto;padding:0 14px}
-.vz-card{background:#fff;border:1px solid #dce2e8;border-radius:12px;padding:16px 20px 12px;text-align:left}
+body{margin:0;background:#f5f7fa;color:#243448;font:15px Arial,sans-serif}
+main{max-width:1500px;margin:6px auto;padding:0 8px}
+.vz-card{background:#fff;border:1px solid #dce2e8;border-radius:12px;padding:12px 18px 10px;text-align:left}
 .vz-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:10px}
 .vz-head .txt{flex:1 1 420px;min-width:0}
-.vz-title{font-size:26px;line-height:1.25;margin:0 0 4px;color:#1B5E20;text-align:left}
+.vz-title{font-size:23px;line-height:1.25;margin:0 0 4px;color:#1B5E20;text-align:left}
 .vz-sub{margin:0;color:#596779;line-height:1.45;text-align:left;max-width:900px}
 .vz-tabs{display:inline-flex;border:1px solid #cbd4df;border-radius:8px;overflow:hidden}
 .vz-tabs button{border:0;border-radius:0;margin:0;padding:6px 14px;background:#fff;font:inherit;cursor:pointer;color:#465567}
 .vz-tabs button+button{border-left:1px solid #cbd4df}
 .vz-tabs button.on{background:#e8f3e9;color:#1B5E20;font-weight:bold}
-.vz-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 0 10px;border-bottom:1px solid #edf0f3;margin-bottom:8px}
+.vz-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 0 10px;border-bottom:1px solid #edf0f3;margin-bottom:8px}
 .vz-controls .sep{width:1px;height:22px;background:#dce2e8}
 [data-pane][hidden]{display:none}
 .vz-table{max-height:620px;overflow:auto;border:1px solid #edf0f3;border-radius:8px}
-.vz-table table{border-collapse:collapse;width:100%;font-size:16px}
+.vz-table table{border-collapse:collapse;width:100%;font-size:14px}
 .vz-table th,.vz-table td{padding:6px 10px;border-bottom:1px solid #edf0f3;text-align:right;white-space:nowrap}
 .vz-table th:first-child,.vz-table td:first-child{text-align:left}
 .vz-table th{position:sticky;top:0;background:#f5f7fa;cursor:pointer;user-select:none;color:#243448}
@@ -3649,11 +3649,9 @@ main{max-width:1500px;margin:14px auto;padding:0 14px}
 .vz-table tr:hover td{background:#fafcfa}
 .vz-table td.na{color:#9aa5b1;font-style:italic}
 .vz-foot{display:flex;align-items:flex-end;gap:14px;border-top:1px solid #edf0f3;margin-top:8px;padding-top:8px}
-.vz-foot .txt{flex:1;min-width:0;font-size:15px;color:#596779;line-height:1.5}
+.vz-foot .txt{flex:1;min-width:0;font-size:13px;color:#596779;line-height:1.5}
 .vz-foot p{margin:2px 0}
 .vz-missing{color:#7b8794;font-style:italic}
-.vz-dl{font:inherit;font-size:16px;background:#fff;border:1px solid #cbd4df;border-radius:6px;padding:6px 10px;cursor:pointer;white-space:nowrap}
-.vz-dl:hover{background:#edf2f7}
 :focus-visible{outline:3px solid #FFC72C;outline-offset:2px}
 /* red question mark + help bubble */
 .help{position:relative;display:inline-block}
@@ -3662,36 +3660,36 @@ main{max-width:1500px;margin:14px auto;padding:0 14px}
 .help summary::-webkit-details-marker{display:none}
 .help[open] summary{background:#B81F15}
 .help .bubble{position:absolute;right:0;top:40px;width:320px;background:#fff;border:1px solid #e6dccb;border-radius:12px;padding:10px 14px;
-  box-shadow:0 8px 24px rgba(0,0,0,.16);font-size:16px;line-height:1.5;z-index:60;color:#243448}
+  box-shadow:0 8px 24px rgba(0,0,0,.16);font-size:14px;line-height:1.5;z-index:60;color:#243448}
 .help .bubble ul{margin:0;padding-left:18px}.help .bubble li{margin:3px 0}.help .bubble b{color:#1B5E20}
 
  .vz-controls label{display:flex;align-items:center;gap:6px;color:#465567}
- button{font:inherit;font-size:16px;padding:5px 10px;border:1px solid #cbd4df;border-radius:6px;background:#fff;cursor:pointer;color:inherit}
+ button{font:inherit;font-size:14px;padding:5px 10px;border:1px solid #cbd4df;border-radius:6px;background:#fff;cursor:pointer;color:inherit}
  button:hover{background:#edf2f7}
  button.on{background:#1B5E20;color:#fff;border-color:#1B5E20}
  select{font:inherit;padding:5px 6px;border:1px solid #cbd4df;border-radius:6px;background:#fff}
  input[type=range]{flex:1 1 140px;min-width:110px;accent-color:#2E7D32}
- #yearLbl{font-weight:bold;font-size:20px;min-width:44px}
- #chart{width:100%;height:640px}
- .count{color:#657384;font-size:15px}
+ #yearLbl{font-weight:bold;font-size:18px;min-width:44px}
+ #chart{width:100%;height:560px}
+ .count{color:#657384;font-size:13px}
 
 .cp{position:relative;display:inline-block}
 .cp-btn{font:inherit;font-weight:bold;background:#fff;border:1px solid #cbd4df;border-radius:5px;padding:5px 10px;cursor:pointer;color:inherit;margin:0}
-.cp-btn::after{content:" \25BE";font-size:14px}
+.cp-btn::after{content:" \25BE";font-size:12px}
 .cp-btn:hover{background:#edf2f7}
 .cp-menu{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:50;width:300px;background:#fff;border:1px solid #dce2e8;
   border-radius:9px;box-shadow:0 10px 28px rgba(36,52,72,.18);padding:12px;text-align:left;font-weight:normal}
 .cp.open .cp-menu{display:block}
 .cp-menu input[type=search]{width:100%;padding:7px;border:1px solid #cbd4df;border-radius:5px;margin:0 0 8px;font:inherit}
 .cp-actions{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
-.cp-actions button{font:inherit;font-size:16px;background:#fff;border:1px solid #cbd4df;border-radius:5px;padding:4px 8px;cursor:pointer;margin:0}
+.cp-actions button{font:inherit;font-size:14px;background:#fff;border:1px solid #cbd4df;border-radius:5px;padding:4px 8px;cursor:pointer;margin:0}
 .cp-actions button:hover{background:#edf2f7}
 .cp-list{max-height:330px;overflow:auto}
 .cp-region{display:flex;align-items:center;gap:6px;margin:10px 0 2px;padding:3px 4px;border-radius:5px;cursor:pointer;
-  font-size:15px;font-weight:bold;letter-spacing:.05em;text-transform:uppercase;color:#465567;background:#f1f4f7}
+  font-size:13px;font-weight:bold;letter-spacing:.05em;text-transform:uppercase;color:#465567;background:#f1f4f7}
 .cp-region:hover{background:#e6ecf2}
 .cp-region .cnt{margin-left:auto;font-weight:normal;letter-spacing:0;text-transform:none;color:#7b8794}
-.cp-list label{display:block;padding:3px 0 3px 18px;cursor:pointer;font-size:18px}
+.cp-list label{display:block;padding:3px 0 3px 18px;cursor:pointer;font-size:16px}
 .cp-list label.cp-region{display:flex;padding:4px 6px}
 .cp-list input[type=checkbox]{accent-color:#2E7D32}
 .cp-list [hidden]{display:none}
@@ -3724,7 +3722,6 @@ main{max-width:1500px;margin:14px auto;padding:0 14px}
  <p class="vz-missing" id="missing"></p>
  <p><b>Data source:</b> The Economist Big Mac Index (local prices, exchange rates); World Bank (inflation, GDP per capita).
  Growth is measured from each country's first year with data; currency change is against the previous year.</p></div>
- <button class="vz-dl" id="dl" type="button">&#11015; Download CSV</button>
 </footer>
 </article>
 </main>
@@ -3752,12 +3749,6 @@ function vzTable(el,cols,rows){
   }
   if(!rows.length){el.innerHTML='<p style="padding:12px;color:#7b8794">Select countries from the Countries menu.</p>';return}
   render();
-}
-function vzDownload(name,cols,rows){
-  const q=v=>{if(v===null||v===undefined||Number.isNaN(v))return '';const s=String(v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
-  const csv=[cols.map(c=>q(c.label)).join(',')].concat(rows.map(r=>cols.map(c=>q(r[c.key])).join(','))).join('\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name;
-  document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
 }
 // help bubbles close when clicking anywhere else, or with Esc
 document.addEventListener('click',e=>{document.querySelectorAll('details.help[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
@@ -3800,7 +3791,7 @@ function relabelTools(){
 
 function circles(arr, hov, labels, extra){
   return Object.assign({x:arr.map(p=>p.x), y:arr.map(p=>p.y), mode:labels?'markers+text':'markers',
-    text:labels?arr.map(p=>META[p.iso].name):[], textposition:'top center', textfont:{size:14,color:'#333'},
+    text:labels?arr.map(p=>META[p.iso].name):[], textposition:'top center', textfont:{size:12,color:'#333'},
     hoverinfo:'text', hovertext:arr.map(hov)}, extra);
 }
 
@@ -3822,7 +3813,7 @@ function draw(){
     traces.push(circles(w, hov, labels, {showlegend:false,
       marker:{size:size(w), color:w.map(p=>Math.max(-CLIP,Math.min(CLIP,p.cur))), cmin:-CLIP, cmax:CLIP, colorscale:SCALE,
         opacity:0.9, line:{width:1,color:'#555'},
-        colorbar:{title:{text:`Local currency<br>vs. US dollar<br><span style="font-size:14px">(${CURTXT})</span>`,side:'top'},
+        colorbar:{title:{text:`Local currency<br>vs. US dollar<br><span style="font-size:12px">(${CURTXT})</span>`,side:'top'},
           len:0.45, y:0.76, x:0.8, tickvals:[-CLIP,-CLIP/2,0,CLIP/2,CLIP],
           ticktext:[`≤−${CLIP}% weakened`,`−${CLIP/2}%`,'0',`+${CLIP/2}%`,`≥+${CLIP}% strengthened`]}}}));
     traces.push(circles(nw, hov, labels, {name:'No currency data',
@@ -3838,7 +3829,7 @@ function draw(){
      marker:{size:ref.map(diam), color:'#e6e6e6', line:{width:1,color:'#555'}}});
   const legendY = colorBy==='currency' ? 0.42 : 0.95;
   const layout = {
-    margin:{t:20,r:10,b:60,l:70}, plot_bgcolor:'#fcfcfc', paper_bgcolor:'#fff', hovermode:'closest', font:{size:15},
+    margin:{t:20,r:10,b:60,l:70}, plot_bgcolor:'#fcfcfc', paper_bgcolor:'#fff', hovermode:'closest', font:{size:13},
     uirevision: (zoomAll?'all':'main'),                             // keep the user's zoom while playing through the years
     showlegend:true, legend:{x:0.8,y:legendY,yanchor:'top',itemclick:false,itemdoubleclick:false,itemsizing:colorBy==='region'?'constant':'trace'},
     xaxis:{domain:[0,0.74], type:'log', range:r, gridcolor:'#eee', zeroline:false,
@@ -3849,14 +3840,14 @@ function draw(){
     yaxis2:{domain:[0.02,0.24], range:[-0.6,2.6], visible:false, fixedrange:true},
     annotations:[
       {xref:'paper',yref:'paper',x:0.01,y:0.99,xanchor:'left',showarrow:false,
-       text:'↖ Big Mac rose faster than inflation',font:{color:'#666',size:15}},
+       text:'↖ Big Mac rose faster than inflation',font:{color:'#666',size:13}},
       {xref:'paper',yref:'paper',x:0.73,y:0.01,xanchor:'right',showarrow:false,
-       text:'Big Mac rose slower than inflation ↘',font:{color:'#666',size:15}},
+       text:'Big Mac rose slower than inflation ↘',font:{color:'#666',size:13}},
       {xref:'paper',yref:'paper',x:0.83,y:0.27,xanchor:'left',showarrow:false,align:'left',
        text:'<b>Circle size</b><br>GDP per capita'}]
   };
   Plotly.react('chart', traces, layout, {displaylogo:false, responsive:true, displayModeBar:true, showLink:false, showSendToCloud:false, showEditInChartStudio:false,
-    modeBarButtonsToRemove:['sendDataToCloud','select2d','lasso2d','zoomIn2d','zoomOut2d','autoScale2d','toggleSpikelines',
+    modeBarButtonsToRemove:['toImage','sendDataToCloud','select2d','lasso2d','zoomIn2d','zoomOut2d','autoScale2d','toggleSpikelines',
                             'hoverClosestCartesian','hoverCompareCartesian'],
     toImageButtonOptions:{filename:'bigmac_price_vs_inflation_'+year, scale:2}}).then(relabelTools);
   const off = pts.filter(p => Math.log10(Math.max(p.x,p.y)) > r[1]).map(p=>META[p.iso].name);
@@ -3871,7 +3862,7 @@ function draw(){
   if (vzCurrent()==='table') drawTable();
 }
 
-// ---------- table view and CSV
+// ---------- table view
 const pct0 = v => v===null ? null : Math.round(v*10)/10;
 function rowsFor(y){ return (FRAMES[y]||[]).filter(p=>selected.has(p.iso)).map(p=>({
   country:META[p.iso].name, region:META[p.iso].region, year:y, since:META[p.iso].base,
@@ -3883,9 +3874,6 @@ const TCOLS=[{key:'country',label:'Country'},{key:'region',label:'Region'},{key:
   {key:'gdp',label:'GDP per capita (US$)',fmt:v=>Math.round(v).toLocaleString('en-US')}];
 function drawTable(){ vzTable(document.getElementById('tbl'), TCOLS, rowsFor(year)); }
 vzTabs(t => { if (t==='table') drawTable(); else Plotly.Plots.resize('chart'); });
-document.getElementById('dl').onclick = () =>
-  vzDownload('big_mac_price_vs_inflation.csv', [{key:'year',label:'Year'}].concat(TCOLS), YEARS.flatMap(rowsFor));
-
 // ---------- country menu (popup, grouped by region)
 
 function countryPicker(o){

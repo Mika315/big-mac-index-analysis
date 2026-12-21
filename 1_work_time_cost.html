@@ -4,22 +4,22 @@
 <style>
 
 *{box-sizing:border-box}
-body{margin:0;background:#f5f7fa;color:#243448;font:17px Arial,sans-serif}
-main{max-width:1500px;margin:14px auto;padding:0 14px}
-.vz-card{background:#fff;border:1px solid #dce2e8;border-radius:12px;padding:16px 20px 12px;text-align:left}
+body{margin:0;background:#f5f7fa;color:#243448;font:15px Arial,sans-serif}
+main{max-width:1500px;margin:6px auto;padding:0 8px}
+.vz-card{background:#fff;border:1px solid #dce2e8;border-radius:12px;padding:12px 18px 10px;text-align:left}
 .vz-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:10px}
 .vz-head .txt{flex:1 1 420px;min-width:0}
-.vz-title{font-size:26px;line-height:1.25;margin:0 0 4px;color:#1B5E20;text-align:left}
+.vz-title{font-size:23px;line-height:1.25;margin:0 0 4px;color:#1B5E20;text-align:left}
 .vz-sub{margin:0;color:#596779;line-height:1.45;text-align:left;max-width:900px}
 .vz-tabs{display:inline-flex;border:1px solid #cbd4df;border-radius:8px;overflow:hidden}
 .vz-tabs button{border:0;border-radius:0;margin:0;padding:6px 14px;background:#fff;font:inherit;cursor:pointer;color:#465567}
 .vz-tabs button+button{border-left:1px solid #cbd4df}
 .vz-tabs button.on{background:#e8f3e9;color:#1B5E20;font-weight:bold}
-.vz-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 0 10px;border-bottom:1px solid #edf0f3;margin-bottom:8px}
+.vz-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 0 10px;border-bottom:1px solid #edf0f3;margin-bottom:8px}
 .vz-controls .sep{width:1px;height:22px;background:#dce2e8}
 [data-pane][hidden]{display:none}
 .vz-table{max-height:620px;overflow:auto;border:1px solid #edf0f3;border-radius:8px}
-.vz-table table{border-collapse:collapse;width:100%;font-size:16px}
+.vz-table table{border-collapse:collapse;width:100%;font-size:14px}
 .vz-table th,.vz-table td{padding:6px 10px;border-bottom:1px solid #edf0f3;text-align:right;white-space:nowrap}
 .vz-table th:first-child,.vz-table td:first-child{text-align:left}
 .vz-table th{position:sticky;top:0;background:#f5f7fa;cursor:pointer;user-select:none;color:#243448}
@@ -28,11 +28,9 @@ main{max-width:1500px;margin:14px auto;padding:0 14px}
 .vz-table tr:hover td{background:#fafcfa}
 .vz-table td.na{color:#9aa5b1;font-style:italic}
 .vz-foot{display:flex;align-items:flex-end;gap:14px;border-top:1px solid #edf0f3;margin-top:8px;padding-top:8px}
-.vz-foot .txt{flex:1;min-width:0;font-size:15px;color:#596779;line-height:1.5}
+.vz-foot .txt{flex:1;min-width:0;font-size:13px;color:#596779;line-height:1.5}
 .vz-foot p{margin:2px 0}
 .vz-missing{color:#7b8794;font-style:italic}
-.vz-dl{font:inherit;font-size:16px;background:#fff;border:1px solid #cbd4df;border-radius:6px;padding:6px 10px;cursor:pointer;white-space:nowrap}
-.vz-dl:hover{background:#edf2f7}
 :focus-visible{outline:3px solid #FFC72C;outline-offset:2px}
 /* red question mark + help bubble */
 .help{position:relative;display:inline-block}
@@ -41,20 +39,19 @@ main{max-width:1500px;margin:14px auto;padding:0 14px}
 .help summary::-webkit-details-marker{display:none}
 .help[open] summary{background:#B81F15}
 .help .bubble{position:absolute;right:0;top:40px;width:320px;background:#fff;border:1px solid #e6dccb;border-radius:12px;padding:10px 14px;
-  box-shadow:0 8px 24px rgba(0,0,0,.16);font-size:16px;line-height:1.5;z-index:60;color:#243448}
+  box-shadow:0 8px 24px rgba(0,0,0,.16);font-size:14px;line-height:1.5;z-index:60;color:#243448}
 .help .bubble ul{margin:0;padding-left:18px}.help .bubble li{margin:3px 0}.help .bubble b{color:#1B5E20}
 
 button{background:#fff;border:1px solid #cbd4df;border-radius:5px;padding:5px 9px;cursor:pointer;margin:2px;font:inherit}
 button:hover{background:#edf2f7}
 input[type=checkbox]{accent-color:#2E7D32}
 .stick{position:sticky;top:0;z-index:40;background:#fff;padding-top:4px}
-#yearHint{font-size:15px;color:#657384}
 #chart{width:100%;min-width:0}
-.scale{font-size:16px;color:#596779;display:flex;align-items:center;gap:5px}
-.vz-controls input[type=range]{flex:1;min-width:140px;accent-color:#2E7D32}
-#yearLabel{font-weight:bold;font-size:20px;min-width:44px}
-.note{font-size:15px;color:#657384;margin:6px 0 0}
-#count{font-size:15px;color:#657384;margin-top:6px}
+.scale{font-size:14px;color:#596779;display:flex;align-items:center;gap:5px}
+.vz-controls input[type=range]{flex:1;min-width:110px;accent-color:#2E7D32}
+#yearLabel{font-weight:bold;font-size:18px;min-width:44px}
+.note{font-size:13px;color:#657384;margin:6px 0 0}
+#count{font-size:13px;color:#657384;margin-top:6px}
 .burgerBtn{display:flex;align-items:center;gap:8px;font-weight:bold;color:#1B5E20;padding:4px 12px;border:2px solid #66BB6A;border-radius:10px;margin-left:auto}
 .burgerBtn img{width:30px;height:26px}
 /* calculator opens in its own window on top of the page, so nothing gets cut off */
@@ -63,14 +60,14 @@ input[type=checkbox]{accent-color:#2E7D32}
 .modal-box{background:#fff;border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.25);width:min(860px,100%);max-height:calc(100vh - 48px);overflow:auto;padding:16px 20px 18px}
 .modal-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .modal-head img{width:40px;height:35px}
-.modal-head h2{margin:0;font-size:25px;color:#1B5E20;flex:1}
-.close{font-size:25px;line-height:1;padding:4px 10px}
-.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:19px}
+.modal-head h2{margin:0;font-size:22px;color:#1B5E20;flex:1}
+.close{font-size:22px;line-height:1;padding:4px 10px}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:17px}
 .row input,.row select{font:inherit;padding:6px 8px;border:1px solid #cbd4df;border-radius:5px}
 .row input{width:100px}
-#err{color:#c62828;font-size:16px;min-height:16px;margin-top:4px}
-#calcResult{font-size:22px;margin:12px 0 8px}
-#calcResult b{font-size:30px;color:#1B5E20}
+#err{color:#c62828;font-size:14px;min-height:16px;margin-top:4px}
+#calcResult{font-size:19px;margin:12px 0 8px}
+#calcResult b{font-size:26px;color:#1B5E20}
 #burgerRow{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-height:40px}
 #burgerRow img{width:44px;height:38px}
 .part{display:inline-block;width:44px;height:38px;overflow:hidden}
@@ -81,21 +78,21 @@ input[type=checkbox]{accent-color:#2E7D32}
 
 .cp{position:relative;display:inline-block}
 .cp-btn{font:inherit;font-weight:bold;background:#fff;border:1px solid #cbd4df;border-radius:5px;padding:5px 10px;cursor:pointer;color:inherit;margin:0}
-.cp-btn::after{content:" \25BE";font-size:14px}
+.cp-btn::after{content:" \25BE";font-size:12px}
 .cp-btn:hover{background:#edf2f7}
 .cp-menu{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:50;width:300px;background:#fff;border:1px solid #dce2e8;
   border-radius:9px;box-shadow:0 10px 28px rgba(36,52,72,.18);padding:12px;text-align:left;font-weight:normal}
 .cp.open .cp-menu{display:block}
 .cp-menu input[type=search]{width:100%;padding:7px;border:1px solid #cbd4df;border-radius:5px;margin:0 0 8px;font:inherit}
 .cp-actions{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
-.cp-actions button{font:inherit;font-size:16px;background:#fff;border:1px solid #cbd4df;border-radius:5px;padding:4px 8px;cursor:pointer;margin:0}
+.cp-actions button{font:inherit;font-size:14px;background:#fff;border:1px solid #cbd4df;border-radius:5px;padding:4px 8px;cursor:pointer;margin:0}
 .cp-actions button:hover{background:#edf2f7}
 .cp-list{max-height:330px;overflow:auto}
 .cp-region{display:flex;align-items:center;gap:6px;margin:10px 0 2px;padding:3px 4px;border-radius:5px;cursor:pointer;
-  font-size:15px;font-weight:bold;letter-spacing:.05em;text-transform:uppercase;color:#465567;background:#f1f4f7}
+  font-size:13px;font-weight:bold;letter-spacing:.05em;text-transform:uppercase;color:#465567;background:#f1f4f7}
 .cp-region:hover{background:#e6ecf2}
 .cp-region .cnt{margin-left:auto;font-weight:normal;letter-spacing:0;text-transform:none;color:#7b8794}
-.cp-list label{display:block;padding:3px 0 3px 18px;cursor:pointer;font-size:18px}
+.cp-list label{display:block;padding:3px 0 3px 18px;cursor:pointer;font-size:16px}
 .cp-list label.cp-region{display:flex;padding:4px 6px}
 .cp-list input[type=checkbox]{accent-color:#2E7D32}
 .cp-list [hidden]{display:none}
@@ -3732,7 +3729,6 @@ return Plotly;
   <button id="play" type="button">&#9654; Play</button>
   <span>Year</span><input id="year" type="range" min="0" step="1" aria-label="Year">
   <span id="yearLabel"></span>
-  <span id="yearHint"></span>
   <button id="calcToggle" class="burgerBtn" type="button"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA1Nic+CjxnIHN0cm9rZT0nIzNiMjQxNCcgc3Ryb2tlLXdpZHRoPScyJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJz4KPHBhdGggZD0nTTYgMjQgQzYgNiA1OCA2IDU4IDI0IFonIGZpbGw9JyNFOEIxNjUnLz4KPHBhdGggZD0nTTQgMjcgUTEwIDIzIDE2IDI3IFQyOCAyNyBUNDAgMjcgVDUyIDI3IFQ2MCAyNyBMNjAgMzEgTDQgMzEgWicgZmlsbD0nIzZGQUU0QScvPgo8cmVjdCB4PSc1JyB5PSczMCcgd2lkdGg9JzU0JyBoZWlnaHQ9JzUnIHJ4PScyJyBmaWxsPScjRDk0QjM3Jy8+CjxyZWN0IHg9JzQnIHk9JzM0JyB3aWR0aD0nNTYnIGhlaWdodD0nOScgcng9JzQnIGZpbGw9JyM2QjNBMUYnLz4KPHBhdGggZD0nTTcgNDMgSDU3IFE1NyA1MiA0OCA1MiBIMTYgUTcgNTIgNyA0MyBaJyBmaWxsPScjRDg5QTU0Jy8+CjwvZz4KPGcgZmlsbD0nI0ZGRjZEQSc+CjxlbGxpcHNlIGN4PScyMCcgY3k9JzE2JyByeD0nMS44JyByeT0nMS4xJy8+PGVsbGlwc2UgY3g9JzMwJyBjeT0nMTInIHJ4PScxLjgnIHJ5PScxLjEnLz4KPGVsbGlwc2UgY3g9JzQwJyBjeT0nMTQnIHJ4PScxLjgnIHJ5PScxLjEnLz48ZWxsaXBzZSBjeD0nMjYnIGN5PScyMCcgcng9JzEuOCcgcnk9JzEuMScvPgo8ZWxsaXBzZSBjeD0nMzYnIGN5PScxOScgcng9JzEuOCcgcnk9JzEuMScvPjxlbGxpcHNlIGN4PSc0NycgY3k9JzE5JyByeD0nMS44JyByeT0nMS4xJy8+CjxlbGxpcHNlIGN4PScxNScgY3k9JzIxJyByeD0nMS44JyByeT0nMS4xJy8+CjwvZz48L3N2Zz4=">How many Big Macs?</button>
  </div>
 </div>
@@ -3742,7 +3738,6 @@ return Plotly;
  <p class="vz-missing" id="missing"></p>
  <p><b>Data source:</b> The Economist Big Mac Index; average wages from the OECD, the ILO and Taiwan's Ministry of Labor. Minutes = Big Mac price &divide; average hourly wage &times; 60.
  The slider only shows years with data for the selected countries, and the scale is the same in every year.</p></div>
- <button class="vz-dl" id="dl" type="button">&#11015; Download CSV</button>
 </footer>
 </article>
 <div class="modal" id="calcModal" hidden>
@@ -3800,12 +3795,6 @@ function vzTable(el,cols,rows){
   }
   if(!rows.length){el.innerHTML='<p style="padding:12px;color:#7b8794">Select countries from the Countries menu.</p>';return}
   render();
-}
-function vzDownload(name,cols,rows){
-  const q=v=>{if(v===null||v===undefined||Number.isNaN(v))return '';const s=String(v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
-  const csv=[cols.map(c=>q(c.label)).join(',')].concat(rows.map(r=>cols.map(c=>q(r[c.key])).join(','))).join('\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name;
-  document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
 }
 // help bubbles close when clicking anywhere else, or with Esc
 document.addEventListener('click',e=>{document.querySelectorAll('details.help[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
@@ -3875,7 +3864,6 @@ function setAvail(){
   if(avail.length&&!avail.includes(curYear))
     curYear=avail.reduce((b,y)=>Math.abs(y-curYear)<Math.abs(b-curYear)?y:b,avail[0]);   // nearest year with data
   slider.max=Math.max(0,avail.length-1); slider.value=Math.max(0,avail.indexOf(curYear)); slider.disabled=avail.length<2;
-  document.getElementById('yearHint').textContent=avail.length?('('+avail.length+' year'+(avail.length===1?'':'s')+' with data)'):'';
 }
 const year=()=>curYear;
 function xMax(){                         // same scale for every year: longest bar of the selection in any year
@@ -3898,15 +3886,9 @@ function drawTable(){
     .map(c=>({country:c,region:REG[c],minutes:DATA[y][c],perHour:60/DATA[y][c]})));
 }
 vzTabs(t=>{if(t==='table')drawTable();else Plotly.Plots.resize('chart')});
-document.getElementById('dl').onclick=()=>{
-  const rows=[];for(const y of YEARS)for(const c of [...selected].sort())if(DATA[y][c]!=null)
-    rows.push({country:c,region:REG[c],year:y,minutes:Math.round(DATA[y][c]*10)/10});
-  vzDownload('big_mac_work_minutes.csv',[{key:'country',label:'Country'},{key:'region',label:'Region'},
-    {key:'year',label:'Year'},{key:'minutes',label:'Minutes of work for one Big Mac'}],rows);
-};
 function draw(){
   const chart=document.getElementById('chart');
-  if(!avail.length){Plotly.purge(chart); chart.innerHTML='<p class="note" style="font-size:18px">Choose countries from the Countries menu to see the chart.</p>';
+  if(!avail.length){Plotly.purge(chart); chart.innerHTML='<p class="note" style="font-size:16px">Choose countries from the Countries menu to see the chart.</p>';
     document.getElementById('yearLabel').textContent=''; setMissing([],null);
     document.getElementById('title').textContent='Work Time to Afford One Big Mac'; updateCalc(); return}
   const y=year(); document.getElementById('yearLabel').textContent=y;
@@ -3917,19 +3899,19 @@ function draw(){
   if(chart.querySelector('p'))chart.innerHTML='';
   const X=xMax(), idx=rows.map((r,i)=>i);
   const trace={type:'bar',orientation:'h',x:rows.map(r=>r.v),y:idx,width:0.5,marker:{color:'#66BB6A'},
-    customdata:rows.map(r=>r.c),hovertemplate:'<b>%{customdata}</b><br>%{x:.1f} minutes of work<extra></extra>'};
+    hoverinfo:'skip'};   // the value is written at the end of each bar, so no hover bubble
   const layout={
-    height:Math.max(260,90+46*rows.length),margin:{l:20,r:20,t:10,b:55},
-    paper_bgcolor:'white',plot_bgcolor:'white',font:{family:'Arial',size:15,color:'#243448'},showlegend:false,
+    height:Math.max(240,80+38*rows.length),margin:{l:20,r:20,t:10,b:55},
+    paper_bgcolor:'white',plot_bgcolor:'white',font:{family:'Arial',size:13,color:'#243448'},showlegend:false,
     xaxis:{range:[0,X],title:{text:'Work minutes required for one Big Mac'},gridcolor:'#eef1f4',zeroline:false,fixedrange:true},
     yaxis:{tickvals:idx,ticktext:rows.map(r=>'<b>'+r.c+'</b>'),range:[Math.max(rows.length,4)-0.5,-0.5],   // keep bars thin when only a few countries have data
-           fixedrange:true,tickfont:{size:16},
+           fixedrange:true,tickfont:{size:14},
            ticks:'outside',ticklen:12,tickcolor:'rgba(0,0,0,0)',automargin:true},
     images:rows.map((r,i)=>({source:BURGER,xref:'x',yref:'y',x:r.v+X*0.004,y:i,sizex:X*0.05,sizey:0.85,
       xanchor:'left',yanchor:'middle',sizing:'contain',layer:'above'})),
-    annotations:rows.map((r,i)=>({x:r.v+X*0.062,y:i,xanchor:'left',text:Math.round(r.v)+' min',showarrow:false,font:{color:'#7a7a7a',size:16}}))
+    annotations:rows.map((r,i)=>({x:r.v+X*0.062,y:i,xanchor:'left',text:Math.round(r.v)+' min',showarrow:false,font:{color:'#7a7a7a',size:14}}))
   };
-  Plotly.react(chart,[trace],layout,{displaylogo:false,responsive:true});
+  Plotly.react(chart,[trace],layout,{displaylogo:false,responsive:true,displayModeBar:false});
   if(vzCurrent()==='table')drawTable();
   updateCalc();
 }

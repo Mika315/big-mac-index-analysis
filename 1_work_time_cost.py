@@ -82,13 +82,12 @@ button{background:#fff;border:1px solid #cbd4df;border-radius:5px;padding:5px 9p
 button:hover{background:#edf2f7}
 input[type=checkbox]{accent-color:#2E7D32}
 .stick{position:sticky;top:0;z-index:40;background:#fff;padding-top:4px}
-#yearHint{font-size:15px;color:#657384}
 #chart{width:100%;min-width:0}
-.scale{font-size:16px;color:#596779;display:flex;align-items:center;gap:5px}
-.vz-controls input[type=range]{flex:1;min-width:140px;accent-color:#2E7D32}
-#yearLabel{font-weight:bold;font-size:20px;min-width:44px}
-.note{font-size:15px;color:#657384;margin:6px 0 0}
-#count{font-size:15px;color:#657384;margin-top:6px}
+.scale{font-size:14px;color:#596779;display:flex;align-items:center;gap:5px}
+.vz-controls input[type=range]{flex:1;min-width:110px;accent-color:#2E7D32}
+#yearLabel{font-weight:bold;font-size:18px;min-width:44px}
+.note{font-size:13px;color:#657384;margin:6px 0 0}
+#count{font-size:13px;color:#657384;margin-top:6px}
 .burgerBtn{display:flex;align-items:center;gap:8px;font-weight:bold;color:#1B5E20;padding:4px 12px;border:2px solid #66BB6A;border-radius:10px;margin-left:auto}
 .burgerBtn img{width:30px;height:26px}
 /* calculator opens in its own window on top of the page, so nothing gets cut off */
@@ -97,14 +96,14 @@ input[type=checkbox]{accent-color:#2E7D32}
 .modal-box{background:#fff;border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.25);width:min(860px,100%);max-height:calc(100vh - 48px);overflow:auto;padding:16px 20px 18px}
 .modal-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .modal-head img{width:40px;height:35px}
-.modal-head h2{margin:0;font-size:25px;color:#1B5E20;flex:1}
-.close{font-size:25px;line-height:1;padding:4px 10px}
-.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:19px}
+.modal-head h2{margin:0;font-size:22px;color:#1B5E20;flex:1}
+.close{font-size:22px;line-height:1;padding:4px 10px}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:17px}
 .row input,.row select{font:inherit;padding:6px 8px;border:1px solid #cbd4df;border-radius:5px}
 .row input{width:100px}
-#err{color:#c62828;font-size:16px;min-height:16px;margin-top:4px}
-#calcResult{font-size:22px;margin:12px 0 8px}
-#calcResult b{font-size:30px;color:#1B5E20}
+#err{color:#c62828;font-size:14px;min-height:16px;margin-top:4px}
+#calcResult{font-size:19px;margin:12px 0 8px}
+#calcResult b{font-size:26px;color:#1B5E20}
 #burgerRow{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-height:40px}
 #burgerRow img{width:44px;height:38px}
 .part{display:inline-block;width:44px;height:38px;overflow:hidden}
@@ -126,7 +125,6 @@ __PICKER_CSS__
   <button id="play" type="button">&#9654; Play</button>
   <span>Year</span><input id="year" type="range" min="0" step="1" aria-label="Year">
   <span id="yearLabel"></span>
-  <span id="yearHint"></span>
   <button id="calcToggle" class="burgerBtn" type="button"><img alt="" src="__BURGER__">How many Big Macs?</button>
  </div>
 </div>
@@ -136,7 +134,6 @@ __PICKER_CSS__
  <p class="vz-missing" id="missing"></p>
  <p><b>Data source:</b> The Economist Big Mac Index; average wages from the OECD, the ILO and Taiwan's Ministry of Labor. Minutes = Big Mac price &divide; average hourly wage &times; 60.
  The slider only shows years with data for the selected countries, and the scale is the same in every year.</p></div>
- <button class="vz-dl" id="dl" type="button">&#11015; Download CSV</button>
 </footer>
 </article>
 <div class="modal" id="calcModal" hidden>
@@ -185,7 +182,6 @@ function setAvail(){
   if(avail.length&&!avail.includes(curYear))
     curYear=avail.reduce((b,y)=>Math.abs(y-curYear)<Math.abs(b-curYear)?y:b,avail[0]);   // nearest year with data
   slider.max=Math.max(0,avail.length-1); slider.value=Math.max(0,avail.indexOf(curYear)); slider.disabled=avail.length<2;
-  document.getElementById('yearHint').textContent=avail.length?('('+avail.length+' year'+(avail.length===1?'':'s')+' with data)'):'';
 }
 const year=()=>curYear;
 function xMax(){                         // same scale for every year: longest bar of the selection in any year
@@ -208,15 +204,9 @@ function drawTable(){
     .map(c=>({country:c,region:REG[c],minutes:DATA[y][c],perHour:60/DATA[y][c]})));
 }
 vzTabs(t=>{if(t==='table')drawTable();else Plotly.Plots.resize('chart')});
-document.getElementById('dl').onclick=()=>{
-  const rows=[];for(const y of YEARS)for(const c of [...selected].sort())if(DATA[y][c]!=null)
-    rows.push({country:c,region:REG[c],year:y,minutes:Math.round(DATA[y][c]*10)/10});
-  vzDownload('big_mac_work_minutes.csv',[{key:'country',label:'Country'},{key:'region',label:'Region'},
-    {key:'year',label:'Year'},{key:'minutes',label:'Minutes of work for one Big Mac'}],rows);
-};
 function draw(){
   const chart=document.getElementById('chart');
-  if(!avail.length){Plotly.purge(chart); chart.innerHTML='<p class="note" style="font-size:18px">Choose countries from the Countries menu to see the chart.</p>';
+  if(!avail.length){Plotly.purge(chart); chart.innerHTML='<p class="note" style="font-size:16px">Choose countries from the Countries menu to see the chart.</p>';
     document.getElementById('yearLabel').textContent=''; setMissing([],null);
     document.getElementById('title').textContent='Work Time to Afford One Big Mac'; updateCalc(); return}
   const y=year(); document.getElementById('yearLabel').textContent=y;
@@ -227,19 +217,19 @@ function draw(){
   if(chart.querySelector('p'))chart.innerHTML='';
   const X=xMax(), idx=rows.map((r,i)=>i);
   const trace={type:'bar',orientation:'h',x:rows.map(r=>r.v),y:idx,width:0.5,marker:{color:'#66BB6A'},
-    customdata:rows.map(r=>r.c),hovertemplate:'<b>%{customdata}</b><br>%{x:.1f} minutes of work<extra></extra>'};
+    hoverinfo:'skip'};   // the value is written at the end of each bar, so no hover bubble
   const layout={
-    height:Math.max(260,90+46*rows.length),margin:{l:20,r:20,t:10,b:55},
-    paper_bgcolor:'white',plot_bgcolor:'white',font:{family:'Arial',size:15,color:'#243448'},showlegend:false,
+    height:Math.max(240,80+38*rows.length),margin:{l:20,r:20,t:10,b:55},
+    paper_bgcolor:'white',plot_bgcolor:'white',font:{family:'Arial',size:13,color:'#243448'},showlegend:false,
     xaxis:{range:[0,X],title:{text:'Work minutes required for one Big Mac'},gridcolor:'#eef1f4',zeroline:false,fixedrange:true},
     yaxis:{tickvals:idx,ticktext:rows.map(r=>'<b>'+r.c+'</b>'),range:[Math.max(rows.length,4)-0.5,-0.5],   // keep bars thin when only a few countries have data
-           fixedrange:true,tickfont:{size:16},
+           fixedrange:true,tickfont:{size:14},
            ticks:'outside',ticklen:12,tickcolor:'rgba(0,0,0,0)',automargin:true},
     images:rows.map((r,i)=>({source:BURGER,xref:'x',yref:'y',x:r.v+X*0.004,y:i,sizex:X*0.05,sizey:0.85,
       xanchor:'left',yanchor:'middle',sizing:'contain',layer:'above'})),
-    annotations:rows.map((r,i)=>({x:r.v+X*0.062,y:i,xanchor:'left',text:Math.round(r.v)+' min',showarrow:false,font:{color:'#7a7a7a',size:16}}))
+    annotations:rows.map((r,i)=>({x:r.v+X*0.062,y:i,xanchor:'left',text:Math.round(r.v)+' min',showarrow:false,font:{color:'#7a7a7a',size:14}}))
   };
-  Plotly.react(chart,[trace],layout,{displaylogo:false,responsive:true});
+  Plotly.react(chart,[trace],layout,{displaylogo:false,responsive:true,displayModeBar:false});
   if(vzCurrent()==='table')drawTable();
   updateCalc();
 }
