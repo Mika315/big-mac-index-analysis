@@ -3827,7 +3827,8 @@ const data={"Argentina": {"dates": ["2000-04-01", "2001-04-01", "2002-04-01", "2
 const GAP_NOTE={'Israel':'Israel was not included in The Economist\'s<br>Big Mac Index between 2002 and 2009.'};
 const POS='rgba(211,138,103,0.78)', NEG='rgba(121,175,211,0.78)';
 const names=Object.keys(data);
-const defaults=['Israel','China','Argentina','Switzerland','Brazil'].filter(n=>names.includes(n));
+// countries with very different stories, from the most overvalued to the most undervalued (by average)
+const defaults=['Switzerland','Brazil','Israel','Turkey','Argentina','Japan','South Africa','Hong Kong'].filter(n=>names.includes(n));
 const dates=world.dates;
 let di=dates.length-1;
 const order=[...defaults];                       // selection order = default sort

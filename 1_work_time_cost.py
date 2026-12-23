@@ -25,8 +25,8 @@ SOURCE = HERE / "data" / "processed" / "bigmac_clean.csv"
 OUTPUT = HERE / "1_work_time_cost.html"
 MIN_COUNTRIES_PER_YEAR = 5
 DEFAULT_YEAR = 2020
-DEFAULT_COUNTRIES = ["Denmark", "Ireland", "Qatar", "Germany", "Lithuania", "Latvia",
-                     "Chile", "Mexico", "China", "Jordan", "Vietnam", "Pakistan"]
+# the same eight countries are the default in every chart of the dashboard
+DEFAULT_COUNTRIES = ["Switzerland", "Brazil", "Israel", "Turkey", "Argentina", "Japan", "South Africa", "Hong Kong"]
 
 # ---------------------------------------------------------------- data
 df = pd.read_csv(SOURCE, parse_dates=["date"])

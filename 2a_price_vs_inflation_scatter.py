@@ -132,8 +132,8 @@ __PICKER_CSS__
    <option value="region">Region</option>
 </select></label>
  <span class="sep"></span>
- <span class="zoom-pair"><button id="zMain" class="on" type="button" title="Zoom in on where most countries are">Main group</button>
- <button id="zAll" type="button" title="Show every country, including the extreme ones">Show all</button></span>
+ <span class="zoom-pair"><button id="zMain" type="button" title="Zoom in on where most countries are">Main group</button>
+ <button id="zAll" class="on" type="button" title="Show every country, including the extreme ones">Show all</button></span>
 </div>
 <section data-pane="chart"><div id="chart"></div></section>
 <footer class="vz-foot"><div class="txt">
@@ -153,17 +153,21 @@ const SCALE = [[0,'#b2182b'],[0.25,'#ef8a62'],[0.5,'#f7f7f7'],[0.75,'#67a9cf'],[
 const REGION_COLOR = {Europe:'#0072B2', Asia:'#E69F00', Americas:'#009E73', Africa:'#D55E00', Oceania:'#CC79A7'};
 const REGION_COLORS = ['#0072B2','#E69F00','#009E73','#D55E00','#CC79A7','#999999'];
 const YEARS = Object.keys(FRAMES).map(Number).sort((a,b)=>a-b);
-const selected = new Set(Object.keys(META));
-let year = YEARS[YEARS.length-1], zoomAll = false, timer = null, colorBy = 'currency';
+// the same eight countries are the default in every chart of the dashboard
+const DEFAULT_NAMES = ['Switzerland','Brazil','Israel','Turkey','Argentina','Japan','South Africa','Hong Kong'];
+const selected = new Set(Object.keys(META).filter(i => DEFAULT_NAMES.includes(META[i].name)));
+let year = YEARS[YEARS.length-1], zoomAll = true, timer = null, colorBy = 'currency';
 
 // fixed axis ranges (all countries, all years) so circles move smoothly
 const allv = Object.values(FRAMES).flat().flatMap(p=>[p.x,p.y]).sort((a,b)=>a-b);
-const LO = allv[0]*0.85, HI_ALL = allv[allv.length-1]*1.2, HI_MAIN = allv[Math.floor(allv.length*0.95)]*1.3;
+const LO = allv[0]*0.85, HI_ALL = allv[allv.length-1]*1.7, HI_MAIN = allv[Math.floor(allv.length*0.95)]*1.3;
 const diam = g => g===null ? 8 : 0.85*MAX_D*Math.sqrt(g/GDP_MAX);
+// evenly spaced log ticks: every step is the same multiple (x2 when zoomed in, x4 for the full view)
 function ticks(r){
-  const c = (r[1]-r[0] > 1.3) ? [0.5,1,2,5,10,20,50,100,200,500,1000] : [0.5,1,1.5,2,3,5,10,20,50];
+  const step = (r[1]-r[0] > 1.3) ? 4 : 2, c = [];
+  for (let x = 1/step; x <= 5000; x *= step) c.push(x);
   const v = c.filter(x=>Math.log10(x)>=r[0]-0.01 && Math.log10(x)<=r[1]+0.01);
-  return {tickvals:v, ticktext:v.map(x=>'×'+x)};
+  return {tickvals:v, ticktext:v.map(x=>'×'+(x<1?x.toFixed(2).replace(/0+$/,''):x))};
 }
 const fmtCur = v => v===null ? 'no data' : (v>0?'+':'')+v.toFixed(1)+'% '+(v<0?'(weakened)':v>0?'(strengthened)':'(no change)');
 const fmtGdp = v => v===null ? 'no data' : '$'+Math.round(v).toLocaleString('en-US');

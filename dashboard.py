@@ -409,7 +409,7 @@ def page_t4() -> None:
     hero("Currency valuation over time",
          "Is the local currency over- or undervalued against the US dollar, according to the Big Mac Index?", "Task 3",
          why=WHY["t3"])
-    embed("3b_currency_valuation.py", "3b_currency_valuation.html", 800)
+    embed("3b_currency_valuation.py", "3b_currency_valuation.html", 1200)
 
 
 def page_rank() -> None:
