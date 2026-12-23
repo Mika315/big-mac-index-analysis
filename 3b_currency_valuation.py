@@ -70,14 +70,15 @@ input[type=checkbox]{accent-color:#2E7D32}
 /* collapsible side-by-side tab */
 details.panel{padding:0}
 /* the closed tab looks like a green call-to-action bar, so it is clear there is more to open */
-details.panel{border:1.5px solid #81C784 !important;background:#F1F8F1;border-radius:12px}
-details.panel[open]{background:#fff}
+details.panel{border:1.5px solid #2E5E3A !important;background:#fff;border-radius:12px}   /* white bar, bottle-green outline */
+details.panel>summary{color:#2E5E3A}
 details.panel>summary{list-style:none;cursor:pointer;padding:12px 16px;font-weight:bold;font-size:17px;display:flex;align-items:center;gap:10px;border-radius:12px}
-details.panel>summary:hover{background:#E3F2E4}
-details.panel>summary .sub{font-weight:normal;font-size:13px;color:#4f6b52}
-details.panel>summary .open-btn{margin-left:auto;background:#2E7D32;color:#fff;border-radius:999px;padding:6px 16px;font-size:13px;white-space:nowrap}
+details.panel>summary:hover{background:#F3F7F3}
+details.panel>summary .sub{font-weight:normal;font-size:13px;color:#5d7563}
+details.panel>summary .open-btn{margin-left:auto;background:#fff;color:#2E5E3A;border:1.5px solid #2E5E3A;border-radius:999px;padding:5px 15px;font-size:13px;white-space:nowrap}
+details.panel>summary:hover .open-btn{background:#E6EFE7}
 details.panel>summary .open-btn::after{content:"Open ▾"}
-details.panel[open]>summary .open-btn{background:#fff;color:#2E7D32;border:1.5px solid #2E7D32}
+details.panel[open]>summary .open-btn{background:#fff}
 details.panel[open]>summary .open-btn::after{content:"Close ▴"}
 details.panel>summary::-webkit-details-marker{display:none}
 details.panel>summary::before{content:"📊";font-size:18px}
@@ -105,7 +106,7 @@ details.panel[open]>summary .sub{display:none}
 <header class="vz-head"><div class="txt">
  <h1 class="vz-title">Currency valuation over time</h1>
  <p class="vz-sub">How far each currency is above (orange) or below (blue) its Big Mac fair value against the US dollar, adjusted for GDP per capita.</p></div>
- <div class="vz-tabs" role="tablist"><button data-tab="chart" class="on" type="button">&#128202; Chart</button><button data-tab="table" type="button">&#9638; Table</button></div>__HELP__
+ __HELP__
 </header>
 <div class="vz-controls">
  <span id="picker"></span>
@@ -133,9 +134,8 @@ details.panel[open]>summary .sub{display:none}
  <button id="back" type="button">← Back to all countries</button>
  <div id="chart" class="grid"></div>
 </section>
-<section data-pane="table" hidden><div class="vz-table" id="tbl"></div></section>
 <footer class="vz-foot"><div class="txt">
- <p class="vz-missing" id="missing"></p>
+ <details class="vz-miss"><summary>Who is missing?</summary><p class="vz-missing" id="missing"></p></details>
  <p><b>Data source:</b> The Economist Big Mac Index (GDP-adjusted). Lines connect the measurements; periods of more than three years without a
  measurement are shaded grey. The world median and middle 50% are taken over all countries measured on each date.</p></div>
 </footer>
@@ -206,10 +206,14 @@ function sortedOrder(){const how=$('sort').value;
  if(how==='mean')return [...order].sort((a,b)=>mean[b]-mean[a]);
  if(how==='abc')return [...order].sort((a,b)=>a.localeCompare(b));
  return order}
+// true when a country has a stretch of more than three years without a measurement (shaded grey in its chart)
+const GAP_MS=3*365.25*86400000;
+function hasGap(n){const d=data[n].dates;for(let i=1;i<d.length;i++)if(Date.parse(d[i])-Date.parse(d[i-1])>GAP_MS)return true;return false}
 function legend(){
  $('legend').innerHTML='<span><i class="sw" style="background:#d38a67"></i>Overvalued (+)</span><span><i class="sw" style="background:#79afd3"></i>Undervalued (−)</span>'
   +($('showBand').checked?'<span><i class="sw" style="background:rgba(126,87,194,0.35);outline:1px dotted #6a4caa"></i>Middle 50% of all countries</span>':'')
   +($('showMed').checked?'<span>- - World median</span>':'')
+  +(order.some(hasGap)?'<span><i class="sw" style="background:rgba(150,160,172,0.35)"></i>No data (3+ years without a measurement)</span>':'')
   +($('snap').open?'<span style="color:#c0392b">│ Selected date</span>':'')}
 function drawPanels(){
  legend();
@@ -235,7 +239,7 @@ function drawPanels(){
   const xz=[],yz=[];for(let i=0;i<xg.length;i++){if(yg[i]===null){xz.push(xg[i],xg[i+1]);yz.push(0,0)}else{xz.push(xg[i]);yz.push(yg[i])}}
   const [xf,yf]=splitZero(xz,yz);
   const gaps=[];for(let i=1;i<s.dates.length;i++)if(Date.parse(s.dates[i])-Date.parse(s.dates[i-1])>3*365.25*86400000)gaps.push([s.dates[i-1],s.dates[i]]);
-  el._gaps=gaps.map(g=>({type:'rect',x0:g[0],x1:g[1],yref:'paper',y0:0,y1:1,fillcolor:'rgba(150,160,172,0.16)',line:{width:0},layer:'below',label:{text:'no data',textposition:'top center',font:{size:11,color:'#8a96a5'}}}));
+  el._gaps=gaps.map(g=>({type:'rect',x0:g[0],x1:g[1],yref:'paper',y0:0,y1:1,fillcolor:'rgba(150,160,172,0.16)',line:{width:0},layer:'below'}));
   const tr=[];
   // the middle-50% band is purple with dotted edges, so it is never mistaken for a grey "no data" period
   if(band)tr.push({x:world.dates,y:world.q75,type:'scatter',mode:'lines',line:{width:1.2,color:'rgba(106,76,170,0.75)',dash:'dot'},hoverinfo:'skip'},
@@ -259,7 +263,7 @@ function drawPanels(){
 }
 function markerShapes(){return $('snap').open?[{type:'line',x0:dates[di],x1:dates[di],yref:'paper',y0:0,y1:1,line:{color:'#c0392b',width:1.2}}]:[]}
 function moveMarkers(){legend();document.querySelectorAll('.country-chart').forEach(el=>Plotly.relayout(el,{shapes:(el._gaps||[]).concat(markerShapes())}));
- if(vzCurrent()==='table')drawTable();setMissing()}
+ setMissing()}
 function setMissing(){
  const d=dates[di], none=order.filter(n=>!valueAt(n,d)).sort(), gappy=order.filter(n=>{const t=data[n].dates;
    for(let i=1;i<t.length;i++)if(Date.parse(t[i])-Date.parse(t[i-1])>3*365.25*86400000)return true;return false}).sort();
@@ -269,18 +273,7 @@ function setMissing(){
  if(NEVER.length)parts.push('Not in this chart (no GDP-adjusted value): '+NEVER.join(', ')+'.');
  $('missing').textContent=parts.join(' ');
 }
-// ---- table view
-const TCOLS=[{key:'country',label:'Country'},{key:'region',label:'Region'},
- {key:'v',label:'Valuation at selected date (%)',fmt:v=>(v>0?'+':'')+v.toFixed(1)},{key:'when',label:'Measured on'},
- {key:'avg',label:'Average, all years (%)',fmt:v=>(v>0?'+':'')+v.toFixed(1)},
- {key:'min',label:'Lowest (%)',fmt:v=>(v>0?'+':'')+v.toFixed(1)},{key:'max',label:'Highest (%)',fmt:v=>(v>0?'+':'')+v.toFixed(1)}];
-function drawTable(){
- const d=dates[di];
- vzTable($('tbl'),TCOLS,order.map(n=>{const r=valueAt(n,d),vs=data[n].values;return {country:n,region:data[n].region,
-   v:r?r.v:null,when:r?fmt(r.when):null,avg:mean[n],min:Math.min(...vs),max:Math.max(...vs)}}));
-}
-vzTabs(t=>{if(t==='table')drawTable();else document.querySelectorAll('.country-chart').forEach(el=>Plotly.Plots.resize(el))});
-function drawAll(){drawSnapshot();drawPanels();setMissing();if(vzCurrent()==='table')drawTable()}
+function drawAll(){drawSnapshot();drawPanels();setMissing()}
 drawAll();
 </script></body></html>'''
 

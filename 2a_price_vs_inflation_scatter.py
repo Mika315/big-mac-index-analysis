@@ -108,7 +108,8 @@ __VIZ_CSS__
  button:hover{background:#edf2f7}
  button.on{background:#1B5E20;color:#fff;border-color:#1B5E20}
  select{font:inherit;padding:5px 6px;border:1px solid #cbd4df;border-radius:6px;background:#fff}
- input[type=range]{flex:1 1 140px;min-width:110px;accent-color:#2E7D32}
+ input[type=range]{flex:1 1 70px;min-width:70px;accent-color:#2E7D32}
+.zoom-pair{display:inline-flex;gap:6px;white-space:nowrap}
  #yearLbl{font-weight:bold;font-size:18px;min-width:44px}
  #chart{width:100%;height:560px}
  .count{color:#657384;font-size:13px}
@@ -119,7 +120,7 @@ __PICKER_CSS__
  <h1 class="vz-title">Did the Big Mac price keep up with inflation?</h1>
  <p class="vz-sub">Each circle is a country. Right = more inflation, up = bigger Big Mac price rise, measured from the country's first year.
  Above the dashed line = the Big Mac rose faster than inflation. Size = GDP per capita.</p></div>
- <div class="vz-tabs" role="tablist"><button data-tab="chart" class="on" type="button">&#128202; Chart</button><button data-tab="table" type="button">&#9638; Table</button></div>__HELP__
+ __HELP__
 </header>
 <div class="vz-controls">
  <span id="picker"></span>
@@ -127,18 +128,17 @@ __PICKER_CSS__
  <span>Year</span><input type="range" id="year" aria-label="Year"><span id="yearLbl"></span>
  <span class="sep"></span>
  <label>Colour by <select id="colorBy">
-   <option value="currency">Currency vs. US dollar</option>
+   <option value="currency">Currency vs. USD</option>
    <option value="region">Region</option>
 </select></label>
  <span class="sep"></span>
- <button id="zMain" class="on" type="button" title="Zoom in on where most countries are">Main group</button>
- <button id="zAll" type="button" title="Show every country, including the extreme ones">Show all</button>
+ <span class="zoom-pair"><button id="zMain" class="on" type="button" title="Zoom in on where most countries are">Main group</button>
+ <button id="zAll" type="button" title="Show every country, including the extreme ones">Show all</button></span>
 </div>
 <section data-pane="chart"><div id="chart"></div></section>
-<section data-pane="table" hidden><div class="vz-table" id="tbl"></div></section>
 <footer class="vz-foot"><div class="txt">
  <p class="count" id="count"></p>
- <p class="vz-missing" id="missing"></p>
+ <details class="vz-miss"><summary>Who is missing?</summary><p class="vz-missing" id="missing"></p></details>
  <p><b>Data source:</b> The Economist Big Mac Index (local prices, exchange rates); World Bank (inflation, GDP per capita).
  Growth is measured from each country's first year with data; currency change is against the previous year.</p></div>
 </footer>
@@ -149,7 +149,9 @@ __VIZ_JS__
 const FRAMES = __FRAMES__, META = __META__, REGIONS = __REGIONS__, NEVER = __NEVER__;
 const CLIP = __CLIP__, GDP_MAX = __GDPMAX__, MAX_D = __MAXD__, CURTXT = "__CURTXT__";
 const SCALE = [[0,'#b2182b'],[0.25,'#ef8a62'],[0.5,'#f7f7f7'],[0.75,'#67a9cf'],[1,'#2166ac']];
-const REGION_COLORS = ['#E69F00','#56B4E9','#009E73','#CC79A7','#D55E00','#0072B2','#999999'];  // colour-blind safe
+// colour-blind safe (Okabe-Ito); the strongest hues go to the regions with the most countries
+const REGION_COLOR = {Europe:'#0072B2', Asia:'#E69F00', Americas:'#009E73', Africa:'#D55E00', Oceania:'#CC79A7'};
+const REGION_COLORS = ['#0072B2','#E69F00','#009E73','#D55E00','#CC79A7','#999999'];
 const YEARS = Object.keys(FRAMES).map(Number).sort((a,b)=>a-b);
 const selected = new Set(Object.keys(META));
 let year = YEARS[YEARS.length-1], zoomAll = false, timer = null, colorBy = 'currency';
@@ -157,9 +159,9 @@ let year = YEARS[YEARS.length-1], zoomAll = false, timer = null, colorBy = 'curr
 // fixed axis ranges (all countries, all years) so circles move smoothly
 const allv = Object.values(FRAMES).flat().flatMap(p=>[p.x,p.y]).sort((a,b)=>a-b);
 const LO = allv[0]*0.85, HI_ALL = allv[allv.length-1]*1.2, HI_MAIN = allv[Math.floor(allv.length*0.95)]*1.3;
-const diam = g => g===null ? 9 : MAX_D*Math.sqrt(g/GDP_MAX);
+const diam = g => g===null ? 8 : 0.85*MAX_D*Math.sqrt(g/GDP_MAX);
 function ticks(r){
-  const c = (r[1]-r[0] > 1.3) ? [0.5,1,2,5,10,20,50,100,200,500,1000] : [0.5,0.7,0.8,0.9,1,1.2,1.5,2,3,5,10,20,50];
+  const c = (r[1]-r[0] > 1.3) ? [0.5,1,2,5,10,20,50,100,200,500,1000] : [0.5,1,1.5,2,3,5,10,20,50];
   const v = c.filter(x=>Math.log10(x)>=r[0]-0.01 && Math.log10(x)<=r[1]+0.01);
   return {tickvals:v, ticktext:v.map(x=>'×'+x)};
 }
@@ -198,44 +200,50 @@ function draw(){
   const ref = [5000,20000,60000];
   const labels = selected.size <= 10;                               // names only when few countries
   const size = arr => arr.map(p=>diam(p.gdp));
-  const traces = [{x:[LO,HI_ALL], y:[LO,HI_ALL], mode:'lines', hoverinfo:'skip', name:'Price rose exactly like inflation',
-                   line:{color:'#888',dash:'dash',width:1.5}}];
+  const traces = [];
+  // the reference line is added last so it is listed under the colours in the legend; it is drawn under the circles anyway
+  const refLine = {x:[LO/10,HI_ALL*10], y:[LO/10,HI_ALL*10], mode:'lines', hoverinfo:'skip', name:'Price rose exactly like inflation',
+                   line:{color:'#888',dash:'dash',width:1.5}, legend:'legend2'};   // own small legend, so its dashed line keeps its real thickness
+  traces.push(refLine);
   if (colorBy === 'currency') {
     const w = pts.filter(p=>p.cur!==null), nw = pts.filter(p=>p.cur===null);
     traces.push(circles(w, hov, labels, {showlegend:false,
       marker:{size:size(w), color:w.map(p=>Math.max(-CLIP,Math.min(CLIP,p.cur))), cmin:-CLIP, cmax:CLIP, colorscale:SCALE,
-        opacity:0.9, line:{width:1,color:'#555'},
-        colorbar:{title:{text:`Local currency<br>vs. US dollar<br><span style="font-size:12px">(${CURTXT})</span>`,side:'top'},
-          len:0.45, y:0.76, x:0.8, tickvals:[-CLIP,-CLIP/2,0,CLIP/2,CLIP],
+        opacity:0.8, line:{width:0.8,color:'#7a7a7a'},
+        colorbar:{title:{text:`Local currency<br>vs. US dollar <span style="font-size:11px">(${CURTXT})</span>`,side:'top',font:{size:12}},
+          len:0.32, thickness:12, y:0.8, x:0.86, xpad:4, tickfont:{size:11}, tickvals:[-CLIP,-CLIP/2,0,CLIP/2,CLIP],
           ticktext:[`≤−${CLIP}% weakened`,`−${CLIP/2}%`,'0',`+${CLIP/2}%`,`≥+${CLIP}% strengthened`]}}}));
     traces.push(circles(nw, hov, labels, {name:'No currency data',
       marker:{size:size(nw), color:'#fff', line:{width:1.5,color:'#aaa'}}}));
   } else {                                                          // region
     REGIONS.forEach((reg,i) => {
       const a = pts.filter(p=>META[p.iso].region===reg);
-      traces.push(circles(a, hov, labels, {name:reg, marker:{size:size(a), color:REGION_COLORS[i%REGION_COLORS.length], opacity:0.85, line:{width:1,color:'#555'}}}));
+      traces.push(circles(a, hov, labels, {name:`${reg} (${a.length})`, legendrank:i+1,     // number of countries of this region shown this year
+        marker:{size:size(a), color:REGION_COLOR[reg]||REGION_COLORS[i%REGION_COLORS.length], opacity:0.78, line:{width:1,color:'#fff'}}}));
     });
   }
   traces.push({x:[0,0,0], y:[2,1,0], xaxis:'x2', yaxis:'y2', mode:'markers+text', hoverinfo:'skip', showlegend:false,
      text:ref.map(v=>'  $'+v/1000+'K'), textposition:'middle right',
      marker:{size:ref.map(diam), color:'#e6e6e6', line:{width:1,color:'#555'}}});
-  const legendY = colorBy==='currency' ? 0.42 : 0.95;
+  const legendY = colorBy==='currency' ? 0.42 : 0.98, lineY = colorBy==='currency' ? 0.48 : 0.72;   // legends stacked close together
+  const sizeY = colorBy==='currency' ? 0.32 : 0.62;                 // top of the circle-size key
   const layout = {
-    margin:{t:20,r:10,b:60,l:70}, plot_bgcolor:'#fcfcfc', paper_bgcolor:'#fff', hovermode:'closest', font:{size:13},
+    margin:{t:14,r:6,b:62,l:78}, plot_bgcolor:'#fcfcfc', paper_bgcolor:'#fff', hovermode:'closest', font:{size:13},
     uirevision: (zoomAll?'all':'main'),                             // keep the user's zoom while playing through the years
-    showlegend:true, legend:{x:0.8,y:legendY,yanchor:'top',itemclick:false,itemdoubleclick:false,itemsizing:colorBy==='region'?'constant':'trace'},
-    xaxis:{domain:[0,0.74], type:'log', range:r, gridcolor:'#eee', zeroline:false,
-           title:'Prices in general rose by (cumulative inflation, log)', ...tk},
-    yaxis:{type:'log', range:r, gridcolor:'#eee', zeroline:false, title:'Big Mac price rose by (log)',
+    showlegend:true, legend:{x:0.855,y:legendY,yanchor:'top',font:{size:12},tracegroupgap:2,title:{text:colorBy==='region'?'<b>Region</b>':''},itemclick:false,itemdoubleclick:false,itemsizing:colorBy==='region'?'constant':'trace'},
+    legend2:{x:0.855,y:lineY,yanchor:'top',font:{size:12},itemclick:false,itemdoubleclick:false,bgcolor:'rgba(0,0,0,0)'},
+    xaxis:{domain:[0,0.83], type:'log', range:r, gridcolor:'#eee', zeroline:false, tickangle:0,
+           title:{text:'Prices in general (inflation since the first year)',standoff:10,font:{size:14}}, ...tk},
+    yaxis:{type:'log', range:r, gridcolor:'#eee', zeroline:false, tickangle:0, title:{text:'Big Mac price (change since the first year)',standoff:8,font:{size:14}},
            scaleanchor:'x', scaleratio:1, ...tk},
-    xaxis2:{domain:[0.83,1], range:[-0.5,2], visible:false, fixedrange:true},
-    yaxis2:{domain:[0.02,0.24], range:[-0.6,2.6], visible:false, fixedrange:true},
+    xaxis2:{domain:[0.87,1], range:[-0.5,2.6], visible:false, fixedrange:true},
+    yaxis2:{domain:[sizeY-0.24,sizeY-0.04], range:[-0.6,2.6], visible:false, fixedrange:true},
     annotations:[
       {xref:'paper',yref:'paper',x:0.01,y:0.99,xanchor:'left',showarrow:false,
        text:'↖ Big Mac rose faster than inflation',font:{color:'#666',size:13}},
-      {xref:'paper',yref:'paper',x:0.73,y:0.01,xanchor:'right',showarrow:false,
+      {xref:'paper',yref:'paper',x:0.82,y:0.01,xanchor:'right',showarrow:false,
        text:'Big Mac rose slower than inflation ↘',font:{color:'#666',size:13}},
-      {xref:'paper',yref:'paper',x:0.83,y:0.27,xanchor:'left',showarrow:false,align:'left',
+      {xref:'paper',yref:'paper',x:0.86,y:sizeY,xanchor:'left',showarrow:false,align:'left',font:{size:12},
        text:'<b>Circle size</b><br>GDP per capita'}]
   };
   Plotly.react('chart', traces, layout, {displaylogo:false, responsive:true, displayModeBar:true, showLink:false, showSendToCloud:false, showEditInChartStudio:false,
@@ -251,21 +259,8 @@ function draw(){
   document.getElementById('missing').textContent =
     (miss.length ? `No data in ${year} for: ${miss.join(', ')}. ` : '') +
     (NEVER.length ? `Not in this chart (too few years of prices and inflation): ${NEVER.join(', ')}.` : '');
-  if (vzCurrent()==='table') drawTable();
 }
 
-// ---------- table view
-const pct0 = v => v===null ? null : Math.round(v*10)/10;
-function rowsFor(y){ return (FRAMES[y]||[]).filter(p=>selected.has(p.iso)).map(p=>({
-  country:META[p.iso].name, region:META[p.iso].region, year:y, since:META[p.iso].base,
-  infl:pct0((p.x-1)*100), price:pct0((p.y-1)*100), gap:pct0((p.y/p.x-1)*100), cur:p.cur, gdp:p.gdp})); }
-const TCOLS=[{key:'country',label:'Country'},{key:'region',label:'Region'},{key:'since',label:'Measured since'},
-  {key:'infl',label:'Prices in general rose (%)',fmt:v=>v.toFixed(1)},{key:'price',label:'Big Mac price rose (%)',fmt:v=>v.toFixed(1)},
-  {key:'gap',label:'Big Mac vs. inflation (%)',fmt:v=>(v>0?'+':'')+v.toFixed(1)},
-  {key:'cur',label:'Currency vs. USD, 1 year (%)',fmt:v=>(v>0?'+':'')+v.toFixed(1)},
-  {key:'gdp',label:'GDP per capita (US$)',fmt:v=>Math.round(v).toLocaleString('en-US')}];
-function drawTable(){ vzTable(document.getElementById('tbl'), TCOLS, rowsFor(year)); }
-vzTabs(t => { if (t==='table') drawTable(); else Plotly.Plots.resize('chart'); });
 // ---------- country menu (popup, grouped by region)
 __PICKER_JS__
 const picker = countryPicker({mount: document.getElementById('picker'),

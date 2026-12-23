@@ -50,6 +50,8 @@ CSS = f"""
   .stApp, .home, .mc-hero, .mc-note {{ font-family: Heebo, "Segoe UI", Arial, sans-serif; }}
   header[data-testid="stHeader"] {{ background: {GREEN}; border-bottom: 3px solid {YELLOW}; }}
   header[data-testid="stHeader"] * {{ color: #fff !important; }}
+  /* hide Streamlit's own ⋮ menu (theme, rerun, clear cache, print, record) from viewers */
+  [data-testid="stMainMenu"] {{ display: none !important; }}
   header[data-testid="stHeader"]::before {{ content: "Big Mac Index"; position: absolute; left: 28px; top: 50%;
       transform: translateY(-50%); color: #fff; font-family: Heebo, sans-serif; font-weight: 900; font-size: 1.30rem; }}
   header[data-testid="stHeader"]::after {{ content: ""; position: absolute; left: 196px; top: 50%;
@@ -126,11 +128,17 @@ CSS = f"""
 
   .info {{ background: #fff; border-radius: 16px; padding: 16px 18px; border-left: 6px solid {YELLOW};
           }}
-  .rank-teaser {{ display: flex; align-items: center; gap: 18px; margin-top: 1.2rem; padding: 18px 22px; border-radius: 18px;
-      background: linear-gradient(120deg, {GREEN}, #2E7D32); color: #fff; box-shadow: 0 6px 18px rgba(27,94,32,.2); }}
-  .rank-teaser h3 {{ color: {YELLOW} !important; margin: 0 0 4px; font-size: 1.71rem; font-family: Heebo, sans-serif; font-weight: 900; }}
-  .rank-teaser p {{ margin: 0; color: #fff; font-size: 1.08rem; }}
-  .rank-teaser .trophy {{ font-size: 56px; }}
+  /* world ranking card: soft yellow with a bottle-green frame; the whole card is a link */
+  a.rank-teaser, a.rank-teaser:hover {{ text-decoration: none !important; }}
+  .rank-teaser {{ display: flex; align-items: center; gap: 18px; margin-top: 1rem; padding: 14px 22px; border-radius: 16px;
+      background: #FFF1C9; border: 2px solid {GREEN}; color: {BROWN}; cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease; }}
+  .rank-teaser:hover {{ transform: translateY(-2px); box-shadow: 0 8px 20px rgba(31,77,46,.16); }}
+  .rank-teaser .txt {{ display: block; }}
+  .rank-teaser .h {{ display: block; color: {GREEN} !important; margin: 0 0 2px; font-size: 1.55rem; font-family: Heebo, sans-serif; font-weight: 900; line-height: 1.25; }}
+  .rank-teaser .p {{ display: block; color: {BROWN} !important; font-size: 1rem; }}
+  .rank-teaser .trophy {{ font-size: 46px; }}
+  .rank-teaser .go {{ margin-left: auto; color: {GREEN}; font-size: 1.8rem; font-weight: 700; }}
   .info-row {{ display: flex; gap: 1rem; align-items: stretch; direction: ltr; margin-top: .6rem; }}
   .info-row .info {{ flex: 1 1 0; min-width: 0; }}
   .info h3 {{ margin: 0 0 6px; font-size: 1.18rem; font-weight: 900; color: {BROWN}; }}
@@ -356,18 +364,19 @@ def home() -> None:
             st.page_link(pages[key], label=BUTTONS[key])
 
     # invitation to the ranking game
-    st.markdown(flat('''<div class="home rank-teaser"><div class="trophy">🏆</div><div>
-        <h3>Where does your country rank?</h3>
-        <p>See your country's place in the world by the price of a Big Mac, and play <b>Higher or Lower</b> with the flags.</p></div></div>'''),
+    # only inline elements inside the link: Streamlit's markdown splits a link that contains block elements
+    st.markdown(flat('''<a class="home rank-teaser" href="page_rank" target="_self"><span class="trophy">🏆</span><span class="txt">
+        <span class="h">Where does your country rank?</span>
+        <span class="p">See your country's place in the world by the price of a Big Mac, and play <b>Higher or Lower</b> with the flags.</span></span>
+        <span class="go">→</span></a>'''),
         unsafe_allow_html=True)
-    st.page_link(p_rank, label="Open the world ranking", icon=":material/emoji_events:")
 
     cards = "".join(f'<div class="home info"><h3>{t}</h3><p>{x}</p></div>' for t, x in INFO_CARDS)
     st.markdown(flat(f'<div class="info-row">{cards}</div>'), unsafe_allow_html=True)
 
     st.markdown(
-        flat('<div class="home sources"><b>Data sources:</b> The Economist · World Bank · OECD · ILO</div>'
-             '<div class="site-foot"><span>Big Mac Index · Information Visualization project</span>'
+        flat('<div class="home sources"><b>Data sources:</b> The Economist · World Bank · OECD · ILO · Taiwan Ministry of Labor · Pakistan Bureau of Statistics</div>'
+             '<div class="site-foot"><span>Information Visualization project</span>'
              '<span>Mika Yamin · Naama Noyman · Shani Levi</span></div>'),
         unsafe_allow_html=True,
     )
@@ -411,4 +420,4 @@ p_t4 = st.Page(page_t4, title="Currency valuation", icon=":material/currency_exc
 p_rank = st.Page(page_rank, title="World ranking", icon=":material/emoji_events:")
 
 st.markdown(CSS, unsafe_allow_html=True)
-st.navigation([home_p, p_t1, p_t3a, p_t4, p_rank]).run()
+st.navigation({"": [home_p, p_t1, p_t3a, p_t4], "Extra": [p_rank]}).run()   # the ranking sits apart, under its own heading

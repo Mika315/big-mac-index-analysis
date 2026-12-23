@@ -118,7 +118,7 @@ __PICKER_CSS__
  <header class="vz-head"><div class="txt">
   <h1 class="vz-title" id="title">Work Time to Afford One Big Mac</h1>
   <p class="vz-sub">Minutes of work at the average hourly wage needed to buy one Big Mac</p></div>
-  <div class="vz-tabs" role="tablist"><button data-tab="chart" class="on" type="button">&#128202; Chart</button><button data-tab="table" type="button">&#9638; Table</button></div>__HELP__
+  __HELP__
  </header>
  <div class="vz-controls">
   <span id="picker"></span>
@@ -129,10 +129,9 @@ __PICKER_CSS__
  </div>
 </div>
 <section data-pane="chart"><div id="chart"></div></section>
-<section data-pane="table" hidden><div class="vz-table" id="tbl"></div></section>
 <footer class="vz-foot"><div class="txt">
- <p class="vz-missing" id="missing"></p>
- <p><b>Data source:</b> The Economist Big Mac Index; average wages from the OECD, the ILO and Taiwan's Ministry of Labor. Minutes = Big Mac price &divide; average hourly wage &times; 60.
+ <details class="vz-miss"><summary>Who is missing?</summary><p class="vz-missing" id="missing"></p></details>
+ <p><b>Data source:</b> The Economist Big Mac Index; average wages from the OECD, the ILO, Taiwan's Ministry of Labor and the Pakistan Bureau of Statistics (Pakistan 2025). Minutes = Big Mac price &divide; average hourly wage &times; 60.
  The slider only shows years with data for the selected countries, and the scale is the same in every year.</p></div>
 </footer>
 </article>
@@ -195,15 +194,6 @@ function setMissing(list,y){
   document.getElementById('missing').textContent=parts.join(' ');
 }
 const REG=Object.fromEntries(COUNTRY_LIST.map(c=>[c.name,c.region]));
-const TCOLS=[{key:'country',label:'Country'},{key:'region',label:'Region'},
-  {key:'minutes',label:'Minutes of work for one Big Mac',fmt:v=>v.toFixed(1)},
-  {key:'perHour',label:'Big Macs per hour of work',fmt:v=>v.toFixed(1)}];
-function drawTable(){
-  const y=year();
-  vzTable(document.getElementById('tbl'),TCOLS,[...selected].filter(c=>DATA[y]&&DATA[y][c]!=null)
-    .map(c=>({country:c,region:REG[c],minutes:DATA[y][c],perHour:60/DATA[y][c]})));
-}
-vzTabs(t=>{if(t==='table')drawTable();else Plotly.Plots.resize('chart')});
 function draw(){
   const chart=document.getElementById('chart');
   if(!avail.length){Plotly.purge(chart); chart.innerHTML='<p class="note" style="font-size:16px">Choose countries from the Countries menu to see the chart.</p>';
@@ -230,7 +220,6 @@ function draw(){
     annotations:rows.map((r,i)=>({x:r.v+X*0.062,y:i,xanchor:'left',text:Math.round(r.v)+' min',showarrow:false,font:{color:'#7a7a7a',size:14}}))
   };
   Plotly.react(chart,[trace],layout,{displaylogo:false,responsive:true,displayModeBar:false});
-  if(vzCurrent()==='table')drawTable();
   updateCalc();
 }
 slider.oninput=()=>{curYear=avail[+slider.value];draw()};

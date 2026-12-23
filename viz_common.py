@@ -40,6 +40,14 @@ main{max-width:1500px;margin:6px auto;padding:0 8px}
 .vz-foot .txt{flex:1;min-width:0;font-size:13px;color:#596779;line-height:1.5}
 .vz-foot p{margin:2px 0}
 .vz-missing{color:#7b8794;font-style:italic}
+/* "Who is missing?" - the list of countries without data opens only on request */
+details.vz-miss{position:relative;display:inline-block}
+details.vz-miss:has(#missing:empty){display:none}
+details.vz-miss>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border:1px solid #cbd4df;border-radius:999px;color:#5b6876;font-size:12px;background:#fff}
+details.vz-miss>summary::-webkit-details-marker{display:none}
+details.vz-miss>summary::before{content:"ⓘ";font-size:13px}
+details.vz-miss>summary:hover,details.vz-miss[open]>summary{border-color:#2E5E3A;color:#2E5E3A}
+details.vz-miss>.vz-missing{position:absolute;left:0;bottom:calc(100% + 6px);z-index:40;width:max-content;max-width:min(560px,80vw);margin:0;padding:9px 12px;background:#fff;border:1px solid #d5dce4;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.12);font-style:normal;color:#3d4954;line-height:1.45}
 :focus-visible{outline:3px solid #FFC72C;outline-offset:2px}
 /* red question mark + help bubble */
 .help{position:relative;display:inline-block}
@@ -49,7 +57,7 @@ main{max-width:1500px;margin:6px auto;padding:0 8px}
 .help[open] summary{background:#B81F15}
 .help .bubble{position:absolute;right:0;top:40px;width:320px;background:#fff;border:1px solid #e6dccb;border-radius:12px;padding:10px 14px;
   box-shadow:0 8px 24px rgba(0,0,0,.16);font-size:14px;line-height:1.5;z-index:60;color:#243448}
-.vz-qhelp{margin-left:10px;align-self:center}
+.vz-qhelp{margin-left:auto;align-self:center}
 .vz-qhelp summary{width:26px;height:26px;font-size:14px}
 .help .bubble ul{margin:0;padding-left:18px}.help .bubble li{margin:3px 0}.help .bubble b{color:#1B5E20}
 """
@@ -79,8 +87,8 @@ function vzTable(el,cols,rows){
   render();
 }
 // help bubbles close when clicking anywhere else, or with Esc
-document.addEventListener('click',e=>{document.querySelectorAll('details.help[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('details.help[open]').forEach(d=>d.open=false)});
+document.addEventListener('click',e=>{document.querySelectorAll('details.help[open],details.vz-miss[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('details.help[open],details.vz-miss[open]').forEach(d=>d.open=false)});
 """
 
 # "How to use" text for the red ? next to each chart's Chart/Table tabs

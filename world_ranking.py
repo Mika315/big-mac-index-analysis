@@ -144,7 +144,7 @@ input[type=range]{flex:1 1 200px;min-width:140px;accent-color:#2E7D32}
 </section>
 
 <footer class="vz-foot"><div class="txt">
- <p class="vz-missing" id="missing"></p>
+ <details class="vz-miss"><summary>Who is missing?</summary><p class="vz-missing" id="missing"></p></details>
  <p><b>Data source:</b> The Economist Big Mac Index (price of a Big Mac converted to US dollars at market exchange rates, last
  measurement of each year). Flags: flag-icons (MIT licence).</p></div>
 </footer>
