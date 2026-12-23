@@ -235,7 +235,7 @@ function draw(){
     xaxis:{domain:[0,0.83], type:'log', range:r, gridcolor:'#eee', zeroline:false, tickangle:0,
            title:{text:'Prices in general (inflation since the first year)',standoff:10,font:{size:14}}, ...tk},
     yaxis:{type:'log', range:r, gridcolor:'#eee', zeroline:false, tickangle:0, title:{text:'Big Mac price (change since the first year)',standoff:8,font:{size:14}},
-           scaleanchor:'x', scaleratio:1, ...tk},
+           ...tk},   // same range as the x axis (same origin), so the dashed line runs from corner to corner
     xaxis2:{domain:[0.87,1], range:[-0.5,2.6], visible:false, fixedrange:true},
     yaxis2:{domain:[sizeY-0.24,sizeY-0.04], range:[-0.6,2.6], visible:false, fixedrange:true},
     annotations:[
@@ -256,9 +256,10 @@ function draw(){
     (off.length ? ` · <span style="color:#b2182b">Outside the view: ${off.join(', ')}. Press “Show all”.</span>` : '');
   const have = new Set(pts.map(p=>p.iso));
   const miss = [...selected].filter(i=>!have.has(i)).map(i=>META[i].name).sort();
-  document.getElementById('missing').textContent =
-    (miss.length ? `No data in ${year} for: ${miss.join(', ')}. ` : '') +
-    (NEVER.length ? `Not in this chart (too few years of prices and inflation): ${NEVER.join(', ')}.` : '');
+  vzMissing(document.getElementById('missing'), {never:NEVER, neverWhy:'fewer than 5 years with both a Big Mac price and inflation',
+    title:'Picked a country and it is not shown?',
+    text:'That year has no Big Mac price or no inflation figure for it. Move the slider to another year.',
+    count: miss.length ? `In ${year}: ${miss.length} of your ${selected.size} countries have no data.` : ''});
 }
 
 // ---------- country menu (popup, grouped by region)

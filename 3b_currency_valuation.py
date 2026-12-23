@@ -137,7 +137,7 @@ details.panel[open]>summary .sub{display:none}
 <footer class="vz-foot"><div class="txt">
  <details class="vz-miss"><summary>Who is missing?</summary><p class="vz-missing" id="missing"></p></details>
  <p><b>Data source:</b> The Economist Big Mac Index (GDP-adjusted). Lines connect the measurements; periods of more than three years without a
- measurement are shaded grey. The world median and middle 50% are taken over all countries measured on each date.</p></div>
+ measurement are left blank. The world median and middle 50% are taken over all countries measured on each date.</p></div>
 </footer>
 </article>
 </main>
@@ -206,14 +206,10 @@ function sortedOrder(){const how=$('sort').value;
  if(how==='mean')return [...order].sort((a,b)=>mean[b]-mean[a]);
  if(how==='abc')return [...order].sort((a,b)=>a.localeCompare(b));
  return order}
-// true when a country has a stretch of more than three years without a measurement (shaded grey in its chart)
-const GAP_MS=3*365.25*86400000;
-function hasGap(n){const d=data[n].dates;for(let i=1;i<d.length;i++)if(Date.parse(d[i])-Date.parse(d[i-1])>GAP_MS)return true;return false}
 function legend(){
  $('legend').innerHTML='<span><i class="sw" style="background:#d38a67"></i>Overvalued (+)</span><span><i class="sw" style="background:#79afd3"></i>Undervalued (−)</span>'
   +($('showBand').checked?'<span><i class="sw" style="background:rgba(126,87,194,0.35);outline:1px dotted #6a4caa"></i>Middle 50% of all countries</span>':'')
   +($('showMed').checked?'<span>- - World median</span>':'')
-  +(order.some(hasGap)?'<span><i class="sw" style="background:rgba(150,160,172,0.35)"></i>No data (3+ years without a measurement)</span>':'')
   +($('snap').open?'<span style="color:#c0392b">│ Selected date</span>':'')}
 function drawPanels(){
  legend();
@@ -239,7 +235,7 @@ function drawPanels(){
   const xz=[],yz=[];for(let i=0;i<xg.length;i++){if(yg[i]===null){xz.push(xg[i],xg[i+1]);yz.push(0,0)}else{xz.push(xg[i]);yz.push(yg[i])}}
   const [xf,yf]=splitZero(xz,yz);
   const gaps=[];for(let i=1;i<s.dates.length;i++)if(Date.parse(s.dates[i])-Date.parse(s.dates[i-1])>3*365.25*86400000)gaps.push([s.dates[i-1],s.dates[i]]);
-  el._gaps=gaps.map(g=>({type:'rect',x0:g[0],x1:g[1],yref:'paper',y0:0,y1:1,fillcolor:'rgba(150,160,172,0.16)',line:{width:0},layer:'below'}));
+  el._gaps=[];   // long gaps are left blank (the line breaks there); hovering the gap still explains it
   const tr=[];
   // the middle-50% band is purple with dotted edges, so it is never mistaken for a grey "no data" period
   if(band)tr.push({x:world.dates,y:world.q75,type:'scatter',mode:'lines',line:{width:1.2,color:'rgba(106,76,170,0.75)',dash:'dot'},hoverinfo:'skip'},
@@ -265,13 +261,11 @@ function markerShapes(){return $('snap').open?[{type:'line',x0:dates[di],x1:date
 function moveMarkers(){legend();document.querySelectorAll('.country-chart').forEach(el=>Plotly.relayout(el,{shapes:(el._gaps||[]).concat(markerShapes())}));
  setMissing()}
 function setMissing(){
- const d=dates[di], none=order.filter(n=>!valueAt(n,d)).sort(), gappy=order.filter(n=>{const t=data[n].dates;
-   for(let i=1;i<t.length;i++)if(Date.parse(t[i])-Date.parse(t[i-1])>3*365.25*86400000)return true;return false}).sort();
- const parts=[];
- if(none.length)parts.push('No measurement around '+fmt(d)+' for: '+none.join(', ')+'.');
- if(gappy.length)parts.push('Periods without measurements (grey): '+gappy.join(', ')+'.');
- if(NEVER.length)parts.push('Not in this chart (no GDP-adjusted value): '+NEVER.join(', ')+'.');
- $('missing').textContent=parts.join(' ');
+ const d=dates[di], none=order.filter(n=>!valueAt(n,d));
+ vzMissing($('missing'),{never:NEVER, neverWhy:'The Economist publishes no GDP-adjusted value for them',
+   title:'Picked a country and it is not shown?',
+   text:'In the side-by-side view, a country is left out when it has no measurement near the chosen date. Where a line breaks, there was no measurement for more than three years.',
+   count: none.length ? 'Around '+fmt(d)+': '+none.length+' of your '+order.length+' countries have no measurement.' : ''});
 }
 function drawAll(){drawSnapshot();drawPanels();setMissing()}
 drawAll();

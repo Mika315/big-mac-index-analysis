@@ -197,7 +197,8 @@ function drawBoard(){
   }
   spark();
   const miss=Object.keys(C).filter(i=>PRICES[year][i]==null).map(i=>C[i].name).sort();
-  $('missing').textContent=miss.length?'No Big Mac price in '+year+' for: '+miss.join(', ')+'.':'';
+  vzMissing($('missing'),{title:'A country is not in the list?', text:'It has no Big Mac price that year. Move the slider to another year.',
+    count: miss.length ? 'In '+year+': '+miss.length+' of '+Object.keys(C).length+' countries have no price.' : ''});
 }
 sel.onchange=()=>{me=sel.value;drawBoard()};
 slider.oninput=()=>{year=YEARS[+slider.value];drawBoard()};

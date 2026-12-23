@@ -58,7 +58,12 @@ CSS = f"""
       transform: translateY(-50%); width: 34px; height: 30px;
       background: url("{HEADER_BURGER}") no-repeat center / contain; }}
   section[data-testid="stSidebar"] > div {{ background: {SIDEBAR}; }}
-  section[data-testid="stSidebar"] {{ border-right: 1px solid #E6DCCB; width: 236px !important; min-width: 236px !important; }}   /* narrower sidebar leaves more room for the charts */
+  section[data-testid="stSidebar"] {{ border-right: 1px solid #E6DCCB; }}
+  /* narrower sidebar leaves more room for the charts; only while it is open, so closing it frees the space */
+  section[data-testid="stSidebar"][data-collapsed="false"] {{ width: 236px !important; min-width: 236px !important; }}
+  /* when the sidebar is closed, its open button sits at the left of the green bar: move the site name out of its way */
+  .stApp:has(section[data-testid="stSidebar"][data-collapsed="true"]) header[data-testid="stHeader"]::before {{ left: 64px; }}
+  .stApp:has(section[data-testid="stSidebar"][data-collapsed="true"]) header[data-testid="stHeader"]::after {{ left: 232px; }}   /* narrower sidebar leaves more room for the charts */
   section[data-testid="stSidebar"] * {{ color: {DARK} !important; }}
   section[data-testid="stSidebar"] a span {{ font-size: 0.97rem !important; }}
   section[data-testid="stSidebar"] a[aria-current="page"] {{ background: #fff !important; box-shadow: inset 3px 0 0 {GREEN}; }}

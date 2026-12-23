@@ -188,10 +188,10 @@ function xMax(){                         // same scale for every year: longest b
   return Math.max(10,m*1.22);            // room for the burger + label after the longest bar
 }
 function setMissing(list,y){
-  const parts=[];
-  if(list.length)parts.push('No wage data in '+y+' for: '+list.join(', ')+'.');
-  if(NEVER.length)parts.push('Not in this chart (no wage data in any year): '+NEVER.join(', ')+'.');
-  document.getElementById('missing').textContent=parts.join(' ');
+  vzMissing(document.getElementById('missing'),{never:NEVER, neverWhy:'no average-wage data in any year',
+    title:'Picked a country and it is not shown?',
+    text:'That year has no Big Mac price or no average wage for it. Move the slider to another year.',
+    count:list.length?'In '+y+': '+list.length+' of your '+selected.size+' countries have no data.':''});
 }
 const REG=Object.fromEntries(COUNTRY_LIST.map(c=>[c.name,c.region]));
 function draw(){

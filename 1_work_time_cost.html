@@ -38,7 +38,11 @@ details.vz-miss>summary{list-style:none;cursor:pointer;display:inline-flex;align
 details.vz-miss>summary::-webkit-details-marker{display:none}
 details.vz-miss>summary::before{content:"ⓘ";font-size:13px}
 details.vz-miss>summary:hover,details.vz-miss[open]>summary{border-color:#2E5E3A;color:#2E5E3A}
-details.vz-miss>.vz-missing{position:absolute;left:0;bottom:calc(100% + 6px);z-index:40;width:max-content;max-width:min(560px,80vw);margin:0;padding:9px 12px;background:#fff;border:1px solid #d5dce4;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.12);font-style:normal;color:#3d4954;line-height:1.45}
+details.vz-miss .mh{display:block;font-weight:700;color:#2E5E3A;margin-bottom:2px}
+details.vz-miss .mt{display:block}
+details.vz-miss .mg{color:#7b8794}
+details.vz-miss .msep{display:block;border-top:1px solid #e3e8ee;margin:8px 0}
+details.vz-miss>.vz-missing{position:absolute;left:0;bottom:calc(100% + 6px);z-index:40;width:max-content;max-width:min(520px,80vw);margin:0;padding:9px 12px;background:#fff;border:1px solid #d5dce4;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.12);font-style:normal;color:#3d4954;line-height:1.45}
 :focus-visible{outline:3px solid #FFC72C;outline-offset:2px}
 /* red question mark + help bubble */
 .help{position:relative;display:inline-block}
@@ -3787,6 +3791,18 @@ return Plotly;
 <script>
 const NEVER=["Bulgaria", "Kuwait", "Nicaragua", "Oman", "United Arab Emirates", "Venezuela"];
 
+// "Who is missing?" box in two parts: countries that are never in the chart, and a general note with a count
+// for the current year/date (no list of names). Leaves the box empty (and so hidden) when there is nothing to say.
+function vzMissing(el, o){
+  const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  let h='';
+  if(o.never&&o.never.length)h+='<span class="mh">Never in this chart</span><span class="mt">'+o.never.map(esc).join(', ')+' <span class="mg">· '+esc(o.neverWhy)+'</span></span>';
+  if(o.count){
+    if(h)h+='<span class="msep"></span>';
+    h+='<span class="mh">'+esc(o.title)+'</span><span class="mt">'+esc(o.text)+'</span><span class="mt mg">'+esc(o.count)+'</span>';
+  }
+  el.innerHTML=h;
+}
 function vzTabs(onShow){
   const btns=[...document.querySelectorAll('.vz-tabs button')];
   btns.forEach(b=>b.onclick=()=>{btns.forEach(x=>x.classList.toggle('on',x===b));
@@ -3885,10 +3901,10 @@ function xMax(){                         // same scale for every year: longest b
   return Math.max(10,m*1.22);            // room for the burger + label after the longest bar
 }
 function setMissing(list,y){
-  const parts=[];
-  if(list.length)parts.push('No wage data in '+y+' for: '+list.join(', ')+'.');
-  if(NEVER.length)parts.push('Not in this chart (no wage data in any year): '+NEVER.join(', ')+'.');
-  document.getElementById('missing').textContent=parts.join(' ');
+  vzMissing(document.getElementById('missing'),{never:NEVER, neverWhy:'no average-wage data in any year',
+    title:'Picked a country and it is not shown?',
+    text:'That year has no Big Mac price or no average wage for it. Move the slider to another year.',
+    count:list.length?'In '+y+': '+list.length+' of your '+selected.size+' countries have no data.':''});
 }
 const REG=Object.fromEntries(COUNTRY_LIST.map(c=>[c.name,c.region]));
 function draw(){
